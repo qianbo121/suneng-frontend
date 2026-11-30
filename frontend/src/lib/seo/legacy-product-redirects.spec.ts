@@ -38,9 +38,12 @@ const verifiedProducts = [
 ] as const;
 const verifiedWorkshopPages = ['186', '187', '188', '189'].map((id) => [id, '/zh/about#delivery'] as const);
 const verifiedAnnealingFurnaces = ['193', '194', '195', '196'].map((id) => [id, '/zh/products/detail/annealing-solution-line'] as const);
+const reassignedEquipmentMappings = [
+  ['122', '/zh/products/detail/box-furnace'],
+  ['124', '/zh/products/detail/box-furnace'],
+  ['145', '/zh/products/detail/gas-nitriding-furnace'],
+] as const;
 const approvedUiProcurementMappings = [
-  ['122', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
-  ['124', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['132', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['136', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['137', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
@@ -48,7 +51,6 @@ const approvedUiProcurementMappings = [
   ['139', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['140', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['144', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
-  ['145', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['146', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['148', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['149', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
@@ -95,7 +97,7 @@ const approvedUiProcurementMappings = [
   ['244', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
   ['245', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
 ] as const;
-const verifiedMappings = [...verifiedProducts, ...verifiedWorkshopPages, ...verifiedAnnealingFurnaces, ...approvedUiProcurementMappings];
+const verifiedMappings = [...verifiedProducts, ...reassignedEquipmentMappings, ...verifiedWorkshopPages, ...verifiedAnnealingFurnaces, ...approvedUiProcurementMappings];
 const continuedMappings = [["126", "/zh/products/detail/trolley-furnace#selection"], ["127", "/zh/articles/special-industrial-furnace-procurement-assessment#drying-furnace-assessment"], ["128", "/zh/articles/special-industrial-furnace-procurement-assessment#drying-furnace-assessment"], ["129", "/zh/products/detail/trolley-furnace#selection"], ["130", "/zh/products/detail/trolley-furnace#selection"], ["131", "/zh/products/detail/trolley-furnace#selection"], ["133", "/zh/articles/special-industrial-furnace-procurement-assessment#gas-furnace-assessment"], ["134", "/zh/products/detail/trolley-furnace#selection"], ["135", "/zh/products/detail/trolley-furnace#selection"], ["190", "/zh/articles/special-industrial-furnace-procurement-assessment#stainless-annealing-pickling-assessment"], ["191", "/zh/articles/special-industrial-furnace-procurement-assessment#stainless-annealing-pickling-assessment"], ["192", "/zh/articles/special-industrial-furnace-procurement-assessment#stainless-annealing-pickling-assessment"], ["197", "/zh/service/industrial-furnace-parts-purchasing#parts-mesh-belt"], ["198", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["199", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["200", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["201", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["202", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["203", "/zh/service/industrial-furnace-parts-purchasing#parts-heat-resistant-identity"], ["204", "/zh/service/industrial-furnace-parts-purchasing#parts-heat-resistant-identity"], ["229", "/zh/service/industrial-furnace-parts-purchasing#parts-heating"], ["230", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["231", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["232", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["233", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["234", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["235", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["236", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["237", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["238", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["239", "/zh/service/industrial-furnace-parts-purchasing#parts-guide-chain"], ["240", "/zh/service/industrial-furnace-parts-purchasing#parts-guide-chain"]] as const;
 const allVerifiedMappings = [...verifiedMappings, ...continuedMappings];
 const verifiedDirectoryIds = ['123', '125', '142', '143', '147', '156', '158', '242', '164', '165', '159', '160', '161', '162', '163', '170', '171', '172', '173', '141', '175', '177'] as const;
@@ -157,7 +159,7 @@ function productMap() {
   expect(maps).toHaveLength(1);
   const rows = maps[0][1].split('\n').map((line) => line.trim()).filter(Boolean);
   const entries = rows.map((row) => {
-    const match = row.match(/^(default|\d+)\s+(""|\/[a-z0-9/-]+|"\/zh\/[a-z0-9/-]+#[a-z0-9-]+");$/);
+    const match = row.match(/^(default|\d+)\s+(""|\/[a-z0-9/-]+|"\/zh\/[a-z0-9/-]+(?:#[a-z0-9-]+)?");$/);
     expect(match, 'Only exact decimal IDs and one default are permitted: ' + row).not.toBeNull();
     return [match![1], match![2].replace(/^"|"$/g, '')] as const;
   });
@@ -206,7 +208,7 @@ describe('verified original-PHP product redirects', () => {
     ].sort());
   });
 
-  it.each(verifiedProducts)('old product %s maps to its verified equipment type', (id, target) => {
+  it.each([...verifiedProducts, ...reassignedEquipmentMappings])('old product %s maps to its verified equipment type', (id, target) => {
     expect(productMap().get(id)).toBe(target);
     for (const [, serverName, listen] of publicHosts) {
       const body = locationBody(publicBlock(serverName, listen), '/product/showproduct.php');
@@ -307,7 +309,7 @@ describe('verified original-PHP product redirects', () => {
       expect(baseline.split(line)).toHaveLength(2);
       baseline = baseline.replace(line, '');
     }
-    for (const [id, path] of approvedUiProcurementMappings) {
+    for (const [id, path] of [...approvedUiProcurementMappings, ...reassignedEquipmentMappings]) {
       const line = '    ' + id + ' "' + path + '";\n';
       expect(baseline.split(line)).toHaveLength(2);
       baseline = baseline.replace(line, '');
@@ -343,7 +345,8 @@ describe('verified original-PHP product redirects', () => {
     // All redirect destinations and rejection rules are unchanged.
     expect(createHash('sha256').update(baseline).digest('hex'))
       .toBe('ce89cb24d799456c156e21bcf0cad2d78223216e36b86a54e87f39ade205f8e8');
-    expect(approvedUiProcurementMappings).toHaveLength(55);
+    expect(approvedUiProcurementMappings).toHaveLength(52);
+    expect(reassignedEquipmentMappings).toHaveLength(3);
     expect(new Set(approvedUiProcurementMappings.map(([, path]) => new URL('https://www.jssngyl.cn' + path).hash)).size).toBe(9);
   });
 
