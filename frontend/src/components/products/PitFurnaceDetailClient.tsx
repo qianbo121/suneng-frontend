@@ -29,6 +29,7 @@ export function PitFurnaceGallery({
   animationLabel,
   animationLocale = 'zh',
   linkThumbnails = false,
+  includeThumbnailAlt = linkThumbnails,
 }: {
   images: PitFurnaceGalleryImage[];
   galleryLabel?: string;
@@ -37,6 +38,7 @@ export function PitFurnaceGallery({
   animationLabel?: string;
   animationLocale?: 'zh' | 'en';
   linkThumbnails?: boolean;
+  includeThumbnailAlt?: boolean;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [animationMode, setAnimationMode] = useState<'idle' | 'playing' | 'finished'>('idle');
@@ -134,7 +136,7 @@ export function PitFurnaceGallery({
             <Image
               src={image.src}
               unoptimized={image.unoptimized}
-              alt={linkThumbnails ? image.alt : ''}
+              alt={includeThumbnailAlt ? image.alt : ''}
               fill
               sizes="(min-width: 1024px) 160px, 24vw"
               className={styles.galleryThumbImage}

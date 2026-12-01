@@ -1,11 +1,26 @@
 import { expect, test } from './fixtures/release-test';
 import { additionalFurnaces } from '../../src/lib/additional-furnaces';
+import { shovelGalleryImages } from '../../src/lib/shovel-furnace-configurations';
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', async route => {
     if (!['GET', 'HEAD', 'OPTIONS'].includes(route.request().method())) {
       await route.fulfill({ status: 200, contentType: 'application/json', body: '{"code":0,"data":{},"message":"local-test-only"}' });
     } else await route.continue();
+  });
+});
+
+test.describe('English fork-handling furnace gallery', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('each thumbnail has its English description before any interaction', async ({ page }) => {
+    await page.goto('/en/products/detail/shovel-furnace');
+    const thumbnails = page.locator('[data-furnace-gallery-thumb] img');
+    await expect(thumbnails).toHaveCount(shovelGalleryImages.length);
+    for (const [index, image] of shovelGalleryImages.entries()) {
+      expect(image.alt.en.trim()).not.toBe('');
+      await expect(thumbnails.nth(index)).toHaveAttribute('alt', image.alt.en);
+    }
   });
 });
 
