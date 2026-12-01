@@ -177,6 +177,7 @@ export function AdditionalFurnaceDetailPage({
           <PitFurnaceGallery
             images={gallery}
             linkThumbnails={showShovelConfigurations}
+            includeThumbnailAlt={isShovelFurnace}
             galleryLabel={en ? `${name} image selection` : `${name}图片选择`}
             imageButtonPrefix={en ? 'View image' : '查看图片'}
             animationKind={furnace.animationKind}
