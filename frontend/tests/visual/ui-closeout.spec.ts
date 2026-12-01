@@ -1,10 +1,8 @@
 import { expect, test } from './fixtures/release-test';
 import { getInfographic, getInfographicPages } from '../../src/lib/infographics';
 
-for (const width of [1440, 390]) {
-  test(`products keep positioned images and working animations at ${width}px`, async ({ page }, info) => {
-    test.setTimeout(90_000);
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+const productTest = test.extend<{ animationRequests: string[] }>({
+  animationRequests: async ({ page }, runTest, info) => {
     const warnings: string[] = [];
     const errors: string[] = [];
     const analytics: string[] = [];
@@ -21,6 +19,22 @@ for (const width of [1440, 390]) {
     page.on('request', request => {
       if (new URL(request.url()).pathname.startsWith('/animations/')) animationRequests.push(request.url());
     });
+    await runTest(animationRequests);
+
+    await info.attach('browser-warnings', { body: JSON.stringify(warnings, null, 2), contentType: 'application/json' });
+    // Headless screenshots read the WebGL canvas back to the CPU. Keep those
+    // driver notices in the evidence, separate from application warnings.
+    const screenshotDriverNotice = /^\[\.WebGL-[^\]]+\]GL Driver Message .*GPU stall due to ReadPixels/;
+    expect(warnings.filter(text => !text.includes('[Fast Refresh]') && !screenshotDriverNotice.test(text))).toEqual([]);
+    expect(analytics).toEqual([]);
+    expect(errors).toEqual([]);
+  },
+});
+
+for (const width of [1440, 390]) {
+  productTest(`product cards keep positioned images and the production-line animation plays and stops at ${width}px`, async ({ page, animationRequests }, info) => {
+    productTest.setTimeout(90_000);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
     const cardSelector = '[data-production-line-card], [data-furnace-item]';
     async function checkStaticCards() {
       const items = page.locator(cardSelector);
@@ -68,16 +82,19 @@ for (const width of [1440, 390]) {
     await lineControl.screenshot({ path: info.outputPath('line-playing.png') });
     await lineControl.click();
     await expect(lineControl).toHaveAttribute('aria-pressed', 'false');
+  });
 
+  productTest(`the box-furnace animation plays and stops at ${width}px`, async ({ page, animationRequests }, info) => {
+    productTest.setTimeout(90_000);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
     await page.goto('/en/products', { waitUntil: 'networkidle' });
-    const beforeFurnace = animationRequests.length;
     const furnace = page.locator('[data-furnace-item="box-furnace"]');
     await furnace.locator('a[data-furnace-media]').click();
     await expect(page).toHaveURL(/\/en\/products\/detail\/box-furnace$/);
     const furnaceControl = page.locator('#overview figure button[aria-pressed]');
     await expect(furnaceControl).toHaveAttribute('aria-pressed', 'false');
     await expect(furnaceControl.locator('canvas')).toHaveCount(0);
-    expect(animationRequests).toHaveLength(beforeFurnace);
+    expect(animationRequests).toEqual([]);
     await furnaceControl.click();
     await expect(furnaceControl).toHaveAttribute('aria-pressed', 'true');
     const canvas = furnaceControl.locator('canvas[data-ready-ms]');
@@ -88,13 +105,6 @@ for (const width of [1440, 390]) {
     await expect(furnaceControl).toHaveAttribute('aria-pressed', 'false');
     await expect(furnaceControl.locator('canvas')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    expect(analytics).toEqual([]);
-    expect(errors).toEqual([]);
-    await info.attach('browser-warnings', { body: JSON.stringify(warnings, null, 2), contentType: 'application/json' });
-    // Headless screenshots read the WebGL canvas back to the CPU. Keep those
-    // driver notices in the evidence, separate from application warnings.
-    const screenshotDriverNotice = /^\[\.WebGL-[^\]]+\]GL Driver Message .*GPU stall due to ReadPixels/;
-    expect(warnings.filter(text => !text.includes('[Fast Refresh]') && !screenshotDriverNotice.test(text))).toEqual([]);
   });
 
   test(`resources navigate without blank results or local tracking at ${width}px`, async ({ page }, info) => {
