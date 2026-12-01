@@ -13,7 +13,7 @@
 
 .container {
   display: grid;
-  width: var(--site-wide-width);
+  width: var(--site-page-width);
   margin-inline: auto;
   grid-template-areas:
     'heading heading'
@@ -1229,7 +1229,7 @@
 
 @media (max-width: 899px) {
   .container {
-    width: var(--site-wide-width);
+    width: var(--site-page-width);
     grid-template-areas:
       'heading'
       '.'
@@ -1403,7 +1403,7 @@
 }
 
 /* Approved directory, spotlight and paired equipment layout. */
-.container { display: block; width: var(--site-wide-width); }
+.container { display: block; width: var(--site-page-width); }
 .section { scroll-margin-top: 76px; padding-block: var(--site-section-inset); }
 .tabs { display: flex; width: 100%; height: 40px; gap: 9px; margin: var(--home-heading-content-gap, 32px) 0 18px; overflow: visible; }
 .tabs button { min-width: 110px; padding: 8px 17px; border-radius: 6px; font-size: 14px; line-height: 22px; }
@@ -1449,7 +1449,7 @@
 .contactAction { min-width: 0; }
 .contactAction .cta { height: auto; min-height: 56px; padding: 14px 20px; gap: 12px; border-radius: 6px; font-size: 16px; line-height: 24px; white-space: nowrap; }
 @media(max-width: 1200px) {
-  .container { width: var(--site-wide-width); }
+  .container { width: var(--site-page-width); }
   .workspace { --engineering-width: 360px; }
   .workspaceMain { grid-template-columns: 214px minmax(0,1fr) var(--engineering-width); }
   .directoryItem { grid-template-columns: 58px minmax(0,1fr) 8px; gap: 8px; }
@@ -1470,7 +1470,7 @@
   .contactStrip { grid-template-columns: 1fr; gap: 18px; }
 }
 @media(max-width: 600px) {
-  .container { width: var(--site-wide-width); }
+  .container { width: var(--site-page-width); }
   .tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin: var(--home-heading-content-gap, 24px) 0 14px; }
   .tabs button { min-width: 0; min-height: 36px; padding: 8px 2px; font-size: 11px; line-height: 18px; }
   .workspaceMain { display: block; }

@@ -155,7 +155,12 @@ export function ProductCenterLineCarousel({
           >
             {group.map((product) =>
               previewAll || isProductionLineAnimationApproved(product.id) ? (
-                <ProductionLineAnimationCard key={product.id} product={product} locale={locale} />
+                <ProductionLineAnimationCard
+                  key={product.id}
+                  product={product}
+                  locale={locale}
+                  enableAnimation={previewAll}
+                />
               ) : (
                 <article
                   key={product.id}

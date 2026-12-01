@@ -1,5 +1,5 @@
 .page {
-  --home-routing-width: var(--site-wide-width);
+  --home-routing-width: var(--site-page-width);
   --home-routing-gap: 24px;
   --home-paper: #f2f6fb;
   --home-surface: #ffffff;
@@ -472,7 +472,7 @@
 
 @media (min-width: 641px) {
   .page .formSection:not(.solutionFormSection):not(.embeddedFormSection) .formInner {
-    width: var(--site-wide-width);
+    width: var(--site-page-width);
   }
 }
 
@@ -1657,7 +1657,7 @@
 
 @media (max-width: 1200px) {
   .page {
-    --home-routing-width: var(--site-wide-width);
+    --home-routing-width: var(--site-page-width);
   }
 }
 
@@ -1669,7 +1669,7 @@
 
 @media (max-width: 600px) {
   .page {
-    --home-routing-width: var(--site-wide-width);
+    --home-routing-width: var(--site-page-width);
   }
 }
 

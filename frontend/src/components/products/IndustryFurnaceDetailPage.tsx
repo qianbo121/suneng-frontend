@@ -18,6 +18,8 @@ import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { ProductQuoteScrollButton } from '@/components/products/ProductLeadForm';
 import { getFaqJsonLd, getProductDetailJsonLd } from '@/lib/seo/jsonld';
+import { homeSingleFurnaces } from '@/lib/home-product-types';
+import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
 
 import { FurnaceCutawayDiagram } from './FurnaceCutawayDiagram';
 import { ProductHeroDetails } from './ProductHeroDetails';
@@ -64,6 +66,16 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
     ? [sectionNav[0], ['agreement-capacity', '协议参数'] as const, ['equipment-features', '设备特点'] as const, ...sectionNav.slice(1)]
     : localizeCoreValue(sectionNav, locale);
   const config = localizeCoreValue(industryFurnacePageConfigs[slug], locale);
+  const furnace = homeSingleFurnaces.find((item) => item.id === slug);
+  const animationKind = furnace?.animationKind;
+  const homepageHeroImage = getHomepageFurnaceImage(slug);
+  const gallery = homepageHeroImage && config.gallery[0]
+    ? [{
+        ...config.gallery[0],
+        src: homepageHeroImage,
+        alt: locale === 'en' ? `${config.name} equipment` : furnace?.imageAlt ?? config.gallery[0].alt,
+      }, ...config.gallery.slice(1)]
+    : config.gallery;
   const bearingWireCase = slug === 'trolley-furnace'
     ? getCaseArticle('bearing-wire-trolley-annealing-proposal')
     : undefined;
@@ -113,7 +125,7 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
             name: config.title,
             alternateName: [config.name, config.englishName],
             description: config.description,
-            image: config.gallery.map((item) => item.src),
+            image: gallery.map((item) => item.src),
             keywords: [config.name, locale === 'en' ? `Custom ${config.name}` : `${config.name}定制`, locale === 'en' ? `${config.name} selection` : `${config.name}选型`, t("工业热处理炉")],
             additionalProperties: config.productProperties,
           },
@@ -135,7 +147,11 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
 
       <div className={styles.container}>
         <section id="overview" className={styles.heroSection}>
-          <PitFurnaceGallery imageButtonPrefix={locale === 'en' ? 'View image' : undefined} images={config.gallery} galleryLabel={locale === 'en' ? `${config.name} gallery` : `${config.name}图片选择`} />
+          <PitFurnaceGallery imageButtonPrefix={locale === 'en' ? 'View image' : undefined} images={gallery} galleryLabel={locale === 'en' ? `${config.name} gallery` : `${config.name}图片选择`}
+            animationKind={animationKind}
+            animationLabel={locale === 'en' ? config.name + ' working principle animation' : config.name + '工作原理动画'}
+            animationLocale={locale}
+          />
 
           <div className={styles.heroContent}>
             <p className={styles.heroEyebrow}>{config.englishName}</p>

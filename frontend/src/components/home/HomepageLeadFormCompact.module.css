@@ -9,8 +9,8 @@
 .section.section.section .inner.inner {
   display: block;
   box-sizing: border-box;
-  width: calc(100% - 80px);
-  max-width: 1280px;
+  width: var(--site-page-width);
+  max-width: none;
   min-width: 0;
   margin-inline: auto;
   padding: 26px 30px;
@@ -313,7 +313,7 @@
   }
 
   .section.section.section .inner.inner {
-    width: calc(100% - 28px);
+    width: var(--site-page-width);
     padding: 21px 20px;
     border-radius: 11px;
   }

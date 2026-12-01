@@ -134,7 +134,7 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
   if (addition) return buildMetadata({
     title: isChineseShovelFurnace ? '叉车炉厂家｜叉车式快速淬火炉用于长棒料淬火与管件固溶' : (currentLocale === 'zh' ? `${addition.name}｜结构与选型` : addition.nameEn),
     description: isChineseShovelFurnace ? shovelSearchSummary : currentLocale === 'zh' ? addition.summary : addition.summaryEn,
-    path: `/${currentLocale}/products/detail/${slug}`, pageKey: 'product-detail', image: isChineseShovelFurnace ? shovelHeroImage : addition.image,
+    path: `/${currentLocale}/products/detail/${slug}`, pageKey: 'product-detail', image: slug === 'shovel-furnace' ? shovelHeroImage : addition.image,
     alternateLocales: {
       'zh-CN': `/zh/products/detail/${slug}`,
       'en-US': `/en/products/detail/${slug}`,

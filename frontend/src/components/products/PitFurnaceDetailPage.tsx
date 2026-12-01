@@ -11,6 +11,7 @@ import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { ProductQuoteScrollButton } from '@/components/products/ProductLeadForm';
 import { getFaqJsonLd, getProductDetailJsonLd } from '@/lib/seo/jsonld';
+import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
 
 import { FurnaceCutawayDiagram } from './FurnaceCutawayDiagram';
 import {
@@ -68,7 +69,15 @@ function PitCutawayDiagram({ locale }: { locale: Locale }) {
 
 export function PitFurnaceDetailPage({ locale = 'zh' }: { locale?: Locale }) {
   const t = (text: string) => corePageText(text, locale);
-  const galleryImages = localizeCoreValue(sourceGalleryImages, locale);
+  const localizedGalleryImages = localizeCoreValue(sourceGalleryImages, locale);
+  const homepageHeroImage = getHomepageFurnaceImage('pit-furnace');
+  const galleryImages = homepageHeroImage && localizedGalleryImages[0]
+    ? [{
+        ...localizedGalleryImages[0],
+        src: homepageHeroImage,
+        alt: locale === 'en' ? 'Pit heat-treatment furnace equipment' : '井式热处理炉设备',
+      }, ...localizedGalleryImages.slice(1)]
+    : localizedGalleryImages;
   const sectionNav = localizeCoreValue(sourceSectionNav, locale);
   const selectionDimensions = localizeCoreValue(sourceSelectionDimensions, locale);
   const solutionCards = localizeCoreValue(sourceSolutionCards, locale);
@@ -124,7 +133,14 @@ export function PitFurnaceDetailPage({ locale = 'zh' }: { locale?: Locale }) {
 
       <div className={styles.container}>
         <section id="overview" className={styles.heroSection}>
-          <PitFurnaceGallery images={galleryImages} galleryLabel={locale === 'en' ? 'Pit furnace gallery' : undefined} imageButtonPrefix={locale === 'en' ? 'View image' : undefined} />
+          <PitFurnaceGallery
+            images={galleryImages}
+            galleryLabel={locale === 'en' ? 'Pit furnace gallery' : undefined}
+            imageButtonPrefix={locale === 'en' ? 'View image' : undefined}
+            animationKind="pit"
+            animationLabel={locale === 'en' ? 'Pit furnace working principle animation' : '井式炉工作原理动画'}
+            animationLocale={locale}
+          />
 
           <div className={styles.heroContent}>
             <p className={styles.heroEyebrow}>PIT TYPE HEAT TREATMENT FURNACE</p>

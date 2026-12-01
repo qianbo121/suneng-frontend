@@ -1,0 +1,51 @@
+.heroPreviewButton {
+  position: relative;
+  cursor: pointer;
+}
+
+.heroAnimation {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.heroAnimation[data-ready='false'] {
+  opacity: 0;
+}
+
+.heroAnimationControl {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(18, 52, 90, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #153f58;
+  box-shadow: 0 10px 24px rgba(18, 52, 90, 0.18);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.heroAnimationControl svg {
+  width: 28px;
+  height: 28px;
+}
+
+@media (hover: hover) {
+  .heroPreviewButton:not(:hover, :focus-visible) .heroAnimationControl:not([data-mode='idle']) {
+    visibility: hidden;
+  }
+}
+
+@media (hover: none) {
+  .heroPreviewButton:not(:active, :focus-visible) .heroAnimationControl[data-mode='playing'] {
+    visibility: hidden;
+  }
+}

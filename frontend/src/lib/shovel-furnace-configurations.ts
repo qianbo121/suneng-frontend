@@ -10,8 +10,42 @@ export const copperCoilHeating = `每室 ${coil.powerPerChamberKw} 千瓦、${co
 export const copperCoilWorkingRange = `${coil.minC}–${coil.maxC}℃`;
 export const shovelPagePath = '/zh/products/detail/shovel-furnace';
 export const shovelDiagram = '/images/products/shovel-furnace/fork-quench-layout.png';
-export const shovelHeroImage = '/images/products/shovel-furnace/fork-quench-series/01-overview.webp';
-export const shovelLoadingImage = '/images/products/shovel-furnace/fork-quench-series/02-loading.webp';
+const shovelGalleryDirectory = '/images/products/shovel-furnace/fork-quench-series';
+export const shovelGalleryImages = [
+  {
+    src: `${shovelGalleryDirectory}/01-overview-white-six-forks-v2.webp`,
+    caption: { zh: '叉车炉全景', en: 'Fork-Handling Furnace' },
+    alt: {
+      zh: '炉前水槽两侧的轨道通向炉口，叉料车在水槽上方托住一批长棒料。',
+      en: 'Rails on both sides of the quench tank lead to the furnace opening, with a fork-handling carriage supporting a batch of long bars above the tank.',
+    },
+  },
+  {
+    src: `${shovelGalleryDirectory}/02-loading-clean-v2.webp`,
+    caption: { zh: '铲齿托料', en: 'Fork-supported long bars' },
+    alt: {
+      zh: '铲齿在炉前水槽上方托住成束长棒料，后方可见炉口与炉内垫块。',
+      en: 'Forks support a bundle of long bars above the front quench tank, with the furnace opening and hearth supports behind.',
+    },
+  },
+  {
+    src: `${shovelGalleryDirectory}/03-front-quench-clean-v2.webp`,
+    caption: { zh: '车间正面全景', en: 'Front view in the workshop' },
+    alt: {
+      zh: '从正面可见炉门、双立柱叉料车和炉前水槽，六根铲齿在水面上方托着长棒料。',
+      en: 'Front view of the open furnace, twin-mast carriage and quench tank, with six forks supporting long bars above the water.',
+    },
+  },
+  {
+    src: `${shovelGalleryDirectory}/04-workshop-side-six-forks.webp`,
+    caption: { zh: '炉前水槽与轨道', en: 'Quench tank and carriage rails' },
+    alt: {
+      zh: '从侧前方可见水槽两侧的轨道和叉料车，成束长棒料横放在铲齿上。',
+      en: 'Three-quarter view of the quench tank and the rails on either side, with the carriage supporting a bundle of long bars on its forks.',
+    },
+  },
+];
+export const shovelHeroImage = shovelGalleryImages[0].src;
 export const shovelNamingSummary = '江苏苏能工业炉有限公司的叉车炉又称铲齿炉，用于快速淬火的配置也称叉车式快速淬火炉。';
 export const shovelSearchSummary = `${shovelNamingSummary}本页介绍长棒料淬火、管件与法兰固溶和铜合金线材卷退火配置，列明每炉装载、出炉入水计时和炉前配套分工。`;
 

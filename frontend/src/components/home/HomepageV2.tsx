@@ -1,7 +1,6 @@
 import { HiOutlineCursorArrowRays } from 'react-icons/hi2';
 
 import { HeatTreatmentToolCenter } from '@/components/home/HeatTreatmentToolCenter';
-import { HomepageResourcesRecovery } from '@/components/home/HomepageResourcesRecovery';
 import { HomePurchaseGuides } from '@/components/home/HomePurchaseGuides';
 import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { HomepageTaskCards } from '@/components/home/HomepageTaskCards';
@@ -9,7 +8,7 @@ import { ProductTypesShowcase } from '@/components/home/ProductTypesShowcase';
 import { WorkpieceRouter } from '@/components/home/WorkpieceRouter';
 import { getHomepageNewsData } from '@/lib/homepage-news.server';
 import { localizeHomeWorkpieces } from '@/lib/home-workpieces-localized';
-import { mapNewsToHomeTopicArticles, type HomeTopicArticle } from '@/lib/home-article-topics';
+import { mapNewsToHomeTopicArticles } from '@/lib/home-article-topics';
 import { getWorkpieceRouterPublicCatalog } from '@/lib/workpiece-router-public.server';
 
 import styles from './HomepageV2.module.css';
@@ -51,15 +50,13 @@ const taskPaths = [
 ] as const;
 
 async function HomepageArticles({ locale }: { locale: 'zh' | 'en' }) {
-  const { data } = await getHomepageNewsData(locale);
-  let articles: HomeTopicArticle[];
   try {
-    if (!data?.length) throw new Error('Articles unavailable');
-    articles = mapNewsToHomeTopicArticles(data, locale);
+    const { data } = await getHomepageNewsData(locale);
+    const articles = data?.length ? mapNewsToHomeTopicArticles(data, locale) : [];
+    return <HeatTreatmentToolCenter articles={articles} locale={locale} />;
   } catch {
-    return <HomepageResourcesRecovery locale={locale} />;
+    return <HeatTreatmentToolCenter articles={[]} locale={locale} />;
   }
-  return <HeatTreatmentToolCenter articles={articles} locale={locale} />;
 }
 
 export function HomepageV2({ locale = 'zh' }: { locale?: 'zh' | 'en' }) {
@@ -90,11 +87,11 @@ export function HomepageV2({ locale = 'zh' }: { locale?: 'zh' | 'en' }) {
         </div>
       </section>
 
-      {!english ? <HomePurchaseGuides /> : null}
-
       <WorkpieceRouter catalog={workpieceRouterCatalog} locale={locale} />
 
       <ProductTypesShowcase locale={locale} />
+
+      {!english ? <HomePurchaseGuides /> : null}
 
       <HomepageArticles locale={locale} />
 

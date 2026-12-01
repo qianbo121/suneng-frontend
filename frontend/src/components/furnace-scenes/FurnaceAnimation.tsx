@@ -22,7 +22,7 @@ type SceneModule = {
 
 let sceneModule: Promise<SceneModule> | undefined;
 function loadScene() {
-  const source = '/animations/furnaces/v3/renderer.js?v=moving-loads-fix-20260916';
+  const source = '/animations/furnaces/v3/renderer.js?v=shovel-six-forks-20261130';
   sceneModule ??= (import(/* webpackIgnore: true */ source) as Promise<SceneModule>).catch(
     (error) => {
       sceneModule = undefined;

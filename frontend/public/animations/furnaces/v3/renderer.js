@@ -512,20 +512,111 @@ function buildRotary(h){
 
 // Additional representative mechanisms. Illustrations, not manufacturing drawings.
 function buildShovel(h){
- const {box,group,cylinder,chamber,steel,edge,dark,ceramic,workMat}=h;
- chamber(3,3.6,0,.9,2.3);box(3.2,.18,3.8,0,.81,0,steel);
- for(const x of [-1.7,1.7])box(.16,5.6,.18,x,2.8,1.95,steel);
- box(3.5,.14,.25,0,5.65,1.95,edge);box(3.05,2.35,.2,0,4.4,1.96,steel);
- for(const x of [-1.08,1.08])for(const z of [-.65,.65])box(.18,.55,.22,x,1.265,z,ceramic);
- for(const x of [-1,1])box(.09,.1,7.2,x,.08,2.5,dark);
- const carriage=group();box(2.5,.25,1.1,0,.42,0,steel,carriage);
- for(const x of [-1,1])for(const z of [-.35,.35]){const w=cylinder(.17,.12,x,.23,z,dark,carriage,16);w.rotation.z=Math.PI/2;}
- for(const x of [-.85,.85])box(.14,3,.16,x,1.95,.28,steel,carriage);
- box(1.95,.15,.25,0,3.48,.28,edge,carriage);
- const forks=group(carriage);box(1.8,.2,.2,0,0,0,steel,forks);
- for(const x of [-.65,0,.65])box(.15,.16,4,x,0,-2,dark,forks);
- const load=box(2.4,.6,1.5,0,1.84,0,workMat);load.userData.dynamic=true;
- return {update(q){const lift=interval(q,0,.15)-interval(q,.85,1),shift=3*(interval(q,.2,.45)-interval(q,.6,.85));carriage.position.z=3+shift;forks.position.y=1.46+.15*lift;load.position.set(0,1.84+.15*lift,shift);return {lift,shift};},inspect(s){return s.shift>.01&&s.lift<.99?['铲齿移出前未托起']:[];}};
+ const {box,group,cylinder,chamber,barBetween,mesh,steel,edge,dark,ceramic,hotWorkMat,pipeMat}=h;
+ // The front view shows six forks travelling between seven hearth supports.
+ chamber(3.6,3.6,0,1.55,2.5);box(3.85,.22,3.85,0,1.32,0,steel);
+ h.feet(3.65,3.45,1.2);
+ for(const x of [-2,2])box(.2,6.7,.22,x,3.35,1.96,steel);
+ box(4.25,.18,.3,0,6.65,1.96,edge);box(3.68,2.55,.24,0,5.42,1.98,steel);
+ for(const x of [-1.65,0,1.65])box(.09,2.5,.08,x,5.42,2.15,edge);
+ for(const y of [4.2,5.42,6.62])box(3.7,.09,.08,0,y,2.15,edge);
+ const blocksPerRow = 7;
+ const forkCount = blocksPerRow - 1;
+ const pitch = 0.48;
+ const firstBlockX = -forkCount * pitch / 2;
+ for (const z of [0.26, 1.04]) {
+   for (let column = 0; column < blocksPerRow; column++) {
+     box(0.28, 0.2, 0.54, firstBlockX + column * pitch, 1.65, z, ceramic);
+   }
+ }
+ barBetween([2.18,1.6,-1.3],[2.18,4.3,-1.3],.045,pipeMat);
+ barBetween([2.18,4.3,-1.3],[2.18,4.3,1.2],.045,pipeMat);
+ for(const z of [-1.3,.1,1.2])barBetween([2.18,2.5,z],[1.99,2.5,z],.035,pipeMat);
+
+ const tank={halfWidth:1.85,back:2.12,front:6.7,bottom:.2,rim:1.42,water:1.25};
+ const tankCenter=(tank.back+tank.front)/2,tankLength=tank.front-tank.back;
+ box(3.9,.18,tankLength+.18,0,.11,tankCenter,steel);
+ for(const x of [-1.95,1.95]){
+   box(.2,1.3,tankLength+.2,x,.76,tankCenter,steel);
+   box(.26,.09,tankLength+.3,x,tank.rim,tankCenter,edge);
+   for(const z of [2.3,3.7,5.1,6.5])box(.08,1.18,.09,x+Math.sign(x)*.12,.74,z,edge);
+ }
+ for(const z of [tank.back-.1,tank.front+.1]){
+   box(3.7,1.3,.2,0,.76,z,steel);box(3.9,.09,.25,0,tank.rim,z,edge);
+ }
+ const waterMat=new THREE.MeshStandardMaterial({color:0x287f85,metalness:.28,roughness:.2,transparent:true,opacity:.65,depthWrite:false,side:THREE.DoubleSide});
+ const water=mesh(new THREE.PlaneGeometry(3.68,tankLength,16,24),waterMat);
+ water.rotation.x=-Math.PI/2;water.position.set(0,tank.water,tankCenter);water.userData.dynamic=true;water.castShadow=false;
+ const rippleMat=new THREE.MeshBasicMaterial({color:0xc3eeee,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+ const ripples=[];
+ for(let i=0;i<3;i++){
+   const ripple=mesh(new THREE.RingGeometry(.92,1,48),rippleMat);ripple.rotation.x=-Math.PI/2;
+   ripple.position.set(0,tank.water+.025,3.5);ripple.userData.dynamic=true;ripple.castShadow=false;ripples.push(ripple);
+ }
+ for(const x of [-2.28,2.28]){
+   box(.13,.13,8.5,x,.15,3.15,dark);
+   for(let z=-.8;z<7.3;z+=.8)box(.36,.09,.3,x,.055,z,edge);
+ }
+ const carriage=group();
+ for(const x of [-2.28,2.28]){
+   box(.44,.25,1.15,x,.65,0,steel,carriage);
+   for(const z of [-.4,.4]){const wheel=cylinder(.24,.18,x,.455,z,dark,carriage,20);wheel.rotation.z=Math.PI/2;}
+   box(.19,4.2,.24,x,2.55,0,steel,carriage);
+   cylinder(.065,3.8,x,2.55,.19,edge,carriage);
+ }
+ box(4.8,.2,.32,0,4.65,0,steel,carriage);
+ cylinder(.19,.5,-2.55,1,0,dark,carriage);box(.4,.12,.45,-2.55,.7,0,steel,carriage);
+ // Raised crosshead and hanging fork heels keep all cross-tank members above
+ // the rim. Only the narrow blades and the bar bundle descend into the water.
+ const forks=group(carriage);box(4.55,.22,.24,0,1.65,0,steel,forks);
+ for (let gap = 0; gap < forkCount; gap++) {
+   const x = firstBlockX + (gap + 0.5) * pitch;
+   box(0.14, 1.65, 0.2, x, 0.825, -0.12, steel, forks);
+   box(0.15, 0.16, 3.7, x, 0, -1.95, dark, forks);
+ }
+ const load = group();
+ for(let row=0;row<4;row++)for(let col=0;col<7-(row%2);col++){
+   const bar=cylinder(.075,2.95,0,.155+row*.133,(col-(6-(row%2))/2)*.15,hotWorkMat,load,20);bar.rotation.z=Math.PI/2;
+ }
+ for(const x of [-1,1]){
+   const corners=[[x,.08,-.54],[x,.65,-.54],[x,.65,.54],[x,.08,.54]];
+   corners.forEach((a,i)=>barBetween(a,corners[(i+1)%4],.018,edge,load));
+ }
+ return {
+   cutaway:false,
+   update(q){
+     const insert = interval(q, 0, 0.16);
+     const lift = interval(q, 0.17, 0.27);
+     const withdraw = interval(q, 0.28, 0.49);
+     const lower = interval(q, 0.5, 0.65);
+     const raise = interval(q, 0.78, 0.94);
+     carriage.position.z = 6 - 2.85 * insert + 2.85 * withdraw;
+     const pickupY = 1.64 + 0.27 * lift;
+     const dip = 1.47 * (lower - raise);
+     forks.position.y = pickupY - dip;
+     // The bundle rests on the blocks until the forks reach its underside.
+     load.position.set(0, Math.max(1.67, pickupY) - dip, 0.65 + 2.85 * withdraw);
+     const loadBottom = load.position.y + 0.08, loadTop = load.position.y + 0.63, loadZ = load.position.z;
+     const immersed=loadBottom<tank.water,agitation=immersed?1:0;
+     const points=water.geometry.attributes.position;
+     for(let i=0;i<points.count;i++)points.setZ(i,.008*Math.sin(points.getX(i)*8+q*70)*Math.cos(points.getY(i)*7-q*50)*(1+agitation));
+     points.needsUpdate=true;water.geometry.computeVertexNormals();rippleMat.opacity=agitation*.24;
+     ripples.forEach((r,i)=>{const size=.55+((q*6+i/3)%1)*.95;r.scale.set(size,size*.55,1);});
+     hotWorkMat.emissiveIntensity=.12*(1-interval(q,.55,.74));
+     return {insert,lift,withdraw,lower,raise,loadBottom,loadTop,loadZ,forkY:forks.position.y,immersed};
+   },
+   inspect(s){
+     const errors=[];
+     if(s.lift>.001&&s.insert<.999)errors.push('铲齿未完全伸入垫块间隙便开始托料');
+     if(s.withdraw>.001&&s.lift<.999)errors.push('长棒料未托起便退出炉口');
+     if(s.lower>.001&&s.withdraw<.999)errors.push('未完全退出炉口便下降');
+     if(s.immersed&&(s.loadZ-.54<tank.back||s.loadZ+.54>tank.front))errors.push('长棒料不在水槽内');
+     if(s.forkY-.08<tank.bottom)errors.push('铲齿碰到槽底');
+     if(s.forkY+1.54<tank.rim)errors.push('取料横梁碰到水槽边框');
+     if(s.lower>.999&&s.raise<.001&&s.loadTop>=tank.water)errors.push('长棒料未完全入水');
+     return errors;
+   }
+ };
 }
 function buildWalking(h){
  const {box,group,chamber,steel,edge,dark,workMat}=h;
@@ -627,10 +718,11 @@ export function mountFurnaceScene({canvas,kind,onReady,onError,onComplete,previe
     const bg=new THREE.Color('rgb(255,255,255)'),fg=new THREE.Color('rgb(26,28,31)'),muted=new THREE.Color('rgb(142,143,144)'),border=new THREE.Color('rgb(237,237,237)'),warm=new THREE.Color('rgb(226,85,7)'),cool=new THREE.Color('rgb(51,156,255)'),mix=(a,b,t)=>a.clone().lerp(b,t);
     h.theme({steel:mix(mix(muted,bg,.08),cool,.025),edge:mix(muted,bg,.4),dark:mix(muted,fg,.4),fastener:mix(border,fg,.26),ceramic:mix(bg,warm,.16),joint:mix(muted,warm,.06),hearth:mix(bg,warm,.18),work:mix(muted,fg,.18),heat:mix(warm,bg,.16),pipe:mix(warm,muted,.54)});h.compact(h.root);
     const bounds=new THREE.Box3();for(const q of [0,.25,.5,.75,1]){model.update(q);h.root.updateMatrixWorld(true);bounds.union(new THREE.Box3().setFromObject(h.root));}
-    const center=bounds.getCenter(new THREE.Vector3());camera.position.copy(center).add(new THREE.Vector3(7,5.4,9.3).normalize().multiplyScalar(22));camera.lookAt(center);camera.updateMatrixWorld(true);let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+    const view = kind === 'shovel' ? new THREE.Vector3(1.4, 5.2, 13.4) : new THREE.Vector3(7, 5.4, 9.3);
+    const center=bounds.getCenter(new THREE.Vector3());camera.position.copy(center).add(view.normalize().multiplyScalar(22));camera.lookAt(center);camera.updateMatrixWorld(true);let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
     for(const q of [0,.25,.5,.75,1]){model.update(q);h.root.updateMatrixWorld(true);h.root.traverse(o=>{if(!o.isMesh)return;const m=camera.matrixWorldInverse.clone().multiply(o.matrixWorld).elements,p=o.geometry.getAttribute('position').array;for(let i=0;i<p.length;i+=3){const x=p[i],y=p[i+1],z=p[i+2],sx=m[0]*x+m[4]*y+m[8]*z+m[12],sy=m[1]*x+m[5]*y+m[9]*z+m[13];minX=Math.min(minX,sx);maxX=Math.max(maxX,sx);minY=Math.min(minY,sy);maxY=Math.max(maxY,sy);}});}
     const shift=new THREE.Vector3((minX+maxX)/2,(minY+maxY)/2,0).applyQuaternion(camera.quaternion);camera.position.add(shift);camera.updateMatrixWorld(true);const fitX=(maxX-minX)/2*1.08,fitY=(maxY-minY)/2*1.08;
-    render=()=>{const progress=Math.min(1,time/endTime),q=preview?(progress<=.5?progress*.5:.77+(progress-.5)*.46):Math.max(0,Math.min(1,time/9.8)),cut=preview?0:time<.5?interval(time,0,.5):time<9.8?1:1-interval(time,9.8,10.2);model.update(q);h.setCut(cut);renderer.render(scene,camera);canvas.dataset.time=time.toFixed(2);canvas.dataset.progress=q.toFixed(4);canvas.dataset.cut=cut.toFixed(2);canvas.dataset.playing=String(!reducedMotion&&!document.hidden&&time<endTime);canvas.dataset.kind=kind;canvas.dataset.renderer='refined-v3';};
+    render=()=>{const progress=Math.min(1,time/endTime),q=preview?(progress<=.5?progress*.5:.77+(progress-.5)*.46):Math.max(0,Math.min(1,time/9.8)),cut=preview||model.cutaway===false?0:time<.5?interval(time,0,.5):time<9.8?1:1-interval(time,9.8,10.2);model.update(q);h.setCut(cut);renderer.render(scene,camera);canvas.dataset.time=time.toFixed(2);canvas.dataset.progress=q.toFixed(4);canvas.dataset.cut=cut.toFixed(2);canvas.dataset.playing=String(!reducedMotion&&!document.hidden&&time<endTime);canvas.dataset.kind=kind;canvas.dataset.renderer='refined-v3';};
     const resize=()=>{if(disposed)return;const {width,height}=canvas.getBoundingClientRect();if(!width||!height)return;renderer.setSize(width,height,false);const aspect=width/height,halfY=Math.max(fitY,fitX/aspect);camera.left=-halfY*aspect;camera.right=halfY*aspect;camera.top=halfY;camera.bottom=-halfY;camera.updateProjectionMatrix();render();onReady?.();};
     observer=new ResizeObserver(resize);observer.observe(canvas);canvas.addEventListener('webglcontextlost',lost);document.addEventListener('visibilitychange',visibility);resize();visibility();return {dispose};
   }catch(error){dispose();throw error;}

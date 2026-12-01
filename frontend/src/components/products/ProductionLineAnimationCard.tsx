@@ -23,10 +23,12 @@ type AnimationProduct = Pick<
 export function ProductionLineAnimationCard({
   product,
   locale = 'zh',
+  enableAnimation = false,
   cardStyles: card = defaultCardStyles,
 }: {
   product: AnimationProduct;
   locale?: 'zh' | 'en';
+  enableAnimation?: boolean;
   cardStyles?: typeof defaultCardStyles;
 }) {
   const english = locale === 'en';
@@ -40,7 +42,8 @@ export function ProductionLineAnimationCard({
   const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const active = mode !== 'idle';
+  const active = enableAnimation && mode !== 'idle';
+  const showPlayControl = enableAnimation && product.id !== 'forging-waste-heat-qt-line';
 
   const clearHover = useCallback(() => {
     if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
@@ -93,11 +96,11 @@ export function ProductionLineAnimationCard({
       className={`${card.productionLineCard} ${styles.card}`}
       data-production-line-card
       data-line-id={product.id}
-      data-line-preview={mode}
+      data-line-preview={enableAnimation ? mode : undefined}
       data-stage-details={active || undefined}
       data-preview-stage={active ? stage : undefined}
       onPointerEnter={(event) => {
-        if (event.pointerType !== 'mouse' || mode !== 'idle' || reducedMotion) return;
+        if (!enableAnimation || event.pointerType !== 'mouse' || mode !== 'idle' || reducedMotion) return;
         if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         clearHover();
         hoverTimer.current = setTimeout(play, 250);
@@ -144,34 +147,36 @@ export function ProductionLineAnimationCard({
             />
           </div>
         )}
-        <button
-          type="button"
-          className={styles.playButton}
-          aria-label={`${mode === 'playing' ? t('停止', 'Stop ') : mode === 'finished' ? t('重播', 'Replay ') : t('播放', 'Play ')}${product.name}${t('工艺演示', ' process demo')}`}
-          aria-pressed={mode === 'playing'}
-          onPointerEnter={clearHover}
-          onClick={() => {
-            if (mode === 'playing') stop();
-            else play();
-          }}
-        >
-          {mode === 'playing' ? (
-            <HiStop aria-hidden="true" />
-          ) : mode === 'finished' ? (
-            <HiArrowPath aria-hidden="true" />
-          ) : (
-            <HiPlay aria-hidden="true" />
-          )}
-          {mode === 'playing'
-            ? ready
-              ? t('停止演示', 'Stop demo')
-              : t('准备中…', 'Loading…')
-            : mode === 'finished'
-              ? t('重播演示', 'Replay demo')
-              : unavailable
-                ? t('重试演示', 'Retry demo')
-                : t('播放流程', 'Play process')}
-        </button>
+        {showPlayControl ? (
+          <button
+            type="button"
+            className={styles.playButton}
+            aria-label={`${mode === 'playing' ? t('停止', 'Stop ') : mode === 'finished' ? t('重播', 'Replay ') : t('播放', 'Play ')}${product.name}${t('工艺演示', ' process demo')}`}
+            aria-pressed={mode === 'playing'}
+            onPointerEnter={clearHover}
+            onClick={() => {
+              if (mode === 'playing') stop();
+              else play();
+            }}
+          >
+            {mode === 'playing' ? (
+              <HiStop aria-hidden="true" />
+            ) : mode === 'finished' ? (
+              <HiArrowPath aria-hidden="true" />
+            ) : (
+              <HiPlay aria-hidden="true" />
+            )}
+            {mode === 'playing'
+              ? ready
+                ? t('停止演示', 'Stop demo')
+                : t('准备中…', 'Loading…')
+              : mode === 'finished'
+                ? t('重播演示', 'Replay demo')
+                : unavailable
+                  ? t('重试演示', 'Retry demo')
+                  : t('播放流程', 'Play process')}
+          </button>
+        ) : null}
       </div>
       <h3 className={card.productionLineName} data-static-info aria-hidden={active || undefined}>
         <Link href={product.href} onClick={stop}>
