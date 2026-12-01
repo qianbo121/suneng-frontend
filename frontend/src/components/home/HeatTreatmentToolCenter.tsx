@@ -154,8 +154,9 @@ export function HeatTreatmentToolCenter({ articles, locale = 'zh' }: HeatTreatme
                     <Image
                       src={article.coverImage}
                       alt={article.title}
-                      width={220}
-                      height={124}
+                      {...(english && article.coverImage === '/images/news/english/atmosphere-pressure-review.png'
+                        ? { width: 1000, height: 905 }
+                        : { width: 220, height: 124 })}
                       sizes="(max-width: 760px) 96px, (max-width: 1024px) 40vw, 220px"
                       className={styles.articleImage}
                     />
