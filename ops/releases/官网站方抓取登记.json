@@ -1,0 +1,75 @@
+{
+  "fixedMarker": "SunengSiteAudit/1.0",
+  "markerExample": "Mozilla/5.0 (compatible; SunengSiteAudit/1.0; bot)",
+  "legacyUserAgents": {
+    "perf-desktop": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 perf-check",
+    "perf-mobile": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 perf-check"
+  },
+  "runs": [
+    {
+      "id": "306-audit-html",
+      "name": "第306版站方全站抓取",
+      "release": 306,
+      "markers": [
+        "audit"
+      ],
+      "reportedStart": "2026-12-01T12:36:00+08:00",
+      "reportedEnd": "2026-12-01T12:41:59+08:00",
+      "observedStart": "2026-12-01T12:35:54+08:00",
+      "observedEnd": "2026-12-01T12:41:48+08:00",
+      "parallel": 4,
+      "scope": "448 个网页地址",
+      "source": "站方原始抓取清单.zip#306/pages.jsonl",
+      "sourceSha256": "415bbce15e4ff7521f87bbdd2d4bf64a0d9030cdfd59e32ebfd4b82d246d10d2"
+    },
+    {
+      "id": "306-perf-html",
+      "name": "第306版站方全站性能读取",
+      "release": 306,
+      "markers": [
+        "perf-desktop"
+      ],
+      "reportedStart": "2026-12-01T12:48:00+08:00",
+      "reportedEnd": "2026-12-01T12:53:59+08:00",
+      "observedStart": "2026-12-01T12:48:21+08:00",
+      "observedEnd": "2026-12-01T12:53:35+08:00",
+      "parallel": 4,
+      "scope": "416 个网页，每页另读一次 robots.txt",
+      "source": "站方原始抓取清单.zip#306后两轮/html_fetch.json",
+      "sourceSha256": "6ef2813424950c30e370203c967f2fb81a1c0a7b21e3a47f8549cbfefea54378"
+    },
+    {
+      "id": "306-perf-browser",
+      "name": "第306版站方十页浏览器核查",
+      "release": 306,
+      "markers": [
+        "perf-desktop",
+        "perf-mobile"
+      ],
+      "reportedStart": "2026-12-01T12:59:00+08:00",
+      "reportedEnd": "2026-12-01T13:08:59+08:00",
+      "observedStart": "2026-12-01T12:56:45+08:00",
+      "observedEnd": "2026-12-01T13:04:08+08:00",
+      "parallel": 1,
+      "scope": "10 个页面，电脑、手机顺序共打开 20 次",
+      "source": "站方原始抓取清单.zip#306后两轮/lab.json",
+      "sourceSha256": "2bf13618434586558be942c16cb6ba136e6eb58f8f037bdfe2e7d1e592a57217"
+    },
+    {
+      "id": "307-audit-html",
+      "name": "第307版站方全站抓取",
+      "release": 307,
+      "markers": [
+        "audit"
+      ],
+      "reportedStart": "2026-12-01T15:50:51+08:00",
+      "reportedEnd": "2026-12-01T15:57:59+08:00",
+      "observedStart": "2026-12-01T15:50:41+08:00",
+      "observedEnd": "2026-12-01T15:58:15+08:00",
+      "parallel": 4,
+      "scope": "448 个网页地址",
+      "source": "站方原始抓取清单.zip#307/pages.jsonl",
+      "sourceSha256": "f6fea211e7abca2c984349a216ef4d653005cae2818a7a99861da4a7e5a9d271"
+    }
+  ]
+}
