@@ -17,7 +17,23 @@ for (const width of [1440, 390]) {
       }
       return route.continue();
     });
-    await page.goto('/en/products', { waitUntil: 'domcontentloaded' });
+    const animationRequests: string[] = [];
+    page.on('request', request => {
+      if (new URL(request.url()).pathname.startsWith('/animations/')) animationRequests.push(request.url());
+    });
+    const cardSelector = '[data-production-line-card], [data-furnace-item]';
+    async function checkStaticCards() {
+      const items = page.locator(cardSelector);
+      await expect(items.first()).toBeVisible();
+      await expect(items.getByRole('button', { name: /play/i })).toHaveCount(0);
+      await items.first().hover();
+      await expect(items.locator('canvas, [data-mode="playing"], [data-furnace-animation]')).toHaveCount(0);
+      expect(animationRequests).toEqual([]);
+    }
+    await page.goto('/en', { waitUntil: 'networkidle' });
+    await checkStaticCards();
+    await page.goto('/en/products', { waitUntil: 'networkidle' });
+    await checkStaticCards();
     const cards = page.locator('[data-production-line-card]');
     // The carousel regroups server-rendered cards for the actual viewport. Its
     // control is enabled only after that effect, so do not scroll stale cards.
@@ -37,24 +53,40 @@ for (const width of [1440, 390]) {
       })).toBe(true);
     }
     const first = cards.first();
-    await first.scrollIntoViewIfNeeded();
-    await first.getByRole('button', { name: /^Play / }).click();
-    await expect(first).toHaveAttribute('data-line-preview', 'playing');
-    await expect(first.locator('[data-ready="true"]')).toBeVisible();
-    await expect.poll(() => first.getAttribute('data-preview-stage'), { timeout: 20_000 }).not.toBe('0');
-    await first.screenshot({ path: info.outputPath('line-playing.png') });
-    await page.keyboard.press('Escape');
-    await expect(first).toHaveAttribute('data-line-preview', 'idle');
+    await first.locator('h3 a').click();
+    await expect(page).toHaveURL(/\/en\/products\/detail\/roller-mesh-belt-line$/);
+    const lineControl = page.locator('button').filter({ has: page.locator('[data-mode]') }).first();
+    await expect(lineControl).toHaveAttribute('aria-pressed', 'false');
+    await expect(lineControl.locator('[data-ready="true"]')).toHaveCount(0);
+    expect(animationRequests).toEqual([]);
+    await lineControl.click();
+    await expect(lineControl).toHaveAttribute('aria-pressed', 'true');
+    await expect(lineControl.locator('[data-ready="true"]')).toBeVisible();
+    const lineCanvas = lineControl.locator('canvas[data-stage]');
+    await expect(lineCanvas).toBeVisible();
+    await expect.poll(async () => Number(await lineCanvas.getAttribute('data-stage')), { timeout: 20_000 }).toBeGreaterThan(0);
+    await lineControl.screenshot({ path: info.outputPath('line-playing.png') });
+    await lineControl.click();
+    await expect(lineControl).toHaveAttribute('aria-pressed', 'false');
 
+    await page.goto('/en/products', { waitUntil: 'networkidle' });
+    const beforeFurnace = animationRequests.length;
     const furnace = page.locator('[data-furnace-item="box-furnace"]');
-    await furnace.getByRole('button', { name: 'Play Box Furnace demo', exact: true }).click();
-    const animation = furnace.locator('[data-furnace-animation]');
-    await expect(animation).toHaveAttribute('data-playing', 'true');
-    await expect(animation).toHaveAttribute('data-visible', 'true');
-    await expect(animation.locator('canvas')).toBeVisible();
-    await furnace.screenshot({ path: info.outputPath('furnace-playing.png') });
-    await page.keyboard.press('Escape');
-    await expect(animation).not.toHaveAttribute('data-playing', 'true');
+    await furnace.locator('a[data-furnace-media]').click();
+    await expect(page).toHaveURL(/\/en\/products\/detail\/box-furnace$/);
+    const furnaceControl = page.locator('#overview figure button[aria-pressed]');
+    await expect(furnaceControl).toHaveAttribute('aria-pressed', 'false');
+    await expect(furnaceControl.locator('canvas')).toHaveCount(0);
+    expect(animationRequests).toHaveLength(beforeFurnace);
+    await furnaceControl.click();
+    await expect(furnaceControl).toHaveAttribute('aria-pressed', 'true');
+    const canvas = furnaceControl.locator('canvas[data-ready-ms]');
+    await expect(canvas).toBeVisible();
+    await expect.poll(async () => Number(await canvas.getAttribute('data-progress'))).toBeGreaterThan(0);
+    await furnaceControl.screenshot({ path: info.outputPath('furnace-playing.png') });
+    await furnaceControl.click();
+    await expect(furnaceControl).toHaveAttribute('aria-pressed', 'false');
+    await expect(furnaceControl.locator('canvas')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(analytics).toEqual([]);
     expect(errors).toEqual([]);

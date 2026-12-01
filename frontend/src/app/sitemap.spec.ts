@@ -310,15 +310,18 @@ it('includes all four additional furnaces in both languages with reciprocal addr
   }
 });
 
-it('lists the reviewed gallery for the Chinese fork furnace and the existing English image', async () => {
+it('lists all four fork furnace gallery images in display order for both languages', async () => {
   const entries = await buildSitemap();
   const images = (locale: string) => entries.find((entry) =>
     entry.url.endsWith(`/${locale}/products/detail/shovel-furnace`))?.images?.map((url) => new URL(url).pathname);
-  expect(images('zh')).toEqual([
-    '/images/products/shovel-furnace/fork-quench-series/01-overview.webp',
-    '/images/products/shovel-furnace/fork-quench-series/02-loading.webp',
-  ]);
-  expect(images('en')).toEqual(['/images/home/product-center/additional-20260909/shovel-furnace.webp']);
+  const expected = [
+    '/images/products/shovel-furnace/fork-quench-series/01-overview-white-six-forks-v2.webp',
+    '/images/products/shovel-furnace/fork-quench-series/02-loading-clean-v2.webp',
+    '/images/products/shovel-furnace/fork-quench-series/03-front-quench-clean-v2.webp',
+    '/images/products/shovel-furnace/fork-quench-series/04-workshop-side-six-forks.webp',
+  ];
+  expect(images('zh')).toEqual(expected);
+  expect(images('en')).toEqual(expected);
 });
 
 it('emits reciprocal English news addresses only for complete translations with the English edit date', async () => {

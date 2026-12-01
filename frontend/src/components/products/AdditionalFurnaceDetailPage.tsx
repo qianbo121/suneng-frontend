@@ -12,11 +12,12 @@ import type { additionalFurnaces } from '@/lib/additional-furnaces';
 import { additionalFurnaceSelection } from '@/lib/additional-furnace-selection';
 import { additionalFurnaceDetailContent, shovelPriorityWorkpieces } from '@/lib/additional-furnace-detail-content';
 import {
-  shovelConfigurations, shovelDiagram, shovelEquipmentFeatures, shovelHeroImage,
-  shovelLoadingImage, shovelNamingSummary, shovelPagePath, shovelSearchSummary, shovelSupplyNotes, shovelTableColumns,
+  shovelConfigurations, shovelDiagram, shovelEquipmentFeatures, shovelGalleryImages,
+  shovelNamingSummary, shovelPagePath, shovelSearchSummary, shovelSupplyNotes, shovelTableColumns,
 } from '@/lib/shovel-furnace-configurations';
 import { getVerifiedSitemapLastModified } from '@/lib/seo/verified-sitemap-revisions';
 import { additionalFurnaceStructures, shovelQuenchCutaway } from '@/lib/additional-furnace-structure';
+import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
 import type { Locale } from '@/types/site';
 import { FurnaceCutawayDiagram } from './FurnaceCutawayDiagram';
 import { PitFurnaceFaq, PitFurnaceGallery } from './PitFurnaceDetailClient';
@@ -63,7 +64,8 @@ export function AdditionalFurnaceDetailPage({
   locale: Locale;
 }) {
   const en = locale === 'en';
-  const showShovelConfigurations = furnace.id === 'shovel-furnace' && locale === 'zh';
+  const isShovelFurnace = furnace.id === 'shovel-furnace';
+  const showShovelConfigurations = isShovelFurnace && locale === 'zh';
   const name = en ? furnace.nameEn : furnace.name;
   const copy = additionalFurnaceDetailContent[furnace.id];
   const faqs = copy.faqs.map((item) => ({
@@ -99,20 +101,19 @@ export function AdditionalFurnaceDetailPage({
       line: { ...calloutLineOrigins[part.position], x2: point.x, y2: point.y },
     };
   });
-  const gallery = [
-    {
-      src: showShovelConfigurations ? shovelHeroImage : structure.sceneImage ?? `/images/products/${furnace.id}/detail-v2-20260910/01-scene.webp`,
-      unoptimized: true,
-      alt: showShovelConfigurations ? '炉前水槽两侧的轨道通向炉口，叉料车在水槽上方托住一批长棒料。' : en ? `${name} and its loading area` : `${name}及装卸区`,
-      caption: showShovelConfigurations ? '叉车炉全景' : name,
-    },
-    showShovelConfigurations ? {
-      src: shovelLoadingImage,
-      unoptimized: true,
-      alt: '铲齿在炉前水槽上方托住成束长棒料，后方可见炉口与炉内垫块。',
-      caption: '铲齿托料',
-    } : cutaway,
-  ];
+  const gallery = isShovelFurnace
+    ? shovelGalleryImages.map(({ src, alt, caption }) => ({
+      src, alt: alt[locale], caption: caption[locale], unoptimized: true,
+    }))
+    : [
+      {
+        src: getHomepageFurnaceImage(furnace.id) ?? furnace.image,
+        alt: en ? `${name} equipment` : furnace.imageAlt,
+        caption: name,
+        unoptimized: true,
+      },
+      cutaway,
+    ];
   const sectionNav = [
     ['overview', en ? 'Overview' : '产品概述'],
     ...(showShovelConfigurations ? [['agreement-configurations', '协议配置'], ['equipment-features', '设备特点']] : []),
@@ -178,6 +179,9 @@ export function AdditionalFurnaceDetailPage({
             linkThumbnails={showShovelConfigurations}
             galleryLabel={en ? `${name} image selection` : `${name}图片选择`}
             imageButtonPrefix={en ? 'View image' : '查看图片'}
+            animationKind={furnace.animationKind}
+            animationLabel={en ? name + ' working principle animation' : name + '工作原理动画'}
+            animationLocale={locale}
           />
           <div className={shared.heroContent}>
             <p className={shared.heroEyebrow} lang="en">

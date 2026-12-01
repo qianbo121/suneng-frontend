@@ -6,7 +6,7 @@
 }
 
 .container {
-  width: var(--site-wide-width);
+  width: var(--site-page-width);
   margin-inline: auto;
 }
 
@@ -875,7 +875,7 @@
 
 @media (max-width: 767px) {
   .container {
-    width: var(--site-wide-width);
+    width: var(--site-page-width);
   }
 
   .section {

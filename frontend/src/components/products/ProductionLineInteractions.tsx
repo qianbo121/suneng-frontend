@@ -1,7 +1,7 @@
 'use client';
 
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
-import { HiArrowRight, HiXMark } from 'react-icons/hi2';
+import { HiArrowPath, HiArrowRight, HiPlay, HiStop, HiXMark } from 'react-icons/hi2';
 
 import type { LineForm, LineGalleryItem, LineImage } from '@/lib/production-line-types';
 import { siteSettings } from '@/mock/siteSettings';
@@ -20,15 +20,24 @@ import { buildLeadSourceSnapshot, trackLeadEvent } from '@/lib/api/lead-events';
 
 import styles from './FastenerLineDetailPage.module.css';
 import { ProductionLineImage } from './ProductionLineImage';
+import { ProductionLineAnimationScene } from './ProductionLineAnimationScene';
+import animationStyles from './ProductionLineHeroAnimation.module.css';
+
+type ProductionLineHeroAnimation = {
+  lineId: string;
+  title: string;
+};
 
 export function ProductionLineGallery({
   images,
   items,
   locale = 'zh',
+  animationLine,
 }: {
   images: Record<string, LineImage>;
   items: LineGalleryItem[];
   locale?: 'zh' | 'en';
+  animationLine?: ProductionLineHeroAnimation;
 }) {
   const [selected, setSelected] = useState<number | null>(
     items[0]?.fullAssetId === 'hero-line' ? 0 : null,
@@ -37,6 +46,10 @@ export function ProductionLineGallery({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const titleId = useId();
+  const [animationMode, setAnimationMode] = useState<'idle' | 'playing' | 'finished'>('idle');
+  const [animationSession, setAnimationSession] = useState(0);
+  const [animationReady, setAnimationReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const fullAssetId = selected === null ? null : items[selected]?.fullAssetId;
   const main = fullAssetId ? images[fullAssetId as keyof typeof images] : images['hero-line'];
   const preview =
@@ -51,6 +64,33 @@ export function ProductionLineGallery({
           }
         : items[previewIndex];
   const previewImage = preview ? images[preview.fullAssetId ?? preview.thumbnailAssetId] : null;
+  const activeAnimationLine = animationLine && main.src === images['hero-line'].src ? animationLine : null;
+  const canAnimate = Boolean(activeAnimationLine);
+  const animationActive = canAnimate && animationMode !== 'idle';
+  const animationControlLabel = animationMode === 'playing'
+    ? (locale === 'en' ? 'Stop animation' : '停止动画')
+    : animationMode === 'finished'
+      ? (locale === 'en' ? 'Replay animation' : '重播动画')
+      : (locale === 'en' ? 'Play animation' : '播放动画');
+
+  useEffect(() => {
+    if (!animationLine) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(motion.matches);
+    update();
+    motion.addEventListener('change', update);
+    return () => motion.removeEventListener('change', update);
+  }, [animationLine]);
+
+  const toggleAnimation = () => {
+    if (animationMode === 'playing') {
+      setAnimationMode('idle');
+      return;
+    }
+    setAnimationReady(false);
+    setAnimationSession((current) => current + 1);
+    setAnimationMode('playing');
+  };
 
   useEffect(() => {
     if (previewIndex === null) return;
@@ -70,24 +110,50 @@ export function ProductionLineGallery({
     <div className={styles.gallery}>
       <button
         type="button"
-        className={styles.heroPreviewButton}
-        aria-label={
-          main.src === images['hero-line'].src
+        className={`${styles.heroPreviewButton} ${canAnimate ? animationStyles.heroPreviewButton : ''}`}
+        aria-label={canAnimate
+          ? `${activeAnimationLine!.title}：${animationControlLabel}`
+          : main.src === images['hero-line'].src
             ? (locale === 'en' ? 'View complete line image' : '查看整线图片')
-            : (locale === 'en' ? `View ${items[selected!].label} image` : `查看${items[selected!].label}图片`)
-        }
-        aria-haspopup="dialog"
+            : (locale === 'en' ? `View ${items[selected!].label} image` : `查看${items[selected!].label}图片`)}
+        aria-pressed={canAnimate ? animationActive : undefined}
+        aria-haspopup={canAnimate ? undefined : 'dialog'}
         onClick={(event) => {
+          if (canAnimate) {
+            toggleAnimation();
+            return;
+          }
           triggerRef.current = event.currentTarget;
           setPreviewIndex(selected ?? -1);
         }}
       >
         <ProductionLineImage
           photo={main}
+          alt={animationActive ? '' : undefined}
           priority={main.src === images['hero-line'].src}
           className={styles.heroImage}
           sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 959px) calc(100vw - 80px), (max-width: 1199px) calc((100vw - 112px) / 2), (max-width: 1359px) calc(58vw - 65px), 724px"
         />
+        {canAnimate && animationActive ? (
+          <div className={animationStyles.heroAnimation} data-ready={animationReady}>
+            <ProductionLineAnimationScene
+              key={animationSession}
+              lineId={activeAnimationLine!.lineId}
+              title={activeAnimationLine!.title}
+              locale={locale}
+              reducedMotion={reducedMotion}
+              onStage={() => {}}
+              onReady={() => setAnimationReady(true)}
+              onComplete={() => setAnimationMode('finished')}
+              onError={() => setAnimationMode('idle')}
+            />
+          </div>
+        ) : null}
+        {canAnimate ? (
+          <span className={animationStyles.heroAnimationControl} data-mode={animationMode} aria-hidden="true">
+            {animationMode === 'playing' ? <HiStop /> : animationMode === 'finished' ? <HiArrowPath /> : <HiPlay />}
+          </span>
+        ) : null}
       </button>
       <div className={styles.thumbnails} aria-label={locale === 'en' ? 'Equipment images' : '设备图片'}>
         {items.map((item, index) => {
@@ -101,6 +167,7 @@ export function ProductionLineGallery({
               aria-pressed={selected === index && Boolean(item.fullAssetId)}
               aria-haspopup={item.fullAssetId ? undefined : 'dialog'}
               onClick={(event) => {
+                setAnimationMode('idle');
                 if (item.fullAssetId) setSelected(index);
                 else {
                   triggerRef.current = event.currentTarget;

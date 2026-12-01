@@ -272,6 +272,7 @@ export function ProductionLineDetailPage({ content, locale = 'zh' }: { content: 
               images={content.images}
               items={s.overview.gallery}
               locale={locale}
+              animationLine={{ lineId: content.pageId, title: s.overview.title }}
             />
           ) : (
             <ProductionLineHeroDiagram content={content} />

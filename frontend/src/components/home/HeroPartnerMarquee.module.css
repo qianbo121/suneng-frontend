@@ -12,7 +12,7 @@
   position: relative;
   z-index: 30;
   display: flex;
-  width: var(--site-wide-width);
+  width: var(--site-page-width);
   height: 100px;
   margin-inline: auto;
   overflow: hidden;
