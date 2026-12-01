@@ -45,7 +45,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const htmlLang = locale === 'en' ? 'en-US' : 'zh-CN';
 
   return (
-    <html lang={htmlLang} suppressHydrationWarning>
+    <html lang={htmlLang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <WebsiteReadingTracker />
