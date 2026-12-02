@@ -64,7 +64,6 @@ describe('prerendered news list rewrites', () => {
     for (const search of [
       'q=%E5%8F%B0%E8%BD%A6%E7%82%89',
       'topic=selection',
-      'format=infographic',
       'format=article&page=2',
       'furnace=pit&page=2',
       'sort=updated',
@@ -87,6 +86,13 @@ describe('prerendered news list rewrites', () => {
       expect(rewriteTarget(path), path).toBeNull();
     }
   });
+
+  it.each(['/zh/news?format=infographic', '/en/news?format=infographic&q=test&page=2'])(
+    'serves infographic list links in the initial document for %s', (path) => {
+      expect(rewriteTarget(path)).toBe(path.slice(0, 3) + '/news-prerendered/infographics');
+      expect(isInternalNewsListPath(rewriteTarget(path)!)).toBe(true);
+    },
+  );
 
   it('recognises direct requests for the internal route', () => {
     expect(isInternalNewsListPath('/zh/news-prerendered')).toBe(true);

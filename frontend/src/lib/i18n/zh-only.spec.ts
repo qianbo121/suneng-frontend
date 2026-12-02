@@ -1,6 +1,16 @@
 import { APPROVED_GUIDE_PATHS } from '@/lib/publication-scope';
 import { describe, expect, it } from 'vitest';
 import { isZhOnlyPath, localizeOrHideHref } from './zh-only';
+import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
+import { getInfographic, infographicResources } from '@/lib/infographics';
+
+it('advertises an English infographic only when its English edition exists', () => {
+  for (const { slug } of infographicResources) {
+    const path = '/infographics/' + slug;
+    expect(isZhOnlyPath(path)).toBe(!getInfographic(slug, 'en'));
+    expect(localizeOrHideHref(path, 'en')).toBe(slug === BUCKET_TEETH_INFOGRAPHIC_SLUG ? '/en' + path : null);
+  }
+});
 
 describe('case language availability', () => {
   it('links English readers only to approved English case pages', () => {

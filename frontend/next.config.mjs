@@ -14,6 +14,11 @@ const newsListFilterParams = ['q', 'topic', 'furnace', 'sort', 'format'].map((ke
 export const newsListPrerenderRewrites = [
   {
     source: '/:locale(zh|en)/news',
+    has: [{ type: 'query', key: 'format', value: 'infographic' }],
+    destination: '/:locale/news-prerendered/infographics',
+  },
+  {
+    source: '/:locale(zh|en)/news',
     has: [{ type: 'query', key: 'page', value: '(?<page>[1-9]\\d?|1\\d\\d|200)' }],
     missing: newsListFilterParams,
     destination: '/:locale/news-prerendered/:page',

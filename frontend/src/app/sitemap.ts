@@ -10,6 +10,7 @@ import type { MetadataRoute } from 'next';
 import { publicPathExists } from '@/lib/seo/config';
 import { absoluteUrl } from '@/lib/seo/metadata';
 import { getVerifiedSitemapLastModified } from '@/lib/seo/verified-sitemap-revisions';
+import { isReleasedMeshInfographic, meshInfographicSlugs, newChineseArticleSlugs } from '@/lib/seo/mesh-infographic-indexing';
 import { getAllNewsForDecisionCenter } from '@/lib/api/news';
 import { getReviewedEnglishNewsCover } from '@/lib/english-news-presentation';
 import { getNewsContentModifiedTime } from '@/lib/news-dates';
@@ -34,6 +35,9 @@ import {
 } from '@/lib/seo/page-data';
 import { Locale } from '@/types/site';
 
+const beijingCalendarDay = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+});
 const sitemapLocales: Locale[] = ['zh', 'en'];
 const zhOnlyLocales: Locale[] = ['zh'];
 const bilingualInfographicPath = `/infographics/${BUCKET_TEETH_INFOGRAPHIC_SLUG}`;
@@ -113,6 +117,16 @@ function route(url: string, options: Omit<SitemapEntry, 'url'>): SitemapEntry {
     ...rest,
     ...(validDate ? { lastModified: validDate } : {}),
   };
+}
+
+function collectMeshInfographicRoutes(): MetadataRoute.Sitemap {
+  return meshInfographicSlugs.filter(isReleasedMeshInfographic).map((slug) => {
+    const path = `/infographics/${slug}`;
+    return route(localizedPath('zh', path), {
+      changeFrequency: 'monthly', priority: 0.6,
+      alternates: routeAlternates(path, zhOnlyLocales),
+    });
+  });
 }
 
 function collectStaticRoutes(): MetadataRoute.Sitemap {
@@ -352,8 +366,9 @@ async function collectNewsRoutes(): Promise<MetadataRoute.Sitemap> {
       const sourceCover =
         (locale === 'en' && (article.englishCoverImage || getReviewedEnglishNewsCover(article.slug, article.coverImage))) || article.coverImage;
       const coverImage = sourceCover && reviewedNewsImage(sourceCover);
-      return route(localizedPath(locale, `/news/${article.slug}`), {
-        lastModified: safeLastModified(getNewsContentModifiedTime(article, locale)),
+      const modified = safeLastModified(getNewsContentModifiedTime(article, locale));
+      const entry = route(localizedPath(locale, `/news/${article.slug}`), {
+        lastModified: modified,
         changeFrequency: 'monthly',
         priority: 0.6,
         images:
@@ -362,6 +377,11 @@ async function collectNewsRoutes(): Promise<MetadataRoute.Sitemap> {
             : undefined,
         alternates: routeAlternates(`/news/${article.slug}`, locales),
       });
+      // These releases can straddle Beijing midnight. Each article supplies its own live timestamp.
+      if (locale === 'zh' && newChineseArticleSlugs.has(article.slug) && modified) {
+        entry.lastModified = beijingCalendarDay.format(modified);
+      }
+      return entry;
     });
   });
 }
@@ -395,6 +415,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...collectProductRoutes(),
     ...(await collectNewsRoutes()),
+    ...collectMeshInfographicRoutes(),
   ]
     .filter((item) => !isWithdrawnTechnicalPath(item.url))
     // A public page must not advertise a withdrawn language version either.

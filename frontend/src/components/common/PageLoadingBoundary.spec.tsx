@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { PageLoadingBoundary } from './PageLoadingBoundary';
 import { APPROVED_GUIDE_PATHS, APPROVED_PROCUREMENT_PATHS, ENGLISH_EQUIPMENT_PROCUREMENT_PATH, isWithdrawnRequestPath } from '@/lib/publication-scope';
 import { PUBLIC_CASE_SLUGS, PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public-case-allowlist';
+import meshInfographics from '@/lib/seo/mesh-infographic-indexing.json';
 
 const route = vi.hoisted(() => ({ pathname: '/zh/news' as string | null }));
 vi.mock('next/navigation', () => ({ usePathname: () => route.pathname }));
@@ -81,7 +82,17 @@ describe('plain news entry initial HTML', () => {
     expect(html).not.toContain('Shared pending');
   });
 
-  it.each(['/zh/infographics/mesh-belt-500-screws', '/zh/infographics/mesh-belt-u-bolt-rated-capacity/'])(
+  it.each([...meshInfographics.slugs.map((slug) => '/zh/infographics/' + slug),
+    '/zh/infographics/bucket-teeth-liners-furnace-selection', '/en/infographics/bucket-teeth-liners-furnace-selection',
+    '/zh/news-prerendered/infographics', '/en/news-prerendered/infographics'])(
+    'makes the approved infographic content visible without executing scripts at %s', async (pathname) => {
+      const html = await streamDelayedPage(pathname);
+      expect(html).toContain('<h1>Technical resources</h1>');
+      expect(html).not.toMatch(/<div hidden\b/);
+      expect(html).not.toContain('Shared pending');
+    },
+  );
+  it.each(['/zh/infographics/unknown', '/en/infographics/fork-long-bars-quench-transfer-time'])(
     'uses the shared article skeleton while infographic content is pending at %s', async (pathname) => {
       const html = await streamDelayedPage(pathname);
       expect(html).toContain('data-loading-variant="article-skeleton"');

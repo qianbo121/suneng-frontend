@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import revisions from './verified-sitemap-revisions.json';
+import meshBatch from './mesh-infographic-indexing.json';
 import { getVerifiedPublicationDay, getVerifiedSitemapLastModified, verifiedSitemapDay } from './verified-sitemap-revisions';
 
 // Independently reviewed release evidence, not build/commit timestamps:
@@ -233,6 +234,20 @@ describe('verified sitemap revision evidence', () => {
     for (const locale of ['zh', 'en']) {
       accepted[`/${locale}/case/stainless-strip-annealing-supply-scope`] = {
         modifiedOn: '2026-11-17', sourceCommit: '2436b77aed98c0e7701dd53b47c69aaf019e8b00',
+      };
+    }
+    // A stamped release copy must contain the entire reviewed batch with one date and content commit.
+    const graphics = meshBatch.slugs.map((slug) => '/zh/infographics/' + slug);
+    const articles = meshBatch.articleSlugs.flatMap((slug) => ['zh', 'en'].map((locale) => '/' + locale + '/news/' + slug));
+    const ledger: Record<string, { modifiedOn: string; sourceCommit: string; modifiedOnOffset?: string }> = revisions;
+    if (graphics.some((path) => Object.hasOwn(ledger, path))) {
+      const stamp = ledger[graphics[0]];
+      expect(stamp?.modifiedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(stamp.modifiedOn >= '2026-12-02').toBe(true);
+      expect(stamp.sourceCommit).toMatch(/^[a-f0-9]{40}$/);
+      expect(stamp.modifiedOnOffset).toBe('+08:00');
+      for (const path of [...graphics, ...articles]) accepted[path] = {
+        modifiedOn: stamp.modifiedOn, sourceCommit: stamp.sourceCommit, modifiedOnOffset: '+08:00',
       };
     }
     expect(revisions).toEqual(accepted);
