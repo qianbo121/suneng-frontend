@@ -8,6 +8,7 @@ import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Button, getButtonClass } from '@/components/ui/Button';
 import { InquiryContactOptions } from '@/components/lead/InquiryContactOptions';
 import { getStaticProductBySlug } from '@/constants/static-products';
+import { waterTougheningGuide } from '@/lib/water-toughening-guide';
 import type { additionalFurnaces } from '@/lib/additional-furnaces';
 import { additionalFurnaceSelection } from '@/lib/additional-furnace-selection';
 import { additionalFurnaceDetailContent, shovelPriorityWorkpieces } from '@/lib/additional-furnace-detail-content';
@@ -513,6 +514,11 @@ export function AdditionalFurnaceDetailPage({
                 </Link>
               ))}
             </div>
+            {showShovelConfigurations && (
+              <p className={styles.related}>
+                <Link href={`/zh/news/${waterTougheningGuide.slug}`}>{waterTougheningGuide.title}</Link>
+              </p>
+            )}
             {showShovelConfigurations && <p className={styles.related}><Link href="/zh/about#patent-06-gas-heated-rapid-solution-aluminum-tooth-furnace">查看燃气加热快速固溶铲齿炉专利</Link></p>}
             {!en ? (
               <p className={styles.related}>

@@ -1,6 +1,7 @@
 import type { InfographicResource } from './infographics';
 
 import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from './news-content-type';
+import { waterTougheningGuide } from './water-toughening-guide';
 
 export const forkFurnaceInfographics: InfographicResource[] = [
   {
@@ -30,8 +31,7 @@ export const forkFurnaceInfographics: InfographicResource[] = [
       '水槽按每炉入水的铸件重量核算，热料筐、吊具另计。河南省铸锻工业协会的工艺汇编按铸件重量的8–10倍配水，例如5吨铸件约配40–50吨水。连续生产还要核对下一炉入水前，水温能否降回要求。',
       '询价时，先让厂家按你最重的一炉料画出路线：工件怎么出炉、由谁承托、在哪里算完全入水。再让各家按同一批工件、同一计时起止点、同一水槽条件报价，分开写清炉体及温控、取料转运、水槽及循环冷却、安装调试和带料验收由谁负责。',
     ],
-    sourceNote:
-      '本文整理自江苏苏能工业炉官网文章《高锰钢斗齿和衬板做水韧处理，怎么选炉、找厂家？》',
+    sourceNote: `本文整理自江苏苏能工业炉官网文章《${waterTougheningGuide.title}》`,
     sourceUrl:
       'https://www.jssngyl.cn/zh/news/high-manganese-steel-bucket-teeth-liners-water-toughening-furnace',
     tags: [

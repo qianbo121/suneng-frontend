@@ -15,6 +15,19 @@ vi.mock('react', async (importOriginal) => ({
 const original = source as NewsApiItem;
 
 describe('reviewed news copy', () => {
+  it.each([
+    '高锰钢斗齿和衬板做水韧处理，怎么选炉、找厂家？',
+    '高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉？',
+  ])('updates only the two Chinese title fields of the published water-toughening guide', async (previousTitle) => {
+    const title = '高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉、怎么找厂家？';
+    const item = { ...original, id: 161, slug: 'high-manganese-steel-bucket-teeth-liners-water-toughening-furnace', titleZh: previousTitle, seoTitleZh: previousTitle };
+    expect(await applyReviewedNewsCopy(item)).toEqual({ ...item, titleZh: title, seoTitleZh: title });
+    for (const change of [{ slug: 'another-guide' }, { titleZh: '编辑另定的标题' }, { isPublished: false }]) {
+      const other = { ...item, ...change };
+      expect(await applyReviewedNewsCopy(other)).toBe(other);
+    }
+  });
+
   it('revises the reviewed source without changing identity, images, publication or English copy', async () => {
     const item = { ...original, contentEn: 'Existing English article', viewCount: 321 };
     const result = await applyReviewedNewsCopy(item);
