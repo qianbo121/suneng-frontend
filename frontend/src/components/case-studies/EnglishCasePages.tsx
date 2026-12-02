@@ -89,7 +89,7 @@ export function EnglishCaseArticle({ slug, searchParams }: { slug: string; searc
         {related.map((record) => <p key={record.id}><a href={`/en/case/${record.slug}`}>{record.title}</a></p>)}
         <p><a href="/en/products">Explore industrial furnaces and heat-treatment lines</a></p>
         <p><a href="/en/about#contact">Discuss your workpiece, process and supply requirements</a></p>
-        <p><a href={back}>← Back to case studies</a></p>
+        <p><a data-case-return href={back}>← Back to case studies</a></p>
       </section>
     </div>
     <JsonLd id="case-article-jsonld" data={[
@@ -128,7 +128,7 @@ export function EnglishCaseIndex({ query }: { query: CaseQuery }) {
       <div className="case-results-top"><h2 id="case-results-heading">Project records</h2><p>{result.total} {result.total === 1 ? 'record' : 'records'} found</p></div>
       <ActiveCaseFilters query={query} locale="en" />
       <div className="case-records">{result.items.map((item, index) => <article className="case-record" key={item.id} data-case-id={item.id}>
-        <a className="case-record-content" href={`/en/case/${item.slug}?returnTo=${encodeURIComponent(returnTo)}`}>
+        <a className="case-record-content" rel="noopener" href={`/en/case/${item.slug}`}>
           <figure className="case-record-cover"><div className="case-record-image">{item.cover ? <Image src={item.cover.src} alt={item.cover.alt} width={480} height={280} priority={index === 0} sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 999px) 200px, (max-width: 1279px) 240px, 280px" style={{ objectFit: item.cover.fit ?? 'contain' }} /> : <div className="case-text-cover"><span>{item.title}</span><strong>{labels[item.contentType]}</strong></div>}</div></figure>
           <div className="case-record-copy"><h3>{item.title}</h3><p className="case-record-summary">{item.summary}</p><span className="case-record-cta">{item.contentType === 'proposal' ? 'View Proposal' : 'View Case'} <span aria-hidden="true">{'>>'}</span></span></div>
         </a>

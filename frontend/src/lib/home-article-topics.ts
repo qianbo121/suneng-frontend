@@ -3,12 +3,18 @@ import {
   getNewsDecisionTopic,
   type NewsDecisionTopicId,
 } from '@/lib/news-decision-center';
+import { waterTougheningGuide } from './water-toughening-guide';
 import type { NewsListCardItem } from '@/types/news';
 import type { Locale } from '@/types/site';
 import { getNewsListCardHref } from '@/lib/news-list-resources';
 
 export const HOME_ARTICLE_TOPICS = NEWS_DECISION_TOPICS.filter((topic) => topic.id !== 'all');
 export type HomeArticleTopic = Exclude<NewsDecisionTopicId, 'all'>;
+
+export const pinnedSelectionArticles = [
+  { href: `/zh/news/${waterTougheningGuide.slug}`, title: waterTougheningGuide.title },
+  { href: '/zh/news/fork-furnaces-two-cooling-boxes-scheduling', title: '叉车炉配冷却箱，两台炉配两台箱够用吗？' },
+];
 
 // Homepage-specific compositions preserve the complete illustration in a wide cover.
 const HOME_ARTICLE_COVERS: Partial<Record<number, string>> = {
@@ -52,6 +58,8 @@ export function selectHomeArticlesForTopic(
   topic: HomeArticleTopic,
   limit = 4,
 ) {
-  // Keep each tab faithful to the resource center, even when it has fewer cards.
-  return articles.filter((article) => article.topic === topic).slice(0, limit);
+  const byDate = articles.filter((article) => article.topic === topic);
+  if (topic !== 'selection') return byDate.slice(0, limit);
+  const pinned = pinnedSelectionArticles.flatMap(({ href }) => articles.find((article) => article.href === href) ?? []);
+  return [...pinned, ...byDate.filter((article) => !pinned.includes(article))].slice(0, limit);
 }

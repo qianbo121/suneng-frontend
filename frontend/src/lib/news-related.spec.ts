@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import * as fastenerCase from './cases/fastener-case-entry';
 
 import { getNewsRelatedLinks } from '@/lib/news-related';
+import { waterTougheningGuide } from './water-toughening-guide';
 import { isWithdrawnTechnicalPath } from '@/lib/publication-scope';
 
 describe('case entrance after the carburizing article is edited', () => {
@@ -90,6 +91,15 @@ describe('news thematic internal links', () => {
 
 
 describe('news subject and language boundaries', () => {
+  it.each(['zh', 'en'] as const)('links both furnace types only on the water-toughening guide: %s', (locale) => {
+    const article = { slug: waterTougheningGuide.slug, titleZh: waterTougheningGuide.title, contentZh: '' };
+    const paths = (slug: string) => getNewsRelatedLinks({ ...article, slug }, locale).map(link => link.href);
+    const otherLinks = paths('another-article-with-the-same-title');
+    expect(otherLinks).not.toContain(`/${locale}/products/detail/shovel-furnace`);
+    expect(otherLinks[0]).toBe(`/${locale}/products/detail/trolley-furnace`);
+    expect(paths(article.slug)).toEqual([`/${locale}/products/detail/shovel-furnace`, ...otherLinks]);
+  });
+
   it('keeps a trolley topic ahead of incidental continuous-line and maintenance mentions', () => {
     const links = getNewsRelatedLinks({ titleZh: '台车炉温度均匀性怎么测？', summaryZh: '', contentZh: '可比较连续生产线的改造和维修。' });
     expect(links[0].href).toBe('/zh/products/detail/trolley-furnace');

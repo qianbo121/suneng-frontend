@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { caseSearchJsonLd } from '@/lib/cases/search-metadata';
 import { agreementSearchContent } from '@/lib/cases/agreement/search';
 
-export function AgreementPage({ data }: { data: AgreementCase }) {
+export function AgreementPage({ data, returnHref }: { data: AgreementCase; returnHref?: string }) {
   const english = data.locale === 'en';
   const compactFigures = data.metrics.length === 1 || data.metrics.length === 2;
   const label = (zh: string, en: string) => english ? en : zh;
@@ -20,7 +20,7 @@ export function AgreementPage({ data }: { data: AgreementCase }) {
 
   return (
     <article data-project-case="" className={styles.page} data-agreement={data.slug}>
-      <CaseHero data={data} image={search.image} compact={compactFigures} />
+      <CaseHero data={data} image={search.image} compact={compactFigures} returnHref={returnHref} />
 
       <div className={`site-page-container ${styles.content}`}>
         <ProjectFigures data={data} compact={compactFigures} />

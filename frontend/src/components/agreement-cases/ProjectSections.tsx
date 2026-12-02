@@ -73,7 +73,7 @@ export function CaseHero({ data, image, compact = false, category, returnHref }:
         className={styles.panorama} src={image} alt={data.heroAlt} />}
       <div className={`site-page-container ${styles.heroInner}`}>
         <div className={styles.copy}>
-          <Breadcrumb locale={data.locale} tone="light" className={styles.category} currentLabel={category} items={[{ label: english ? 'Case studies' : '项目案例', href: returnHref }]} />
+          <Breadcrumb locale={data.locale} tone="light" className={styles.category} currentLabel={category} lastIsParent={!category} items={[{ label: english ? 'Case studies' : '项目案例', href: returnHref ?? `/${data.locale}/case` }]} />
           <CaseTitle title={data.title} english={english} />
           <p className={styles.summary}>{data.summary}</p>
           {english ? (

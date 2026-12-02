@@ -1,4 +1,4 @@
-Suneng’s fork-handling furnace carries long bars parallel to the furnace door. A charging car lifts the complete batch between the hearth supports. The agreement permits no more than 30 seconds from first outward movement to full immersion with 5 tonnes of workpieces.
+Suneng’s fork-handling furnace carries long bars parallel to the furnace door. A charging car lifts the complete batch between the hearth supports. The agreement allows up to 30 seconds from furnace discharge to entry into water. Suneng times 5 tonnes of workpieces only, from their first outward movement after the door is fully open to full batch immersion.
 
 ## Project features
 

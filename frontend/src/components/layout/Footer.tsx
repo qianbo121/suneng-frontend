@@ -2,6 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react';
 import Image from 'next/image';
+import { useSelectedLayoutSegment } from 'next/navigation';
 import { HiEnvelope, HiMapPin, HiPhone } from 'react-icons/hi2';
 
 import { trackContactEntry } from '@/lib/api/contact-events';
@@ -112,6 +113,18 @@ function BrandBlock({
   locale: Locale;
 }) {
   const { desktop } = FOOTER_TOKENS;
+  const isChineseHome = useSelectedLayoutSegment() === null && locale === 'zh';
+  let brandIntro: ReactNode = copy.brandIntro;
+  if (isChineseHome) {
+    brandIntro = '江苏苏能工业炉有限公司是工业炉设备制造商，设计制造叉车炉、台车炉、网带炉、井式炉、箱式炉等热处理炉和热处理生产线，生产基地在江苏泰州。';
+  } else if (locale === 'zh') {
+    brandIntro = (
+      <>
+        <span className="block xl:inline">专注热处理工业炉研发制造，</span>
+        <span className="block xl:inline">提供设计、制造、安装与售后服务。</span>
+      </>
+    );
+  }
 
   return (
     <div className="site-footer__brand flex flex-col items-center text-center xl:items-start xl:text-left">
@@ -135,12 +148,10 @@ function BrandBlock({
       </div>
 
       <p
-        className={`${FOOTER_TOKENS.fontClass} mt-[14px] max-w-[340px] text-[var(--home-font-secondary-size,15px)] leading-[var(--home-font-secondary-line,26px)] text-[var(--footer-muted-color)]`}
+        id={isChineseHome ? 'manufacturer-info' : undefined}
+        className={`${FOOTER_TOKENS.fontClass} mt-[14px] max-w-[340px] text-[var(--home-font-secondary-size,15px)] leading-[var(--home-font-secondary-line,26px)] text-[var(--footer-muted-color)]${isChineseHome ? ' scroll-mt-28 text-left' : ''}`}
       >
-        {locale === 'zh' ? <>
-          <span className="block xl:inline">专注热处理工业炉研发制造，</span>
-          <span className="block xl:inline">提供设计、制造、安装与售后服务。</span>
-        </> : copy.brandIntro}
+        {brandIntro}
       </p>
 
       <div className="mt-[18px] flex flex-col gap-[10px]">

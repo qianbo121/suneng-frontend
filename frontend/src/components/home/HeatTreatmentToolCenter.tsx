@@ -7,6 +7,7 @@ import { HiChevronDoubleRight } from 'react-icons/hi2';
 
 import {
   HOME_ARTICLE_TOPICS,
+  pinnedSelectionArticles,
   selectHomeArticlesForTopic,
   type HomeArticleTopic,
   type HomeTopicArticle,
@@ -18,6 +19,7 @@ import styles from './HeatTreatmentToolCenter.module.css';
 type HeatTreatmentToolCenterProps = {
   articles: HomeTopicArticle[];
   locale?: 'zh' | 'en';
+  temporarilyUnavailable?: boolean;
 };
 
 const dateFormatter = new Intl.DateTimeFormat('zh-CN', {
@@ -34,7 +36,7 @@ function formatDate(value: string) {
   return dateFormatter.format(date).replaceAll('/', '.');
 }
 
-export function HeatTreatmentToolCenter({ articles, locale = 'zh' }: HeatTreatmentToolCenterProps) {
+export function HeatTreatmentToolCenter({ articles, locale = 'zh', temporarilyUnavailable = false }: HeatTreatmentToolCenterProps) {
   const english = locale === 'en';
   const [activeTopic, setActiveTopic] = useState<HomeArticleTopic>('selection');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -142,6 +144,12 @@ export function HeatTreatmentToolCenter({ articles, locale = 'zh' }: HeatTreatme
                 </div>
               </Link>
             </article>
+          ) : !english && activeTopic === 'selection' && temporarilyUnavailable ? (
+            <ul className={styles.articleList}>
+              {pinnedSelectionArticles.map(({ href, title }) => (
+                <li key={href}><Link href={href}>{title}</Link></li>
+              ))}
+            </ul>
           ) : (
             <p>{english ? 'No resources in this category yet.' : '该分类资料正在整理，可先查看全部资料。'}</p>
           )}

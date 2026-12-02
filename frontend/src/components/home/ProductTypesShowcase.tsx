@@ -328,9 +328,12 @@ export function ProductTypesShowcase({ locale = 'zh' }: { locale?: 'zh' | 'en' }
         </p>
 
         <div className={styles.furnaceGrid} role="group" aria-label={t('单炉产品类型', 'Individual furnace types')}>
-          {homeSingleFurnaces.map((item) => (
-            <HomeFurnaceCard key={item.id} item={item} locale={locale} />
-          ))}
+          {homeSingleFurnaces.map((item) => {
+            const homeItem = !english && item.id === 'shovel-furnace'
+              ? { ...item, description: '叉车炉又称铲齿炉，快速淬火配置也称叉车式快速淬火炉、叉车式淬火炉。铲齿取件，快速转运。' }
+              : item;
+            return <HomeFurnaceCard key={item.id} item={homeItem} locale={locale} />;
+          })}
         </div>
       </div>
     </section>

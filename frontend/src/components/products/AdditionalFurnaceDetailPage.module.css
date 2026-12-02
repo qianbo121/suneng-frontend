@@ -72,6 +72,12 @@
 .agreementTable thead th:nth-child(5) { white-space: nowrap; }
 .agreementTable th { color: var(--pit-ink); font-weight: 650; }
 .agreementTable tbody th { white-space: nowrap; }
+.page[data-locale="en"] .agreementTable :is(td, th) { white-space: normal; }
+.caseAnchor, .forkResources a { color: var(--pit-blue); text-decoration: underline; text-underline-offset: 3px; }
+.forkResources { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 16px 32px; }
+.forkResources h3 { color: var(--pit-deep); font-weight: 650; }
+.forkResources ul { padding-inline-start: 1.2rem; list-style: disc; }
+.forkResources li { margin-block: .45rem; overflow-wrap: anywhere; }
 .agreementTable td { font-variant-numeric: tabular-nums; }
 .agreementTable td:nth-child(3) { white-space: nowrap; }
 .agreementTable :is(th, td):nth-child(n+4) { text-align: right; }

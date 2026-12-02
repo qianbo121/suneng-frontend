@@ -10,6 +10,7 @@ type ReviewedCopy = {
   summaryZh: string;
   seoDescriptionZh: string;
   titleZh?: string;
+  summarySentenceLimitZh?: 3;
 };
 
 // Apply only to the reviewed, still-published source version. A later CMS edit
@@ -48,6 +49,7 @@ export async function applyReviewedNewsCopy(item: NewsApiItem): Promise<NewsApiI
     contentZh: revision.contentZh,
     summaryZh: revision.summaryZh,
     seoDescriptionZh: revision.seoDescriptionZh,
+    ...(revision.summarySentenceLimitZh ? { summarySentenceLimitZh: revision.summarySentenceLimitZh } : {}),
     contentUpdatedAt: revision.reviewedAt,
   };
 }

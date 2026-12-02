@@ -38,7 +38,10 @@ export default async function Page({ params, searchParams }: Props) {
     return <ForkReview key={slug} slug={slug} locale={locale === 'en' ? 'en' : 'zh'} returnHref={returnHref} />;
   }
   const agreement = readAgreement(locale, slug);
-  if (agreement) return <AgreementPage data={agreement} />;
+  if (agreement) {
+    const target = (await searchParams).returnTo;
+    return <AgreementPage data={agreement} returnHref={locale === 'en' ? englishCaseReturn(target) : safeCaseReturn(target)} />;
+  }
   if (locale === 'en') return <EnglishCaseArticle slug={slug} searchParams={await searchParams} />;
   if (locale !== 'zh') notFound();
   return <CaseArticlePage slug={slug} searchParams={await searchParams} />;

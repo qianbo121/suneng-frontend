@@ -1,7 +1,7 @@
 {
   "id": "fork-review-02",
   "slug": "fork-pipe-flange-solution-treatment",
-  "title": "不锈钢管件与法兰固溶，整筐 7 吨、50 秒内入水",
+  "title": "不锈钢管件与法兰固溶，工件连筐 7 吨，从开始出炉到整批浸没不超过 50 秒",
   "summary": "苏能这台电加热叉车炉用于不锈钢管件和法兰固溶，加热功率 420 千瓦。工件连筐共 7 吨，保温后由叉料车整筐送入水槽，从工件开始外移到全部浸没要求不超过 50 秒。",
   "body": "fork-pipe-flange-solution-treatment.md",
   "publicationStatus": "published",
@@ -48,5 +48,5 @@
     "fit": "contain"
   },
   "listTitle": "管件整筐固溶，50 秒内入水",
-  "listSummary": "420 千瓦箱式电阻炉加热管件和法兰。工件连筐共 7 吨，整筐出炉到全部浸没要求不超过 50 秒。"
+  "listSummary": "420 千瓦箱式电阻炉加热管件和法兰。协议约定出炉至入水不超过 50 秒。按苏能的计时口径，工件和料筐合计 7 吨，从工件开始向炉外移动计到整批全部浸没。"
 }
