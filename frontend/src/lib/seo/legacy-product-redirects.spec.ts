@@ -41,7 +41,10 @@ const verifiedAnnealingFurnaces = ['193', '194', '195', '196'].map((id) => [id, 
 const reassignedEquipmentMappings = [
   ['122', '/zh/products/detail/box-furnace'],
   ['124', '/zh/products/detail/box-furnace'],
+  ['144', '/zh/products/detail/shovel-furnace'],
   ['145', '/zh/products/detail/gas-nitriding-furnace'],
+  ['146', '/zh/products/detail/aluminum-solution-aging-line'],
+  ['149', '/zh/products/detail/aluminum-solution-aging-line'],
 ] as const;
 const approvedUiProcurementMappings = [
   ['132', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
@@ -50,10 +53,7 @@ const approvedUiProcurementMappings = [
   ['138', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['139', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
   ['140', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
-  ['144', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
-  ['146', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['148', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
-  ['149', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['151', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['153', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['155', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
@@ -345,8 +345,8 @@ describe('verified original-PHP product redirects', () => {
     // All redirect destinations and rejection rules are unchanged.
     expect(createHash('sha256').update(baseline).digest('hex'))
       .toBe('ce89cb24d799456c156e21bcf0cad2d78223216e36b86a54e87f39ade205f8e8');
-    expect(approvedUiProcurementMappings).toHaveLength(52);
-    expect(reassignedEquipmentMappings).toHaveLength(3);
+    expect(approvedUiProcurementMappings).toHaveLength(49);
+    expect(reassignedEquipmentMappings).toHaveLength(6);
     expect(new Set(approvedUiProcurementMappings.map(([, path]) => new URL('https://www.jssngyl.cn' + path).hash)).size).toBe(9);
   });
 
