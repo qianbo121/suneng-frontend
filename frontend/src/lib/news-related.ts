@@ -2,6 +2,7 @@ import { getReviewedManufacturerLinks } from './news-manufacturer-related';
 import DOMPurify from 'isomorphic-dompurify';
 import { FASTENER_CASE_PATH, FASTENER_CASE_TITLE } from './cases/fastener-case-entry';
 import { canLinkFastenerCase } from './news-fastener-case-link';
+import { waterTougheningGuide } from './water-toughening-guide';
 import { isWithdrawnTechnicalPath, isHiddenCaseEntry } from '@/lib/publication-scope';
 import type { NewsApiItem } from '@/types/news';
 
@@ -55,6 +56,12 @@ const LINKS = {
     description: '查看已公开的项目边界、设计参数和交付口径。',
     href: '/zh/case/stainless-strip-annealing-supply-scope',
   },
+  shovel: {
+    kind: '产品',
+    title: '叉车炉（铲齿炉）',
+    description: '核对整批取件、转移入水的装料方式和计时条件。',
+    href: '/zh/products/detail/shovel-furnace',
+  },
   trolley: {
     kind: '产品',
     title: '台车式热处理炉',
@@ -88,8 +95,9 @@ const LINKS = {
   meshBeltCarburizingLine: { kind: '产品', title: '网带式渗碳淬火生产线', description: '核对层深、心部性能、渗碳时间与后续淬火回火。', href: '/zh/products/detail/mesh-belt-carbonitriding-line' },
 } satisfies Record<string, NewsRelatedLink>;
 
-// Exact Chinese article links from the reviewed procurement-entry preview.
+// The water-toughening guide compares the same two furnace types in both languages.
 const ARTICLE_PRODUCT_LINKS: Record<string, NewsRelatedLink[]> = {
+  [waterTougheningGuide.slug]: [LINKS.shovel, LINKS.trolley],
   "bolts-nuts-shared-heat-treatment-line-loading-transfer": [
     {
       "kind": "产品",
@@ -191,6 +199,7 @@ const ENGLISH_LINKS: Record<string, Omit<NewsRelatedLink, 'kind'>> = {
   [LINKS.continuous.href]: { title: 'Equipment selection and project scope', description: 'Connect process stages, throughput, cooling, transfer and control interfaces.', href: '/en/service/selection-retrofit-guide' },
   [LINKS.annealingProduct.href]: { title: 'Annealing and solution treatment line', description: 'Review process zones, cooling and control boundaries.', href: '/en/products/detail/annealing-solution-line' },
   [LINKS.trolley.href]: { title: 'Trolley furnace', description: 'Review loading, working dimensions, heating and acceptance conditions.', href: '/en/products/detail/trolley-furnace' },
+  [LINKS.shovel.href]: { title: 'Fork-handling furnace', description: 'Review batch loading and how to time the transfer from the furnace into water.', href: '/en/products/detail/shovel-furnace' },
   [LINKS.box.href]: { title: 'Box furnace', description: 'Check workpieces, loading, working zone and temperature conditions.', href: '/en/products/detail/box-furnace' },
   [LINKS.pit.href]: { title: 'Pit furnace', description: 'Check workpiece length, effective depth, lifting and measurement conditions.', href: '/en/products/detail/pit-furnace' },
   [LINKS.roller.href]: { title: 'Roller-hearth furnace', description: 'Check workpiece support, transfer cycle and upstream/downstream interfaces.', href: '/en/products/detail/roller-hearth-furnace' },
@@ -209,7 +218,7 @@ export function getNewsRelatedLinks(
   locale: 'zh' | 'en' = 'zh',
   renderedBody = item.contentZh,
 ): NewsRelatedLink[] {
-  const articleLinks = locale === 'zh' && item.slug
+  const articleLinks = item.slug && (locale === 'zh' || item.slug === waterTougheningGuide.slug)
     && Object.prototype.hasOwnProperty.call(ARTICLE_PRODUCT_LINKS, item.slug)
     ? ARTICLE_PRODUCT_LINKS[item.slug] : undefined;
   const reviewedLinks = locale === 'zh' ? getReviewedManufacturerLinks(item.titleZh) : undefined;

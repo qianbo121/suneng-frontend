@@ -1,8 +1,8 @@
 import { getProductionLineContent } from '@/lib/production-line-content';
 
 export const HOME_SEO = {
-  title: '热处理炉厂家｜台车炉、箱式炉、网带炉定制',
-  description: '江苏苏能工业炉位于江苏泰州，提供台车炉、箱式炉、网带炉等热处理炉定制，以及热处理生产线配套与设备改造服务。',
+  title: '热处理炉厂家｜叉车炉、台车炉、箱式炉、网带炉定制',
+  description: '江苏苏能工业炉位于江苏泰州，提供叉车炉、台车炉、箱式炉、网带炉等热处理炉定制，以及热处理生产线配套与设备改造服务。',
   keywords: ['江苏苏能工业炉', '工业炉', '热处理炉', '热处理设备', '非标工业炉'],
 };
 

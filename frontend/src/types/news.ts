@@ -24,6 +24,8 @@ export type NewsApiItem = {
   titleZh: string;
   titleEn?: string | null;
   summaryZh?: string | null;
+  /** When an approved Chinese summary needs the third sentence to state a measurement condition. */
+  summarySentenceLimitZh?: 3;
   summaryEn?: string | null;
   contentZh?: string | null;
   contentEn?: string | null;

@@ -15,6 +15,13 @@ const candidates: NewsContinueReadingCandidate[] = [
 ];
 
 describe('selectNewsContinueReadingItems', () => {
+  it('retains the water-toughening guide in procurement reading lists and displays its new headline', () => {
+    const title = '高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉、怎么找厂家？';
+    const guide = { id: 161, slug: 'high-manganese-steel-bucket-teeth-liners-water-toughening-furnace', title, titleZh: title };
+    const source = { id: 1, slug: 'how-to-buy', titleZh: '工业炉采购找谁？' };
+    expect(selectNewsContinueReadingItems(source, [guide])).toEqual([guide]);
+  });
+
   it('排除当前文章，优先同工件工艺与下一步采购，而非后台分类', () => {
     const result = selectNewsContinueReadingItems(
       { id: 1, slug: 'current', titleZh: '螺栓网带炉调质条件', categoryId: 1 },

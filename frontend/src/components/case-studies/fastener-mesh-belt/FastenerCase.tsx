@@ -17,13 +17,13 @@ const features = [
   ['分区控温，记录可查', '淬火炉分 3 区、回火炉分 4 区控温，可按时段查询温度记录。'],
 ];
 
-export function FastenerCase() {
+export function FastenerCase({ returnHref = '/zh/case' }: { returnHref?: string } = {}) {
   return <article data-project-case="" className={s.page}>
     <header className={s.hero} data-cover="workpiece">
       <Image className={s.panorama} src={fastenerCaseSearchContent.image} alt={fastenerCaseSearchContent.imageAlt} fill sizes="(max-width: 720px) 100vw, 56vw" priority />
       <div className={`site-page-container ${s.heroInner}`}><div className={s.copy}>
         <Breadcrumb locale="zh" tone="light" className={s.category}
-          items={[{ label: '项目案例', href: '/zh/case' }]} currentLabel="紧固件网带炉" />
+          items={[{ label: '项目案例', href: returnHref }]} currentLabel="紧固件网带炉" />
         <h1>{fastenerCaseSearchContent.title}</h1>
         <p className={s.summary}>{fastenerCaseSearchContent.description}</p>
         <CaseSourceLine slug="fastener-mesh-belt-quenching-carburizing" className={s.projectState} />

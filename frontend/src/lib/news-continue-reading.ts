@@ -1,5 +1,5 @@
 import { getCanonicalNewsSlug } from '@/lib/news-routing';
-import { getNewsFurnaceFilters, type NewsFurnaceFilterId } from '@/lib/news-decision-center';
+import { getNewsFurnaceFilters, newsClassificationTitle, type NewsFurnaceFilterId } from '@/lib/news-decision-center';
 
 export type NewsContinueReadingCandidate = {
   id: number;
@@ -26,8 +26,8 @@ const WORKPIECES = [
 const PROCESSES = [/渗碳|碳氮共渗/, /氮化/, /退火/, /回火/, /淬火|调质/, /固溶/, /去应力/];
 const PROCUREMENT = /采购|报价|价格|多少钱|供应商|厂家|集成商|交钥匙|找谁|咨询/;
 
-function subject(item: { title?: string; titleZh?: string; furnaces?: NewsFurnaceFilterId[] }) {
-  const title = item.titleZh || item.title || '';
+function subject(item: CurrentNewsArticle & { title?: string }) {
+  const title = newsClassificationTitle(item.id, item.slug, item.titleZh || item.title || '');
   return {
     title,
     furnaces: item.furnaces ?? getNewsFurnaceFilters({

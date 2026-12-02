@@ -14,6 +14,7 @@ type BreadcrumbProps = {
   className?: string;
   tone?: 'light' | 'dark';
   items?: BreadcrumbItem[];
+  lastIsParent?: boolean;
 };
 
 type BreadcrumbItem = {
@@ -39,6 +40,7 @@ export function Breadcrumb({
   className,
   tone = 'light',
   items,
+  lastIsParent = false,
 }: BreadcrumbProps) {
   const pathname = usePathname();
   const currentLocale = (locale === 'en' ? 'en' : 'zh') as Locale;
@@ -77,7 +79,7 @@ export function Breadcrumb({
         {homeLabel}
       </Link>
       {crumbs.map((crumb, index) => {
-        const isCurrent = index === crumbs.length - 1;
+        const isCurrent = index === crumbs.length - 1 && !lastIsParent;
 
         return (
           <div key={`${crumb.href}-${index}`} className="flex items-center gap-2">

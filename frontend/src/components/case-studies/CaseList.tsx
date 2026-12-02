@@ -16,18 +16,8 @@ const sortLabels = {
   year: '项目年份',
 } satisfies Record<CaseQuery['sort'], string>;
 
-const scrollKey = (url: string) => `case-scroll:${url}`;
-function saveScroll(url: string) {
-  try {
-    sessionStorage.setItem(scrollKey(url), String(window.scrollY));
-  } catch {
-    /* storage is optional */
-  }
-}
-
 export function CaseList({ initial, query, selected }: { initial: CasePageResult; query: CaseQuery; selected?: ReactNode }) {
   const result = initial;
-  const listHref = caseListHref(query, { page: result.page, from: result.from });
   const sortRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     function closeSortOnOutsidePress(event: PointerEvent) {
@@ -38,20 +28,6 @@ export function CaseList({ initial, query, selected }: { initial: CasePageResult
     }
     document.addEventListener('pointerdown', closeSortOnOutsidePress, true);
     return () => document.removeEventListener('pointerdown', closeSortOnOutsidePress, true);
-  }, []);
-
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(scrollKey(listHref));
-      if (saved) {
-        requestAnimationFrame(() => window.scrollTo(0, Number(saved)));
-        sessionStorage.removeItem(scrollKey(listHref));
-      }
-    } catch {
-      /* URL state still works without storage */
-    }
-    // Restore once on document navigation, including an explicit return from detail.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -71,7 +47,7 @@ export function CaseList({ initial, query, selected }: { initial: CasePageResult
       {selected}
       <div className="case-records">
         {result.items.map((item, index) => (
-          <CaseCard key={item.id} item={item} returnTo={listHref} priority={index === 0} />
+          <CaseCard key={item.id} item={item} priority={index === 0} />
         ))}
         {!result.items.length && (
           <div className="case-empty">
@@ -97,14 +73,12 @@ export function CaseList({ initial, query, selected }: { initial: CasePageResult
 
 function CaseCard({
   item,
-  returnTo,
   priority,
 }: {
   item: CaseCardData;
-  returnTo: string;
   priority: boolean;
 }) {
-  const href = `/zh/case/${item.slug}?returnTo=${encodeURIComponent(returnTo)}`;
+  const href = `/zh/case/${item.slug}`;
   const title = item.listTitle || item.title;
   const divider = title.indexOf('：');
   const subject = divider > 0 ? title.slice(0, divider) : title;
@@ -129,7 +103,6 @@ function CaseCard({
       event.preventDefault();
       return;
     }
-    saveScroll(returnTo);
     trackLeadEvent('cta_click', {
       pageType: 'case',
       properties: { caseId: item.id, position: 'list_record' },
@@ -139,6 +112,7 @@ function CaseCard({
     <article className="case-record" data-case-id={item.id} data-has-cover={Boolean(item.cover)}>
       <a
         className="case-record-content"
+        rel="noopener"
         href={href}
         onClick={openCase}
         onPointerDown={(event) => {
@@ -179,7 +153,7 @@ function CaseCard({
 export function CaseBackLink({ href }: { href: string }) {
   // The validated server URL is also a functional link with JavaScript disabled.
   return (
-    <a className="case-back" href={href}>
+    <a className="case-back" data-case-return href={href}>
       ← 返回项目案例
     </a>
   );

@@ -27,33 +27,33 @@ export const additionalFurnaceDetailContent: Record<string, DetailContent> = {
   'shovel-furnace': {
     title: c(
       '叉车炉｜长棒料淬火与管件固溶',
-      'Fork-Handling Furnace | Batch Heating and Load Transfer',
+      'Fork-Handling Furnace for Long-Bar Quenching and Solution Treatment of Pipe Fittings',
     ),
     description: c(
       `${shovelNamingSummary}专用叉料车可将长棒料或整筐不锈钢管件、法兰送入炉前水槽。选快速淬火炉时，先核对整批载荷和入水时间。铜合金线材卷退火时，一台叉料车可为多个炉室装卸。`,
-      'For castings, forgings and batch loads that can be supported by forks. Confirm clearance beneath the load, centre of gravity and the unloading route before coordinating the chamber, handler and downstream stations.',
+      'Suneng designs and builds fork-handling furnaces, also called shovel furnaces. For long-bar quenching and solution treatment of stainless pipe fittings and flanges, a dedicated carriage moves the batch from the chamber into a front quench tank. For copper-alloy wire annealing, one carriage can load and unload several chambers.',
     ),
     tags: [
-      c('成批装卸', 'Castings and forgings'),
+      c('成批装卸', 'Batch loading and unloading'),
       c('铲齿承托', 'Fork-supported loads'),
       c('周期式加热', 'Batch heating'),
       c('转运需工况校核', 'Transfer assessment'),
     ],
     heroInfo: [
       [
-        c('长棒料淬火协议', 'Workpiece'),
-        c(`${barLoad}，入水 ${shovelTransferLimits.bars}`, 'Dimensions, weight and centre of gravity'),
+        c('长棒料淬火协议', 'Long-bar quenching agreement'),
+        c(`${barLoad}，入水 ${shovelTransferLimits.bars}`, 'The agreement allows up to 30 seconds from furnace discharge to entry into water. Suneng times 5 tonnes of workpieces only, from the first outward movement after the door is fully open to full batch immersion.'),
       ],
       [
-        c('管件、法兰固溶协议', 'Support'),
-        c(`${fittingLoad}，入水 ${shovelTransferLimits.fittings}`, 'Underside clearance and support spacing'),
+        c('管件、法兰固溶协议', 'Pipe fitting and flange agreement'),
+        c(`${fittingLoad}，入水 ${shovelTransferLimits.fittings}`, 'The agreement allows up to 50 seconds from furnace discharge to entry into water. Suneng times 7 tonnes including the workpieces and basket, from the first outward movement to full batch immersion.'),
       ],
-      [c('快速入水配套', 'Temperature'), c('上述两台的水槽均由买方自备', 'Defined by material and process')],
-      [c('多炉装卸', 'Transfer'), c(`铜线退火，${copperCoilSharing}`, 'Door, travel and downstream station')],
+      [c('快速入水配套', 'Quench tanks'), c('上述两台的水槽均由买方自备', 'The buyer supplies the quench tank for each of these two configurations.')],
+      [c('多炉装卸', 'Coil annealing'), c(`铜线退火，${copperCoilSharing}`, 'One charging carriage serves all four chambers.')],
     ],
     workpieces: [
       {
-        title: c('底部可稳定承托的铸锻件', 'Castings and forgings with stable support'),
+        title: c('底部可稳定承托的铸锻件', 'Long bars supported from below'),
         text: c(
           '工件需具备铲齿进入和托起的空间，热态支承、重心和接触位置应能共同确认。',
           'The forks need room to enter and lift. Check support, centre of gravity and contact points in the hot condition.',
