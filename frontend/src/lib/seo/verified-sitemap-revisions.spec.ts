@@ -185,7 +185,7 @@ const acceptedGroups = [
   { date: '2026-11-21', source: '6afbee81b901e6a051214ae96835e876254cd0df', paths: [
     '/zh', '/zh/products', '/zh/products/detail/shovel-furnace',
   ] },
-  { date: '2026-12-04', source: '75f7942d0fcf5ae54f05947e49224de2548ee19d', offset: '+08:00', paths: [
+  { date: '2026-12-02', source: '75f7942d0fcf5ae54f05947e49224de2548ee19d', offset: '+08:00', paths: [
     '/en',
     '/en/case',
     '/en/case/fork-long-bar-batch-quench',
@@ -256,8 +256,8 @@ describe('verified sitemap revision evidence', () => {
 
   it('uses the approved Beijing calendar day during the overnight release', () => {
     const product = '/zh/products/detail/shovel-furnace';
-    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-03T23:59:59+08:00'))).toBeUndefined();
-    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-04T03:00:00+08:00'))).toBe('2026-12-04');
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-01T23:59:59+08:00'))).toBeUndefined();
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T03:00:00+08:00'))).toBe('2026-12-02');
     expect(verifiedSitemapDay('2026-02-30', new Date('2026-12-05'), '+08:00')).toBeUndefined();
   });
 

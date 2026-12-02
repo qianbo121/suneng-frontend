@@ -1,11 +1,11 @@
 {
   "/zh/case": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/case": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
@@ -173,7 +173,7 @@
     "publishedOn": "2026-11-15"
   },
   "/en": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
@@ -260,7 +260,7 @@
     "sourceCommit": "3c5838eef3ec4025b5e31937803a616d2d8890e8"
   },
   "/en/products/detail/shovel-furnace": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
@@ -297,7 +297,7 @@
     "sourceCommit": "3c5838eef3ec4025b5e31937803a616d2d8890e8"
   },
   "/zh": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
@@ -372,7 +372,7 @@
     "sourceCommit": "3c5838eef3ec4025b5e31937803a616d2d8890e8"
   },
   "/zh/products/detail/shovel-furnace": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
@@ -572,77 +572,77 @@
     "sourceCommit": "2436b77aed98c0e7701dd53b47c69aaf019e8b00"
   },
   "/en/case/fork-long-bar-batch-quench": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/case/fork-pipe-flange-solution-treatment": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/infographics/bucket-teeth-liners-furnace-selection": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/news/copper-alloy-wire-coil-annealing-furnace-net-load": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/news/copper-wire-annealing-four-chambers-one-charging-car": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/news/high-manganese-steel-bucket-teeth-liners-water-toughening-furnace": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/news/long-bar-fork-furnace-quench-transfer-time": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/en/news/stainless-pipe-fittings-flanges-solution-furnace-water-quench": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/case/fork-long-bar-batch-quench": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/case/fork-pipe-flange-solution-treatment": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/infographics/bucket-teeth-liners-furnace-selection": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/news/copper-alloy-wire-coil-annealing-furnace-net-load": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/news/copper-wire-annealing-four-chambers-one-charging-car": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/news/high-manganese-steel-bucket-teeth-liners-water-toughening-furnace": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   },
   "/zh/news/long-bar-fork-furnace-quench-transfer-time": {
-    "modifiedOn": "2026-12-04",
+    "modifiedOn": "2026-12-02",
     "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
     "modifiedOnOffset": "+08:00"
   }
