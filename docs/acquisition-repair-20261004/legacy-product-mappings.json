@@ -2657,16 +2657,14 @@
       "oldUrl": "http://jssngyl.cn/product/showproduct.php?id=144",
       "oldRequestPath": "/product/showproduct.php?id=144",
       "oldTitle": "快速固溶炉",
-      "sourceType": "original-identity-and-human-approved-procurement-content",
-      "mappingIntent": "approved-equipment-family-assessment",
-      "newTarget": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
-      "newRequestPath": "/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
-      "newCanonical": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment",
+      "sourceType": "original-title-and-current-equipment-page",
+      "mappingIntent": "matching-equipment-detail",
+      "newTarget": "https://www.jssngyl.cn/zh/products/detail/shovel-furnace",
+      "newRequestPath": "/zh/products/detail/shovel-furnace",
+      "newCanonical": "https://www.jssngyl.cn/zh/products/detail/shovel-furnace",
       "newStatus": null,
       "newNoindex": null,
       "newVerifiedAt": null,
-      "targetFragment": "solution-nitriding-atmosphere-assessment",
-      "targetBodySha256": "cd47deec017c82945a64b81e515e62369c6d1b73289af3c05afd4830fcf7c5d6",
       "originalTitleEvidence": [
         {
           "source": "原站首页/目录公开档案的真实链接文字，未等同详情正文",
@@ -2681,8 +2679,11 @@
       "newRuleImplemented": true,
       "newRulePublished": false,
       "liveIndividualUrlVerifiedThisRound": false,
-      "publicationState": "approved-candidate-awaiting-three-target-publication-and-edge-release",
-      "sourceReview": {
+      "publicationState": "approved-equipment-redirect-candidate",
+      "mappingReason": "旧目录名称为快速固溶炉，按负责人核定转到叉车炉专页。",
+      "previousProcurementTarget": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
+      "previousProcurementBodySha256": "cd47deec017c82945a64b81e515e62369c6d1b73289af3c05afd4830fcf7c5d6",
+      "previousProcurementReview": {
         "approvalRecord": {
           "path": "output/acquisition-next-repairs-20261005/approved-ui-release/human-approval.json",
           "sha256": "c4fd9b71641683d533e3d61c038400f7207086dda75ef56621f536ce77b82339",
@@ -2697,8 +2698,7 @@
           "path": "output/acquisition-next-repairs-20261005/remaining-56.json",
           "sha256": "b24f09dd0be5f1b310d369baa35e07cd37d11808027c5f0f02d0de83b7589473"
         }
-      },
-      "mappingReason": "用户已批准的同家族采购评估或配件采购正文承接，保留准确旧名称与真实分段地址；不推断旧规格、库存、原厂身份或制造验收业绩。"
+      }
     },
     {
       "oldId": 145,
@@ -2753,16 +2753,14 @@
       "oldUrl": "http://jssngyl.cn/product/showproduct.php?id=146",
       "oldRequestPath": "/product/showproduct.php?id=146",
       "oldTitle": "铝合金淬火炉",
-      "sourceType": "original-identity-and-human-approved-procurement-content",
-      "mappingIntent": "approved-equipment-family-assessment",
-      "newTarget": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
-      "newRequestPath": "/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
-      "newCanonical": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment",
+      "sourceType": "original-title-and-current-equipment-page",
+      "mappingIntent": "matching-equipment-detail",
+      "newTarget": "https://www.jssngyl.cn/zh/products/detail/aluminum-solution-aging-line",
+      "newRequestPath": "/zh/products/detail/aluminum-solution-aging-line",
+      "newCanonical": "https://www.jssngyl.cn/zh/products/detail/aluminum-solution-aging-line",
       "newStatus": null,
       "newNoindex": null,
       "newVerifiedAt": null,
-      "targetFragment": "solution-nitriding-atmosphere-assessment",
-      "targetBodySha256": "cd47deec017c82945a64b81e515e62369c6d1b73289af3c05afd4830fcf7c5d6",
       "originalTitleEvidence": [
         {
           "source": "原站首页/目录公开档案的真实链接文字，未等同详情正文",
@@ -2777,8 +2775,11 @@
       "newRuleImplemented": true,
       "newRulePublished": false,
       "liveIndividualUrlVerifiedThisRound": false,
-      "publicationState": "approved-candidate-awaiting-three-target-publication-and-edge-release",
-      "sourceReview": {
+      "publicationState": "approved-equipment-redirect-candidate",
+      "mappingReason": "旧目录名称为铝合金淬火炉，按负责人核定转到铝合金固溶时效生产线专页。",
+      "previousProcurementTarget": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
+      "previousProcurementBodySha256": "cd47deec017c82945a64b81e515e62369c6d1b73289af3c05afd4830fcf7c5d6",
+      "previousProcurementReview": {
         "approvalRecord": {
           "path": "output/acquisition-next-repairs-20261005/approved-ui-release/human-approval.json",
           "sha256": "c4fd9b71641683d533e3d61c038400f7207086dda75ef56621f536ce77b82339",
@@ -2793,8 +2794,7 @@
           "path": "output/acquisition-next-repairs-20261005/remaining-56.json",
           "sha256": "b24f09dd0be5f1b310d369baa35e07cd37d11808027c5f0f02d0de83b7589473"
         }
-      },
-      "mappingReason": "用户已批准的同家族采购评估或配件采购正文承接，保留准确旧名称与真实分段地址；不推断旧规格、库存、原厂身份或制造验收业绩。"
+      }
     },
     {
       "oldId": 148,
@@ -2841,24 +2841,25 @@
       "oldUrl": "http://jssngyl.cn/product/showproduct.php?id=149",
       "oldRequestPath": "/product/showproduct.php?id=149",
       "oldTitle": "铝合金淬火炉",
-      "sourceType": "original-identity-and-human-approved-procurement-content",
-      "mappingIntent": "approved-equipment-family-assessment",
-      "newTarget": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
-      "newRequestPath": "/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
-      "newCanonical": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment",
+      "sourceType": "original-title-and-current-equipment-page",
+      "mappingIntent": "matching-equipment-detail",
+      "newTarget": "https://www.jssngyl.cn/zh/products/detail/aluminum-solution-aging-line",
+      "newRequestPath": "/zh/products/detail/aluminum-solution-aging-line",
+      "newCanonical": "https://www.jssngyl.cn/zh/products/detail/aluminum-solution-aging-line",
       "newStatus": null,
       "newNoindex": null,
       "newVerifiedAt": null,
-      "targetFragment": "solution-nitriding-atmosphere-assessment",
-      "targetBodySha256": "cd47deec017c82945a64b81e515e62369c6d1b73289af3c05afd4830fcf7c5d6",
       "originalTitleEvidence": [],
       "originalDetailBodyRestored": false,
       "oldModelAndParametersFullyRestored": false,
       "newRuleImplemented": true,
       "newRulePublished": false,
       "liveIndividualUrlVerifiedThisRound": false,
-      "publicationState": "approved-candidate-awaiting-three-target-publication-and-edge-release",
-      "sourceReview": {
+      "publicationState": "approved-equipment-redirect-candidate",
+      "mappingReason": "旧目录名称为铝合金淬火炉，按负责人核定转到铝合金固溶时效生产线专页。",
+      "previousProcurementTarget": "https://www.jssngyl.cn/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment",
+      "previousProcurementBodySha256": "cd47deec017c82945a64b81e515e62369c6d1b73289af3c05afd4830fcf7c5d6",
+      "previousProcurementReview": {
         "approvalRecord": {
           "path": "output/acquisition-next-repairs-20261005/approved-ui-release/human-approval.json",
           "sha256": "c4fd9b71641683d533e3d61c038400f7207086dda75ef56621f536ce77b82339",
@@ -2873,8 +2874,7 @@
           "path": "output/acquisition-next-repairs-20261005/remaining-56.json",
           "sha256": "b24f09dd0be5f1b310d369baa35e07cd37d11808027c5f0f02d0de83b7589473"
         }
-      },
-      "mappingReason": "用户已批准的同家族采购评估或配件采购正文承接，保留准确旧名称与真实分段地址；不推断旧规格、库存、原厂身份或制造验收业绩。"
+      }
     },
     {
       "oldId": 151,

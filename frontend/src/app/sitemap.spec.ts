@@ -151,12 +151,15 @@ describe('sitemap freshness signals', () => {
     }
   });
 
-  it('retains real modification dates for live pages and omits withdrawn guides', async () => {
+  it('retains real modification dates for live pages and omits withdrawn guides', async (context) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    context.onTestFinished(() => { vi.useRealTimers(); });
+    vi.setSystemTime(new Date('2026-12-02T03:30:00+08:00'));
     const entries = await buildSitemap();
     const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
     for (const [path, day] of [
-      ['/zh', '2026-11-21'], ['/zh/products', '2026-11-21'],
-      ['/zh/products/detail/shovel-furnace', '2026-11-21'], ['/zh/about', '2026-11-19'],
+      ['/zh', '2026-12-02'], ['/zh/products', '2026-11-21'],
+      ['/zh/products/detail/shovel-furnace', '2026-12-02'], ['/zh/about', '2026-11-19'],
       ['/zh/products/detail/pusher-furnace', '2026-11-09'],
       ['/zh/products/detail/copper-wire-annealing-line', '2026-11-14'],
     ]) {
@@ -220,7 +223,10 @@ describe('sitemap freshness signals', () => {
     expect(sharedDateRegressions(massRefresh)).toHaveLength(1);
   });
 
-  it('emits the independently verified dates with day precision and no English inheritance', async () => {
+  it('emits the independently verified dates with day precision and no English inheritance', async (context) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    context.onTestFinished(() => { vi.useRealTimers(); });
+    vi.setSystemTime(new Date('2026-12-02T03:30:00+08:00'));
     const articleSlugs = new Set(Object.keys(verifiedRevisions)
       .filter((path) => /^\/(zh|en)\/news\//.test(path))
       .map((path) => path.split('/')[3]));

@@ -23,7 +23,7 @@ const content = {
   en: {
     eyebrow: 'Taizhou, Jiangsu, China',
     title: 'Jiangsu Suneng Industrial Furnace Co., Ltd.',
-    offering: 'Industrial furnaces, components and complete heat treatment lines.',
+    offering: 'Jiangsu Suneng Industrial Furnace Co., Ltd. is an industrial furnace manufacturer in Taizhou, Jiangsu. It designs and builds fork-handling (shovel) furnaces, trolley furnaces, mesh-belt furnaces and heat-treatment lines.',
     credential: 'National High-tech Enterprise',
     workshopAlt: 'Suneng’s factory and an industrial furnace line with yellow robotic arms',
     caption: 'Suneng manufacturing site',

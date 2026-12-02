@@ -15,12 +15,12 @@ type ListCopy = {
   image?: string;
 };
 
-export function cleanNewsListSummary(value: string) {
+export function cleanNewsListSummary(value: string, limit = 2) {
   const text = richTextToPlainText(value).replace(/\s*#{1,6}\s*/g, ' ');
   return (text.match(/[^。！？]+[。！？]?/g) || [])
     .map((s) => s.trim())
     .filter((s) => s && !/画面|配图|图片|封面|示意图|只表达本文/.test(s))
-    .slice(0, 2)
+    .slice(0, limit)
     .join('');
 }
 
@@ -36,7 +36,7 @@ export function applyNewsListCopy(item: NewsListCardItem, locale: Locale = 'zh')
       summary: {
         ...item.summary,
         zh:
-          cleanNewsListSummary(item.summary.zh) ||
+          cleanNewsListSummary(item.summary.zh, item.source?.summarySentenceLimitZh) ||
           cleanNewsListSummary(item.source?.contentZh || ''),
       },
     };

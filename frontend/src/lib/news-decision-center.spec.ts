@@ -45,6 +45,14 @@ const reviewedFurnaceArticles = [
 ] as const;
 
 describe('reviewed main questions from current public content', () => {
+  it('keeps the renamed two-route guide in equipment selection under its existing furnace filters', () => {
+    const title = '高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉、怎么找厂家？';
+    const guide = { ...article(161, 0, '2026-11-24', title), slug: 'high-manganese-steel-bucket-teeth-liners-water-toughening-furnace' };
+    expect(getNewsDecisionTopic(guide)).toBe('selection');
+    expect(getNewsFurnaceFilters(guide)).toEqual([]);
+    expect(getNewsFurnaceFilters({ ...guide, slug: 'a-different-guide' })).toEqual(['trolley']);
+  });
+
   it.each([
     [127, 'procurement'], [125, 'procurement'], [107, 'procurement'], [66, 'selection'],
   ] as const)('assigns article %i by its main question and keeps existing furnace tags', async (id, topic) => {

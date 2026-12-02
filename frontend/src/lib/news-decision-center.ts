@@ -2,6 +2,7 @@ import type { Locale } from '@/types/site';
 import { newsUiText } from '@/lib/news-ui';
 import type { NewsListCardItem } from '@/types/news';
 import { normalizeNewsContentFormat } from '@/lib/news-content-type';
+import { waterTougheningGuide } from './water-toughening-guide';
 
 export const NEWS_DECISION_TOPICS = [
   { id: 'all', label: '全部资料' },
@@ -24,6 +25,15 @@ export const NEWS_FURNACE_FILTERS = [
 
 export type NewsDecisionTopicId = (typeof NEWS_DECISION_TOPICS)[number]['id'];
 export type NewsFurnaceFilterId = (typeof NEWS_FURNACE_FILTERS)[number]['id'];
+
+// Renaming this two-furnace buying guide should retain its topic, filters and
+// reading recommendations. Only classification uses the previous headline.
+export function newsClassificationTitle(id: number, slug: string, title: string) {
+  if (id === waterTougheningGuide.id && slug === waterTougheningGuide.slug && title === waterTougheningGuide.title) {
+    return waterTougheningGuide.originalTitle;
+  }
+  return title;
+}
 
 // Reviewed main questions; retain process and furnace names as auxiliary tags.
 // All identity fields must match so later editorial changes use the normal rules.
@@ -115,7 +125,7 @@ export function getNewsDecisionTopic(item: NewsListCardItem): NewsDecisionTopicI
 
   // A summary can mention purchasing or maintenance as context. Prefer the
   // question the title actually answers when no reviewed topic is available.
-  const title = item.title.zh;
+  const title = newsClassificationTitle(item.id, item.slug, item.title.zh);
   if (/报价|采购|价格|多少钱|合同|招标|成本/.test(title)) return 'procurement';
   if (/运维|维护|维修|改造|大修|节能|备件|售后|故障|操作规程|漏热|漏火|产能上不去/.test(title))
     return 'operations';
@@ -186,7 +196,7 @@ export function getNewsFurnaceFilters(item: NewsListCardItem): NewsFurnaceFilter
     return [...reviewed.furnaces];
   if (item.listFurnaces) return item.listFurnaces;
   // A body may compare many furnace types. Do not classify by its first incidental mention.
-  const text = item.title.zh;
+  const text = newsClassificationTitle(item.id, item.slug, item.title.zh);
   const result: NewsFurnaceFilterId[] = [];
   if (/网带炉|网带式/.test(text)) result.push('mesh-belt');
   if (/辊底炉|辊底式|辊棒炉|辊棒式/.test(text)) result.push('roller-hearth');

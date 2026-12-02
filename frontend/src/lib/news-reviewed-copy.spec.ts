@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import source from '../../tests/fixtures/news-reviewed-copy-source.json';
+import chineseSources from '../../tests/fixtures/english-news-chinese-source-fields.json';
+import { getNewsSummary } from './news-summary';
 import type { NewsApiItem } from '@/types/news';
 import { applyReviewedNewsCopy } from './news-reviewed-copy';
 import { safeApiGet } from './api/client';
@@ -15,6 +17,19 @@ vi.mock('react', async (importOriginal) => ({
 const original = source as NewsApiItem;
 
 describe('reviewed news copy', () => {
+  it.each([
+    '高锰钢斗齿和衬板做水韧处理，怎么选炉、找厂家？',
+    '高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉？',
+  ])('updates only the two Chinese title fields of the published water-toughening guide', async (previousTitle) => {
+    const title = '高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉、怎么找厂家？';
+    const item = { ...original, id: 161, slug: 'high-manganese-steel-bucket-teeth-liners-water-toughening-furnace', titleZh: previousTitle, seoTitleZh: previousTitle };
+    expect(await applyReviewedNewsCopy(item)).toEqual({ ...item, titleZh: title, seoTitleZh: title });
+    for (const change of [{ slug: 'another-guide' }, { titleZh: '编辑另定的标题' }, { isPublished: false }]) {
+      const other = { ...item, ...change };
+      expect(await applyReviewedNewsCopy(other)).toBe(other);
+    }
+  });
+
   it('revises the reviewed source without changing identity, images, publication or English copy', async () => {
     const item = { ...original, contentEn: 'Existing English article', viewCount: 321 };
     const result = await applyReviewedNewsCopy(item);
@@ -73,6 +88,17 @@ describe('reviewed news copy', () => {
     expect(card.searchText).not.toContain('产能提升约 20%');
     expect(normalizeNewsHtml('zh', item)).not.toContain('产能提升约 20%');
     expect(item.seoDescriptionZh).toBe(item.summaryZh);
+  });
+
+  it('keeps the reviewed long-bar timing endpoints in the search and list summaries', async () => {
+    const item = await applyReviewedNewsCopy({
+      ...original, ...chineseSources['153'], id: 153, slug: 'long-bar-fork-furnace-quench-transfer-time',
+    });
+    const summary = getNewsSummary('zh', item, true);
+    expect(summary).toContain('江苏苏能工业炉有限公司');
+    expect(summary).toMatch(/炉门开到位后，从工件开始出炉计到整批棒料全部浸没。$/);
+    expect(applyNewsListCopy(mapNewsCard('zh', item)).summary.zh).toBe(summary);
+    expect(item.contentZh).toBe(chineseSources['153'].contentZh);
   });
 
   it('preserves unavailable detail and list results without a local fallback article', async () => {

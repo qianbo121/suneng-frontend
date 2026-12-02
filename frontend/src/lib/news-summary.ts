@@ -2,7 +2,7 @@ import { richTextToPlainText } from '@/lib/sanitize';
 import type { NewsApiItem } from '@/types/news';
 import type { Locale } from '@/types/site';
 
-function cleanSummary(value?: string | null) {
+function cleanSummary(value: string | null | undefined, limit = 2) {
   const parts = (value || '')
     .replace(/<h([1-6])\b[^>]*>[\s\S]*?<\/h\1>/gi, '\n')
     .replace(/<\/(?:p|div|h[1-6])>|<br\s*\/?>/gi, '\n')
@@ -15,14 +15,14 @@ function cleanSummary(value?: string | null) {
     if (!text || /^#{1,6}\s|^(?:画面|配图|图片|封面|示意图|本图|图示)[：:用为说明展示呈现]/.test(text)) continue;
     cleaned.push(text);
 
-    // Once both retained sentences are complete, later paragraphs cannot change
+    // Once the retained sentences are complete, later paragraphs cannot change
     // this summary. Keep the full body available separately for list searches.
     if (/[。！？]/.test(text)) {
       const ready = sentences();
-      if (ready.length >= 2 && /[。！？]$/.test(ready[1])) return ready.slice(0, 2).join('').trim();
+      if (ready.length >= limit && /[。！？]$/.test(ready[limit - 1])) return ready.slice(0, limit).join('').trim();
     }
   }
-  return sentences().slice(0, 2).join('').trim();
+  return sentences().slice(0, limit).join('').trim();
 }
 
 export function getNewsSummary(locale: Locale, item: NewsApiItem, preferSeo = false) {
@@ -33,7 +33,8 @@ export function getNewsSummary(locale: Locale, item: NewsApiItem, preferSeo = fa
   if (locale === 'en') candidates.push(item.summaryZh, item.seoDescriptionZh, item.contentZh);
   // Stop at the first usable summary; parsing unused article bodies is costly.
   for (const candidate of candidates) {
-    const cleaned = cleanSummary(candidate);
+    const limit = locale === 'zh' && (candidate === seo || candidate === summary) ? item.summarySentenceLimitZh : undefined;
+    const cleaned = cleanSummary(candidate, limit);
     if (cleaned) return cleaned;
   }
   return locale === 'en' ? item.titleEn || item.titleZh : item.titleZh;

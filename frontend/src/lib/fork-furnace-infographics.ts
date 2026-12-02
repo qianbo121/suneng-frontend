@@ -1,6 +1,7 @@
 import type { InfographicResource } from './infographics';
 
 import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from './news-content-type';
+import { waterTougheningGuide } from './water-toughening-guide';
 
 export const forkFurnaceInfographics: InfographicResource[] = [
   {
@@ -25,13 +26,12 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     ],
     caption: '设备画面非项目实拍。',
     paragraphs: [
-      '江苏苏能工业炉有限公司位于泰州姜堰，两条路线都能按工件设计。苏能的叉车炉又称铲齿炉，用于快速淬火的配置也叫叉车式快速淬火炉。苏能有两套已有配置可作起点：长棒料每炉5吨（仅工件），协议转移时间≤30秒；管件、法兰每炉7吨（工件和料筐合计），≤50秒。两套都从工件开始外移，计到整批完全浸没。询斗齿、衬板时，选装料方式接近的一套，再按自己的图纸核算，具体以本次技术协议为准。',
+      '江苏苏能工业炉有限公司位于泰州姜堰，两条路线都能按工件设计。苏能的叉车炉又称铲齿炉，用于快速淬火的配置也叫叉车式快速淬火炉。苏能有两套已有配置可作起点：长棒料、管件法兰两套配置的协议约定出炉至入水分别不超过 30 秒、50 秒。按苏能的计时口径，长棒料以 5 吨工件核定，炉门开到位后，从工件开始出炉计到整批全部浸没。管件法兰以工件和料筐合计 7 吨核定，从工件开始向炉外移动计到整批全部浸没。询斗齿、衬板时，选装料方式接近的一套，再按自己的图纸核算，具体以本次技术协议为准。',
       '按 GB/T 5680—2023，铸件应均匀加热、保温后快速入水，入水后水温不应超过50℃。ZG90Mn14Mo 在厚度小于45 mm且含碳量低于0.8%时，可不经热处理直接供货；其他牌号的水韧处理温度不低于1040℃。',
       '水槽按每炉入水的铸件重量核算，热料筐、吊具另计。河南省铸锻工业协会的工艺汇编按铸件重量的8–10倍配水，例如5吨铸件约配40–50吨水。连续生产还要核对下一炉入水前，水温能否降回要求。',
       '询价时，先让厂家按你最重的一炉料画出路线：工件怎么出炉、由谁承托、在哪里算完全入水。再让各家按同一批工件、同一计时起止点、同一水槽条件报价，分开写清炉体及温控、取料转运、水槽及循环冷却、安装调试和带料验收由谁负责。',
     ],
-    sourceNote:
-      '本文整理自江苏苏能工业炉官网文章《高锰钢斗齿和衬板做水韧处理，怎么选炉、找厂家？》',
+    sourceNote: `本文整理自江苏苏能工业炉官网文章《${waterTougheningGuide.title}》`,
     sourceUrl:
       'https://www.jssngyl.cn/zh/news/high-manganese-steel-bucket-teeth-liners-water-toughening-furnace',
     tags: [

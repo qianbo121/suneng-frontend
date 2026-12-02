@@ -101,6 +101,20 @@ describe('homepage resources by topic', () => {
     expect(items[0].id).toBe(0);
   });
 
+  it('pins the two Chinese fork-furnace guides before the newest other selection articles', () => {
+    const pinnedSlugs = ['high-manganese-steel-bucket-teeth-liners-water-toughening-furnace', 'fork-furnaces-two-cooling-boxes-scheduling'];
+    const items = Array.from({ length: 6 }, (_, index) => ({
+      ...card(index, 'selection'),
+      slug: pinnedSlugs[index] ?? `new-resource-${index}`,
+      date: `2026-09-${10 + index}`,
+    }));
+    const selectionIds = (locale: 'zh' | 'en', cards: NewsListCardItem[]) =>
+      selectHomeArticlesForTopic(mapNewsToHomeTopicArticles(cards, locale), 'selection').map((item) => item.id);
+    expect(selectionIds('zh', items)).toEqual([0, 1, 5, 4]);
+    expect(selectionIds('en', items)).toEqual([5, 4, 3, 2]);
+    expect(selectionIds('zh', items.slice(1))).toEqual([1, 5, 4, 3]);
+  });
+
   it('shortens the approved quote title while retaining its summary and current-source fallback', () => {
     const item = card(74, 'procurement');
     item.title.zh = '热处理生产线报价需要哪些参数？先准备11组输入再比价';

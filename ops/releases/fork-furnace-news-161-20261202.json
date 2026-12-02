@@ -1,0 +1,35 @@
+{
+  "id": 161,
+  "slug": "high-manganese-steel-bucket-teeth-liners-water-toughening-furnace",
+  "publishDate": "2026-11-24T07:44:01.817Z",
+  "fields": {
+    "titleZh": {
+      "before": "高锰钢斗齿和衬板做水韧处理，怎么选炉、找厂家？",
+      "after": "高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉、怎么找厂家？"
+    },
+    "seoTitleZh": {
+      "before": "高锰钢斗齿和衬板做水韧处理，怎么选炉、找厂家？",
+      "after": "高锰钢斗齿和衬板做水韧处理，选叉车炉还是台车炉、怎么找厂家？"
+    },
+    "contentZh": {
+      "beforeSha256": "ef85c159e3027318bf6480a7fd54ec8d7fe8c24d150a7e0cbef808a79e0ca201",
+      "afterSha256": "501f4ace981bc987763fab0a7f7e493e49822ece1de3c83fb0d7923ce13ffa47",
+      "anchor": "<table>\n<thead>\n<tr>\n<th>核对项</th>\n<th>长棒料配置</th>",
+      "insertBefore": "<p>表中长棒料、管件法兰两套叉车炉配置，协议约定出炉至入水分别不超过 30 秒、50 秒。按苏能的计时口径，长棒料以 5 吨工件核定，炉门开到位后，从工件开始出炉计到整批全部浸没。管件法兰以工件和料筐合计 7 吨核定，从工件开始向炉外移动计到整批全部浸没。斗齿和衬板要按自己的装料方式另外核算。</p>\n"
+    },
+    "titleEn": {
+      "before": "Choosing a water-toughening furnace for manganese steel bucket teeth and liners",
+      "after": "Fork-handling or bogie-hearth furnace for water toughening high-manganese steel bucket teeth and liners?"
+    },
+    "seoTitleEn": {
+      "before": "Water toughening for manganese steel bucket teeth and liners | Suneng",
+      "after": "Fork-handling or bogie-hearth furnace for water toughening high-manganese steel bucket teeth and liners?"
+    },
+    "contentEn": {
+      "beforeSha256": "bb2f2e53054d9e15244f68a84e4314b6c7b014b81084130d7976eda644eff836",
+      "afterSha256": "36144d71bd0df320d49e26d984d9dddecd0e23e9abd2b051191a75d6be3bf46d",
+      "anchor": "<table>\n<thead>\n<tr>\n<th>Item</th>\n<th>Long-bar configuration</th>",
+      "insertBefore": "<p>The agreements allow up to 30 seconds for long bars and 50 seconds for pipe fittings and flanges, from furnace discharge to entry into water. For long bars, Suneng times 5 tonnes of workpieces only, from their first outward movement after the door is fully open until the whole batch is submerged. For pipe fittings and flanges, Suneng times 7 tonnes including the basket, from the first outward movement of the workpieces until the whole batch is submerged. For bucket teeth and liners, calculate the transfer time for the actual loading arrangement.</p>\n"
+    }
+  }
+}

@@ -73,7 +73,7 @@ describe('complete English case integration', () => {
         expect(html, `${item.slug} #${id}`).toContain(`id="${id}"`);
     }
   });
-  it('preserves the full visible headline, body and concise search topic with the full brand', () => {
+  it('preserves the visible headline and body and uses the approved search title', () => {
     for (const item of getEnglishCases()) {
       const html = renderToStaticMarkup(createElement(EnglishCaseArticle, { slug: item.slug, searchParams: {} }));
       expect(html, item.slug).toContain(item.html);
@@ -83,10 +83,16 @@ describe('complete English case integration', () => {
       const meta = englishCaseMetadata(item.slug);
       const seoTitle = (meta.title as { absolute: string }).absolute;
       expect(seoTitle).toContain(item.seoTitle || item.title);
-      // Keep the topic concise without abbreviating the agreed full brand.
       expect(seoTitle).toMatch(/ \| Suneng Industrial Furnace$/);
-      expect(seoTitle.replace(/ \| Suneng Industrial Furnace$/, '').length).toBeLessThanOrEqual(60);
-      expect(meta.description!.length).toBeLessThanOrEqual(160);
+      const longBar = item.slug === 'fork-long-bar-batch-quench';
+      if (longBar || item.slug === 'fork-pipe-flange-solution-treatment') {
+        expect(seoTitle).toBe(`${longBar ? item.title : item.seoTitle} | Suneng Industrial Furnace`);
+        expect(meta.description).toContain(longBar ? '5 tonnes of workpieces only' : '7 tonnes including the workpieces and basket');
+        expect(meta.description).toContain('full batch immersion');
+      } else {
+        expect(seoTitle.replace(/ \| Suneng Industrial Furnace$/, '').length).toBeLessThanOrEqual(60);
+        expect(meta.description!.length).toBeLessThanOrEqual(160);
+      }
       if (item.slug === approvedSlug) expect(meta.description).toContain('not verified output or acceptance results');
       else expect(meta.description).toBe(item.seoDescription);
       expect(meta.openGraph?.title).toBe(seoTitle);
@@ -146,13 +152,14 @@ describe('complete English case integration', () => {
       overrides.buyerLinks = undefined;
     }
   });
-  it('filters English records by homepage group and process and preserves the return link', () => {
+  it('filters English records by homepage group and process and links to the clean detail URL', () => {
     const query = parseCaseQuery({ workpiece: '紧固批量件', process: '渗碳' });
     expect(getEnglishCaseResults(query).items.map(item => item.slug)).toEqual(['fastener-mesh-belt-quenching-carburizing']);
     const html = renderToStaticMarkup(createElement(EnglishCaseIndex, { query }));
     expect(html).toContain('Fasteners &amp; small parts');
     expect(html).toContain('Remove filter: Carburizing');
-    expect(html).toContain('returnTo=' + encodeURIComponent('/en/case?' + new URLSearchParams({workpiece: '紧固批量件', process: '渗碳'})));
+    expect(html).toContain('href="/en/case/fastener-mesh-belt-quenching-carburizing"');
+    expect(html).not.toContain('returnTo=');
   });
 
   it('offers the record type filter only when it can narrow the public records', () => {

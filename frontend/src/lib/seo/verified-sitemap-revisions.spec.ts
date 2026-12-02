@@ -185,6 +185,29 @@ const acceptedGroups = [
   { date: '2026-11-21', source: '6afbee81b901e6a051214ae96835e876254cd0df', paths: [
     '/zh', '/zh/products', '/zh/products/detail/shovel-furnace',
   ] },
+  { date: '2026-12-02', source: '75f7942d0fcf5ae54f05947e49224de2548ee19d', offset: '+08:00', paths: [
+    '/en',
+    '/en/case',
+    '/en/case/fork-long-bar-batch-quench',
+    '/en/case/fork-pipe-flange-solution-treatment',
+    '/en/infographics/bucket-teeth-liners-furnace-selection',
+    '/en/news/copper-alloy-wire-coil-annealing-furnace-net-load',
+    '/en/news/copper-wire-annealing-four-chambers-one-charging-car',
+    '/en/news/high-manganese-steel-bucket-teeth-liners-water-toughening-furnace',
+    '/en/news/long-bar-fork-furnace-quench-transfer-time',
+    '/en/news/stainless-pipe-fittings-flanges-solution-furnace-water-quench',
+    '/en/products/detail/shovel-furnace',
+    '/zh',
+    '/zh/case',
+    '/zh/case/fork-long-bar-batch-quench',
+    '/zh/case/fork-pipe-flange-solution-treatment',
+    '/zh/infographics/bucket-teeth-liners-furnace-selection',
+    '/zh/news/copper-alloy-wire-coil-annealing-furnace-net-load',
+    '/zh/news/copper-wire-annealing-four-chambers-one-charging-car',
+    '/zh/news/high-manganese-steel-bucket-teeth-liners-water-toughening-furnace',
+    '/zh/news/long-bar-fork-furnace-quench-transfer-time',
+    '/zh/products/detail/shovel-furnace',
+  ] },
 ];
 const releasedCases = [
   'bright-quench-design', 'crankshaft-annual-output', 'cylinder-liner-solution-aging',
@@ -196,7 +219,8 @@ const now = new Date('2026-10-22T12:00:00Z');
 describe('verified sitemap revision evidence', () => {
   it('allows only the reviewed page, language, day and source combinations', () => {
     const accepted = Object.fromEntries(acceptedGroups.flatMap((group) => group.paths.map((path) =>
-      [path, { modifiedOn: group.date, sourceCommit: group.source, ...(group.release ? { releaseCommit: group.release } : {}) }])));
+      [path, { modifiedOn: group.date, sourceCommit: group.source, ...(group.release ? { releaseCommit: group.release } : {}),
+        ...(group.offset ? { modifiedOnOffset: group.offset } : {}) }])));
     for (const slug of releasedCases) {
       for (const locale of ['zh', 'en']) {
         const path = `/${locale}/case/${slug}`;
@@ -228,6 +252,13 @@ describe('verified sitemap revision evidence', () => {
     expect(verifiedSitemapDay('2026-10-22', now)).toBe('2026-10-22');
     expect(verifiedSitemapDay('2026-10-20', new Date('invalid'))).toBeUndefined();
     expect(getVerifiedSitemapLastModified('/zh/solutions/rechuli-lu-changjia', new Date('2026-10-20T23:59:59Z'))).toBeUndefined();
+  });
+
+  it('uses the approved Beijing calendar day during the overnight release', () => {
+    const product = '/zh/products/detail/shovel-furnace';
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-01T23:59:59+08:00'))).toBeUndefined();
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T03:00:00+08:00'))).toBe('2026-12-02');
+    expect(verifiedSitemapDay('2026-02-30', new Date('2026-12-05'), '+08:00')).toBeUndefined();
   });
 
   it.each(['/zh', '/en/products/detail/trolley-furnace', '/en/solutions/rechuli-lu-changjia',

@@ -8,13 +8,15 @@ import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { Button, getButtonClass } from '@/components/ui/Button';
 import { InquiryContactOptions } from '@/components/lead/InquiryContactOptions';
 import { getStaticProductBySlug } from '@/constants/static-products';
+import { waterTougheningGuide } from '@/lib/water-toughening-guide';
 import type { additionalFurnaces } from '@/lib/additional-furnaces';
 import { additionalFurnaceSelection } from '@/lib/additional-furnace-selection';
 import { additionalFurnaceDetailContent, shovelPriorityWorkpieces } from '@/lib/additional-furnace-detail-content';
 import {
-  shovelConfigurations, shovelDiagram, shovelEquipmentFeatures, shovelGalleryImages,
+  shovelConfigurations, shovelDiagram, shovelEnglishConfigurations, shovelEnglishHeadings, shovelEquipmentFeatures, shovelGalleryImages,
   shovelNamingSummary, shovelPagePath, shovelSearchSummary, shovelSupplyNotes, shovelTableColumns,
 } from '@/lib/shovel-furnace-configurations';
+import { shovelCases, shovelQuestions } from '@/lib/shovel-furnace-resources';
 import { getVerifiedSitemapLastModified } from '@/lib/seo/verified-sitemap-revisions';
 import { additionalFurnaceStructures, shovelQuenchCutaway } from '@/lib/additional-furnace-structure';
 import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
@@ -66,6 +68,8 @@ export function AdditionalFurnaceDetailPage({
   const en = locale === 'en';
   const isShovelFurnace = furnace.id === 'shovel-furnace';
   const showShovelConfigurations = isShovelFurnace && locale === 'zh';
+  const agreementRows = en ? shovelEnglishConfigurations : shovelConfigurations;
+  const agreementColumns = shovelTableColumns.map((col, index) => ({ ...col, label: en ? shovelEnglishHeadings[index] : col.label }));
   const name = en ? furnace.nameEn : furnace.name;
   const copy = additionalFurnaceDetailContent[furnace.id];
   const faqs = copy.faqs.map((item) => ({
@@ -116,12 +120,14 @@ export function AdditionalFurnaceDetailPage({
     ];
   const sectionNav = [
     ['overview', en ? 'Overview' : '产品概述'],
-    ...(showShovelConfigurations ? [['agreement-configurations', '协议配置'], ['equipment-features', '设备特点']] : []),
+    ...(isShovelFurnace ? [['agreement-configurations', en ? 'Agreed configurations' : '协议配置']] : []),
+    ...(showShovelConfigurations ? [['equipment-features', '设备特点']] : []),
     ['workpieces', en ? 'Workpieces' : '适用工件'],
     ['selection', en ? 'Configuration' : '方案维度'],
     ['boundaries', en ? 'Operating limits' : '能力边界'],
     ['structure', en ? 'Key structures' : '关键结构'],
     ['faq', en ? 'Questions' : '常见问题'],
+    ...(isShovelFurnace ? [['fork-projects', en ? 'Projects and questions' : '叉车炉项目与问答']] : []),
     ['related', en ? 'Related resources' : '相关资料'],
     ['inquiry', en ? 'Requirements' : '提交工况'],
   ];
@@ -221,11 +227,11 @@ export function AdditionalFurnaceDetailPage({
                 {inquiryLabel}
               </a>
               <Button
-                href={showShovelConfigurations ? '#agreement-configurations' : '#selection'}
+                href={isShovelFurnace ? '#agreement-configurations' : '#selection'}
                 variant="secondary"
                 className={`${shared.secondaryButton} ${styles.secondaryAction}`}
               >
-                {showShovelConfigurations ? '查看协议配置' : en ? 'View typical configuration' : '查看典型配置'}
+                {isShovelFurnace ? (en ? 'View agreed configurations' : '查看协议配置') : en ? 'View typical configuration' : '查看典型配置'}
               </Button>
             </div>
             <p className={shared.heroNotice}>
@@ -252,41 +258,42 @@ export function AdditionalFurnaceDetailPage({
       </nav>
       <div className={shared.contentArea}>
         <div className={shared.container}>
-          {showShovelConfigurations && (
-            <>
-              <Section id="agreement-configurations" title="叉车炉协议配置"
-                description="下表列出三套配置的协议参数。两台快速入水炉分别列出出炉至入水时间，铜线退火配置按单室列出功率、温区和装载。">
-                <table className={styles.agreementTable} aria-label="叉车炉各型号与配置的协议参数">
+          {isShovelFurnace && (
+              <Section id="agreement-configurations" title={en ? 'Agreed fork-handling furnace configurations' : '叉车炉协议配置'}
+                description={en ? 'Each quenching agreement sets a limit from furnace discharge to entry into water. The charge column shows what Suneng includes in each load. Suneng’s timing definitions are given below. Chamber dimensions are length × width × height. Coil annealing figures are per chamber, with charge size given as diameter × height.' : '下表列出三套配置的协议参数。两台快速入水炉分别列出出炉至入水时间，铜线退火配置按单室列出功率、温区和装载。'}>
+                <table className={styles.agreementTable} aria-label={en ? 'Project-specific furnace configurations' : '叉车炉各型号与配置的协议参数'}>
                   <thead><tr>
-                    <th scope="col">型号 / 配置名称</th>
-                    {shovelTableColumns.map(({ key, label }) => <th key={key} scope="col">{label}</th>)}
+                    <th scope="col">{en ? 'Model / configuration' : '型号 / 配置名称'}</th>
+                    {agreementColumns.map(({ key, label }) => <th key={key} scope="col">{label}</th>)}
                   </tr></thead>
-                  <tbody>{shovelConfigurations.map((row) => (
+                  <tbody>{agreementRows.map((row) => (
                     <tr key={row.anchor} id={row.anchor}>
-                      <th scope="row">{row.model}</th>
-                      {shovelTableColumns.map(({ key, label }) => (
+                      <th scope="row"><Link className={styles.caseAnchor} href={`/${locale}/case/${shovelCases[row.anchor].slug}`}>{row.model}</Link></th>
+                      {agreementColumns.map(({ key, label }) => (
                         <td key={key} data-label={label}>{row[key] || '不适用'}</td>
                       ))}
                     </tr>
                   ))}</tbody>
                 </table>
                 <div className={styles.agreementNotes}>
-                  <h3>尺寸、装载与温度</h3>
-                  {shovelConfigurations.map((row) => (
+                  <h3>{en ? 'Dimensions, charge and temperature' : '尺寸、装载与温度'}</h3>
+                  {agreementRows.map((row) => (
                     <p key={row.anchor}><strong>{row.model}</strong>　{row.conditions}</p>
                   ))}
-                  <h3>苏能计时口径</h3>
-                  {shovelConfigurations.filter((row) => row.timing).map((row) => (
+                  <h3>{en ? "Suneng's timing definition" : '苏能计时口径'}</h3>
+                  {agreementRows.filter((row) => row.timing).map((row) => (
                     <p key={row.anchor}><strong>{row.model}</strong>　{row.timing}</p>
                   ))}
-                  <h3>供货分工</h3>
-                  {shovelSupplyNotes.map(({ label, text }) => (
+                  <h3>{en ? 'Scope of supply' : '供货分工'}</h3>
+                  {en ? <p>The buyer supplies the quench tank and heat-resistant steel basket for the two quenching configurations, and the charge rack for the coil annealing system.</p> : shovelSupplyNotes.map(({ label, text }) => (
                     <p key={label}><strong>{label}</strong>　{text}</p>
                   ))}
                 </div>
-                <p className={styles.related}><a href="#principle">查看铲齿取料与整批入水过程</a></p>
-                <p className={styles.agreementLink}>多台炉共用淬火槽时，可查看<Link href="/zh/products/detail/multi-furnace-quench-cell">多炉共用操作机淬火单元</Link>的工位和出料安排。</p>
+                {!en && <p className={styles.related}><a href="#principle">查看铲齿取料与整批入水过程</a></p>}
+                {!en && <p className={styles.agreementLink}>多台炉共用淬火槽时，可查看<Link href="/zh/products/detail/multi-furnace-quench-cell">多炉共用操作机淬火单元</Link>的工位和出料安排。</p>}
               </Section>
+          )}
+          {showShovelConfigurations && (
               <Section id="equipment-features" title="设备特点">
                 {shovelEquipmentFeatures.map((group) => (
                   <div key={group.title} className={styles.featureGroup}>
@@ -297,7 +304,6 @@ export function AdditionalFurnaceDetailPage({
                   </div>
                 ))}
               </Section>
-            </>
           )}
           <Section
             id="workpieces"
@@ -488,6 +494,22 @@ export function AdditionalFurnaceDetailPage({
               items={faqs}
             />
           </Section>
+          {isShovelFurnace && (
+            <Section id="fork-projects" title={en ? 'Fork-handling furnace projects and questions' : '叉车炉项目与问答'}>
+              <div className={styles.forkResources}>
+                <div><h3>{en ? 'Project cases and proposals' : '案例与方案'}</h3>
+                  <ul>{Object.values(shovelCases).map((entry) => (
+                    <li key={entry.slug}><Link href={`/${locale}/case/${entry.slug}`}>{entry[locale]}</Link></li>
+                  ))}</ul>
+                </div>
+                <div><h3>{en ? 'Selection questions' : '选型问答'}</h3>
+                  <ul>{shovelQuestions.map((entry) => (
+                    <li key={entry.slug}><Link href={`/${locale}/news/${entry.slug}`}>{entry[locale]}</Link></li>
+                  ))}</ul>
+                </div>
+              </div>
+            </Section>
+          )}
           <Section
             id="related"
             title={en ? 'Related equipment and selection resources' : '相关设备与选型资料'}
@@ -513,6 +535,11 @@ export function AdditionalFurnaceDetailPage({
                 </Link>
               ))}
             </div>
+            {showShovelConfigurations && (
+              <p className={styles.related}>
+                <Link href={`/zh/news/${waterTougheningGuide.slug}`}>{waterTougheningGuide.title}</Link>
+              </p>
+            )}
             {showShovelConfigurations && <p className={styles.related}><Link href="/zh/about#patent-06-gas-heated-rapid-solution-aluminum-tooth-furnace">查看燃气加热快速固溶铲齿炉专利</Link></p>}
             {!en ? (
               <p className={styles.related}>

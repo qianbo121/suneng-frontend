@@ -51,11 +51,11 @@ const taskPaths = [
 
 async function HomepageArticles({ locale }: { locale: 'zh' | 'en' }) {
   try {
-    const { data } = await getHomepageNewsData(locale);
+    const { data, error } = await getHomepageNewsData(locale);
     const articles = data?.length ? mapNewsToHomeTopicArticles(data, locale) : [];
-    return <HeatTreatmentToolCenter articles={articles} locale={locale} />;
+    return <HeatTreatmentToolCenter articles={articles} locale={locale} temporarilyUnavailable={Boolean(error)} />;
   } catch {
-    return <HeatTreatmentToolCenter articles={[]} locale={locale} />;
+    return <HeatTreatmentToolCenter articles={[]} locale={locale} temporarilyUnavailable />;
   }
 }
 

@@ -57,7 +57,7 @@ export const fittingLoad = `工件和料筐合计 ${fittingsTonnes} 吨`;
 const quenchSupply = '水槽和耐热钢料筐由买方自备。';
 
 const barQuench = {
-  anchor: 'bar-quench',
+  anchor: 'bar-quench' as const,
   model: 'RX4-850-12',
   process: '长棒料淬火',
   size: '1300 × 6000 × 600',
@@ -72,7 +72,7 @@ const barQuench = {
 };
 
 const fittingSolution = {
-  anchor: 'fitting-solution',
+  anchor: 'fitting-solution' as const,
   model: 'RX4-420-11',
   process: '不锈钢管件、法兰固溶',
   size: '1800 × 1800 × 1200',
@@ -87,7 +87,7 @@ const fittingSolution = {
 };
 
 const copperCoil = {
-  anchor: 'shared-car',
+  anchor: 'shared-car' as const,
   model: `铜线退火 ${coil.chambers} 室配置`,
   process: '铜合金线材卷退火',
   size: `Φ${coil.diameterMm} × ${coil.heightMm}`,
@@ -102,6 +102,28 @@ const copperCoil = {
 };
 
 export const shovelConfigurations = [barQuench, fittingSolution, copperCoil];
+export const shovelEnglishConfigurations = [
+  {
+    ...barQuench, process: 'Long-bar quenching', temperature: '1,200 (maximum operating)', load: `${barsTonnes} (workpieces only)`,
+    transfer: '≤30 s',
+    conditions: 'The 6,000 mm dimension is the working width along the door. The charge excludes support blocks. Temperature uniformity during soaking is ±8 °C.',
+    timing: 'Suneng uses 5 tonnes of workpieces only. With the door fully open, time from the first outward movement of the bars until the whole batch is immersed.',
+  },
+  {
+    ...fittingSolution, process: 'Solution treatment of stainless pipe fittings and flanges', temperature: '1,150 (maximum operating)',
+    load: `${fittingsTonnes} (workpieces and basket)`, transfer: '≤50 s',
+    conditions: 'The charge includes the basket and excludes support blocks. Temperature uniformity during soaking is ±10 °C.',
+    timing: 'Suneng uses 7 tonnes including the workpieces and basket. Time from the first outward movement of the workpieces until the whole batch is immersed.',
+  },
+  {
+    ...copperCoil, model: 'Four-chamber wire annealing system', process: 'Copper-alloy wire coil annealing',
+    power: `${coil.powerPerChamberKw} per chamber`, zones: `${coil.zonesPerChamber} per chamber`,
+    temperature: `${coil.ratedC} (rated)`, load: `${coil.loadWithRackT} per chamber (coils and rack)`, transfer: 'Not applicable',
+    conditions: `Size is the usable charge diameter × height. The operating range is ${coil.minC}–${coil.maxC} °C. Temperature variation during soaking is within ±${coil.holdingToleranceC} °C. One carriage serves all four chambers.`,
+    timing: '',
+  },
+];
+export const shovelEnglishHeadings = ['Process', 'Working dimensions (mm)', 'Heating power (kW)', 'Heating zones', 'Temperature (°C)', 'Charge (tonnes)', 'Agreed time from furnace discharge to entry into water'];
 export const shovelTransferLimits = { bars: barQuench.transfer, fittings: fittingSolution.transfer };
 
 export const shovelTableColumns = [
