@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 import {
+  rememberArticleSource,
   resourceDetailHref,
   safeResourceListHref,
   saveResourceListPosition,
@@ -26,6 +27,7 @@ export function ResourceDetailLink({
       className={className}
       onClick={() => saveResourceListPosition(returnTo)}
       onAuxClick={() => saveResourceListPosition(returnTo)}
+      onNavigate={() => rememberArticleSource(href, returnTo)}
     >
       {children}
     </Link>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import revisions from './verified-sitemap-revisions.json';
+import meshBatch from './mesh-infographic-indexing.json';
 import { getVerifiedPublicationDay, getVerifiedSitemapLastModified, verifiedSitemapDay } from './verified-sitemap-revisions';
 
 // Independently reviewed release evidence, not build/commit timestamps:
@@ -208,6 +209,17 @@ const acceptedGroups = [
     '/zh/news/long-bar-fork-furnace-quench-transfer-time',
     '/zh/products/detail/shovel-furnace',
   ] },
+  { date: '2026-12-03', source: 'b20dc423106ea31fdff3ff872e0d7d291ca7b00f', offset: '+08:00', paths: [
+    '/zh/products/detail/shovel-furnace',
+    '/zh/products/detail/mesh-belt-furnace',
+    '/zh/products/detail/aluminum-solution-aging-line',
+    '/zh/products/detail/cylinder-curing-line',
+    '/zh/products/detail/annealing-solution-line',
+    '/zh/about',
+    '/en/about',
+    '/zh/news/shuju-news-21',
+    '/en/news/shuju-news-21',
+  ] },
 ];
 const releasedCases = [
   'bright-quench-design', 'crankshaft-annual-output', 'cylinder-liner-solution-aging',
@@ -235,6 +247,20 @@ describe('verified sitemap revision evidence', () => {
         modifiedOn: '2026-11-17', sourceCommit: '2436b77aed98c0e7701dd53b47c69aaf019e8b00',
       };
     }
+    // A stamped release copy must contain the entire reviewed batch with one date and content commit.
+    const graphics = meshBatch.slugs.map((slug) => '/zh/infographics/' + slug);
+    const articles = meshBatch.articleSlugs.flatMap((slug) => ['zh', 'en'].map((locale) => '/' + locale + '/news/' + slug));
+    const ledger: Record<string, { modifiedOn: string; sourceCommit: string; modifiedOnOffset?: string }> = revisions;
+    if (graphics.some((path) => Object.hasOwn(ledger, path))) {
+      const stamp = ledger[graphics[0]];
+      expect(stamp?.modifiedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(stamp.modifiedOn >= '2026-12-02').toBe(true);
+      expect(stamp.sourceCommit).toMatch(/^[a-f0-9]{40}$/);
+      expect(stamp.modifiedOnOffset).toBe('+08:00');
+      for (const path of [...graphics, ...articles]) accepted[path] = {
+        modifiedOn: stamp.modifiedOn, sourceCommit: stamp.sourceCommit, modifiedOnOffset: '+08:00',
+      };
+    }
     expect(revisions).toEqual(accepted);
     for (const [path, revision] of Object.entries(accepted)) {
       expect(getVerifiedSitemapLastModified(path, new Date(revision.modifiedOn))).toBe(revision.modifiedOn);
@@ -256,8 +282,8 @@ describe('verified sitemap revision evidence', () => {
 
   it('uses the approved Beijing calendar day during the overnight release', () => {
     const product = '/zh/products/detail/shovel-furnace';
-    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-01T23:59:59+08:00'))).toBeUndefined();
-    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T03:00:00+08:00'))).toBe('2026-12-02');
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T23:59:59+08:00'))).toBeUndefined();
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-03T03:00:00+08:00'))).toBe('2026-12-03');
     expect(verifiedSitemapDay('2026-02-30', new Date('2026-12-05'), '+08:00')).toBeUndefined();
   });
 

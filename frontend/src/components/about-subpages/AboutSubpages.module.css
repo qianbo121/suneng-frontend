@@ -504,6 +504,10 @@
     gap: 20px;
     min-height: 150px;
   }
+  .patent .textLink[href^="/en/products/"] {
+    max-width: calc(100% - 0.75rem);
+    white-space: normal;
+  }
   .patent:nth-last-child(2) {
     border-bottom: 1px solid var(--color-border, #dfe5ec);
   }

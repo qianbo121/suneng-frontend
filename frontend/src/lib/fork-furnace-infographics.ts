@@ -77,7 +77,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-long-bars-quench-transfer-time.png',
     imageAlt: '长棒料横放方向、叉料车直线转运和整批入水计时',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '江苏苏能工业炉有限公司一份长棒料叉车炉协议约定，出炉至整批入水不超过30秒；按苏能说明，这30秒按5吨工件（不含工装垫块）核定。计时不是从炉门刚开始打开算，而是在炉门开到位后、工件开始出炉时起表，直到最后一根棒料完全浸没才停表。',
       '该炉工作尺寸按长、宽、高为1.3×6×0.6米，其中6米是工作宽度。实际能否整批取出，还要核对棒料的摆放方向、炉底垫块、叉料车铲齿和水槽位置；水槽在该项目中由买方自备。',
@@ -125,7 +124,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-pipe-flanges-basket-immersion.png',
     imageAlt: '管件法兰整筐转移、入水计时和空筐称重记录',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '工件开始向炉外移动时起表，整批工件全部浸没时停表。江苏苏能工业炉有限公司2017年的一份电加热固溶叉车炉协议约定，出炉至整批入水不超过50秒。以上起止点按苏能对这套配置的说明，核定条件是工件和料筐合计7吨。',
       '不锈钢管件和法兰由轨道式叉料车连筐送入水槽。装料工作区为1.8×1.8×1.2米，核对整筐能否进出炉时，要看筐底承托位置、弯头伸出的部分、法兰外径和堆放高度。',
@@ -173,7 +171,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-copper-wire-four-chambers-one-car.png',
     imageAlt: '四个铜线卷退火炉室、共用叉料车与装卸台的工位关系',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '可以共用，前提是最忙的班次也排得开。江苏苏能工业炉有限公司一份铜合金线材退火叉车炉合同配四套炉体、共用一台进出料叉料车，并配装料台和卸料台各一台。每室加热功率200千瓦，四室合计800千瓦。判断一台叉料车够不够，要把四个炉室的出料时刻和每趟占车时间排在一起看。',
       '四个炉室可同时加热，叉料车却要依次取送线卷。一炉正在卸料、另一炉到了出料时段，或者卸料台尚未腾空，都会影响下一批交接。合同列明每炉5.5吨；按苏能说明，这个数包含线卷和料架，料架由买方提供。',
@@ -217,7 +214,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-furnace-trays-and-trial-workpieces.png',
     imageAlt: '两份项目资料中的料盘、工装、试产管件与买卖双方分工',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '江苏苏能工业炉有限公司2011年的一份燃气固溶炉技术协议（签约时公司名为姜堰市苏能工业炉有限公司）约定，料盘、工装吊具、垫铁和五炉试产用的不锈钢管件都由买方准备。2020年两炉两箱项目的分工不同。按苏能工程核对记录，5套料盘由苏能供货，已计入报价。按该项目协议，试车坯料由买方准备。',
       '2011年协议里还有两个数要分开看。炉内装载为每炉1吨，不含工装垫铁。叉料车在均匀装载、含工装时，一次最大承载量不小于2吨。准备每炉试件时，要按炉内装载量计算。',
@@ -264,7 +260,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-two-furnaces-two-cooling-boxes.png',
     imageAlt: '两炉两箱共用叉料车的排程条件和错峰接料算例',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '两台叉车炉配两台冷却箱，能否持续接料不能只看数量。江苏苏能工业炉有限公司2020年一份燃气加热炉生产线协议列出2台加热炉、2台封闭冷却箱和1台共用叉料车，单炉额定5吨含支架、垫铁；冷却箱从工艺温度冷却到室温的设计时间为5小时。',
       '假设每箱一次只放一批、两箱错峰使用、每批冷却5小时，并暂不计算装卸占箱时间，理想状态下两箱合计平均每2.5小时可接一批。这个数只是排程演算，不能当作实际产能或保证节拍。',
@@ -311,7 +306,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-copper-coil-furnace-net-load.png',
     imageAlt: '铜线卷、料架及按重量和空间核算装量的算例',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '铜合金线卷退火叉车炉标注每炉7.5吨，不能直接用7.5吨除以单卷重量。江苏苏能工业炉有限公司一份2023年室式电加热退火炉方案注明：最大装载7.5吨包含线卷和料架；料叉载荷栏虽写10吨，另备注实际7.5吨，不得据此加大炉内装载。这份方案与四室铜线退火合同不是同一套设备：这里每炉最大7.5吨，那套为5.5吨，两者都含料架。',
       '计算时先扣除本炉料架自重，再除以单卷净重并向下取整；还要按装料图核对实际能摆下几卷，最终取两个上限的较小值。举例假设料架0.7吨、每卷0.8吨，重量上限是8卷；若空间仅容6卷，计划装量就是6卷，铜料净重4.8吨。',
@@ -358,7 +352,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-alloy-bars-650-tonnes-monthly.png',
     imageAlt: '合金钢棒料月产目标、每炉净装量与完整炉次核算',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '按每月26天、每天3炉算，每炉要交出约8.33吨合格棒料。若按重量算有95%能合格交货，每炉约需装8.77吨净料。',
       '江苏苏能工业炉有限公司一份棒料叉车炉方案列出月产目标650吨、每天计划工作20小时、单炉装载8–10吨，不含工装垫块。按上面的排班，一个月共78炉。若每炉只装8吨，即使全部合格，78炉也只能交624吨，距目标还差26吨。26天、每天3炉和95%都是演算条件。',
@@ -407,7 +400,6 @@ export const forkFurnaceInfographics: InfographicResource[] = [
     furnaces: [],
     image: '/images/infographics/fork-gas-solution-natural-gas-per-tonne.png',
     imageAlt: '不锈钢管件固溶炉设计小时耗气量与每吨实耗计算口径',
-    caption: '设备画面非项目实拍。',
     paragraphs: [
       '不锈钢管件采用燃气固溶炉，每吨耗气量不能直接拿参数表上的小时耗气量除以额定装载。江苏苏能工业炉有限公司2018年一份技术协议列出烧嘴全开最大耗气量364标准立方米/小时、70%负荷下额定耗气量255标准立方米/小时，均为设计值；每炉额定装载8吨，不含工装垫铁。',
       '实际每吨耗气量，应以同一统计时间段内计入的天然气用量（标准立方米）除以对应出炉管件净重（吨）。如果核每吨合格品成本，还要把批次检验、返工耗气归属和同口径气价考虑进去。',

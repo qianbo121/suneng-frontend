@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import revisedArticles from '@/lib/news-reviewed-copy.json';
 import verifiedRevisions from '@/lib/seo/verified-sitemap-revisions.json';
+import infographicBatch from '@/lib/seo/mesh-infographic-indexing.json';
+import { infographicResources } from '@/lib/infographics';
+import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
 import { resolveSitemap } from 'next/dist/build/webpack/loaders/metadata/resolve-route-data';
 
 vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }));
@@ -110,6 +113,68 @@ const DEEP_CRAWL_TARGETS = [
 ];
 
 describe('sitemap freshness signals', () => {
+  it('dates both new Chinese articles independently from their public timestamps in Beijing', async () => {
+    const times = ['2026-11-03T15:59:59Z', '2026-11-03T16:00:01Z'];
+    const news = infographicBatch.newChineseArticleSlugs.map((slug, index) => ({
+      id: index + 100, categoryId: 2, titleZh: slug, slug, publishDate: times[index],
+      isPublished: true, status: 'published' as const,
+    }));
+    vi.mocked(getAllNewsForDecisionCenter).mockResolvedValueOnce({ data: news, error: null });
+    const entries = await buildSitemap();
+    for (const [index, item] of news.entries()) {
+      const zh = site + '/zh/news/' + item.slug;
+      const entry = entries.find((row) => row.url === zh);
+      expect(entry?.lastModified).toBe(['2026-11-03', '2026-11-04'][index]);
+      expect(entry?.alternates?.languages).toEqual({ 'zh-CN': zh, 'x-default': zh });
+      expect(entries.some((row) => row.url === site + '/en/news/' + item.slug)).toBe(false);
+    }
+  });
+
+  it('publishes the 18 Chinese graphics and dates the four bilingual article URLs at the Beijing day boundary', async () => {
+    const day = '2026-12-08';
+    const slugs = infographicResources.filter((item) => item.slug !== BUCKET_TEETH_INFOGRAPHIC_SLUG).map((item) => item.slug);
+    const graphics = slugs.map((slug) => '/zh/infographics/' + slug);
+    const articles = infographicBatch.articleSlugs.flatMap((slug) => ['zh', 'en'].map((locale) => '/' + locale + '/news/' + slug));
+    const paths = [...graphics, ...articles];
+    const ledger: Record<string, { modifiedOn: string; sourceCommit: string; modifiedOnOffset?: string }> = verifiedRevisions;
+    const saved = new Map(paths.map((path) => [path, ledger[path]]));
+    const news = infographicBatch.articleSlugs.map((slug, id) => ({ slug, id, categoryId: 1, titleZh: slug,
+      titleEn: slug, contentEn: '<p>English</p>', publishDate: '2026-11-22', isPublished: true, status: 'published' as const }));
+    const read = async () => {
+      vi.mocked(getAllNewsForDecisionCenter).mockResolvedValueOnce({ data: news, error: null });
+      return buildSitemap();
+    };
+    try {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-12-07T15:59:59Z'));
+      for (const path of graphics) delete ledger[path];
+      const baseline = await read();
+      for (const path of paths) ledger[path] = { modifiedOn: day, sourceCommit: 'a'.repeat(40), modifiedOnOffset: '+08:00' };
+      expect((await read()).some((entry) => graphics.includes(new URL(entry.url).pathname))).toBe(false);
+      vi.setSystemTime(new Date('2026-12-07T16:00:00Z'));
+      const sitemap = await read();
+      expect(infographicBatch.slugs).toEqual(slugs);
+      expect(slugs).toHaveLength(18);
+      expect(articles).toHaveLength(4);
+      expect(sitemap.slice(0, baseline.length)).toEqual(baseline.map((entry) =>
+        articles.includes(new URL(entry.url).pathname) ? { ...entry, lastModified: day } : entry));
+      expect(sitemap.filter((entry) => articles.includes(new URL(entry.url).pathname))).toHaveLength(4);
+      const added = sitemap.slice(baseline.length);
+      expect(added.map((entry) => entry.url)).toEqual(graphics.map((path) => site + path));
+      for (const entry of added) {
+        expect(entry.lastModified).toBe(day);
+        expect(entry.alternates?.languages).toEqual({ 'zh-CN': entry.url, 'x-default': entry.url });
+      }
+      vi.setSystemTime(new Date('2026-12-11T05:00:00Z'));
+      expect(await read()).toEqual(sitemap);
+    } finally {
+      for (const [path, row] of saved) {
+        if (row) ledger[path] = row;
+        else delete ledger[path];
+      }
+      vi.useRealTimers();
+    }
+  });
   it('keeps a verified Chinese product date out of the independently maintained English page', async () => {
     const productSeo = PRODUCT_DETAIL_SEO['pusher-furnace'];
     const previous = productSeo.modifiedTime;
@@ -154,12 +219,12 @@ describe('sitemap freshness signals', () => {
   it('retains real modification dates for live pages and omits withdrawn guides', async (context) => {
     vi.useFakeTimers({ toFake: ['Date'] });
     context.onTestFinished(() => { vi.useRealTimers(); });
-    vi.setSystemTime(new Date('2026-12-02T03:30:00+08:00'));
+    vi.setSystemTime(new Date('2026-12-03T03:30:00+08:00'));
     const entries = await buildSitemap();
     const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
     for (const [path, day] of [
       ['/zh', '2026-12-02'], ['/zh/products', '2026-11-21'],
-      ['/zh/products/detail/shovel-furnace', '2026-12-02'], ['/zh/about', '2026-11-19'],
+      ['/zh/products/detail/shovel-furnace', '2026-12-03'], ['/zh/about', '2026-12-03'],
       ['/zh/products/detail/pusher-furnace', '2026-11-09'],
       ['/zh/products/detail/copper-wire-annealing-line', '2026-11-14'],
     ]) {
@@ -226,7 +291,7 @@ describe('sitemap freshness signals', () => {
   it('emits the independently verified dates with day precision and no English inheritance', async (context) => {
     vi.useFakeTimers({ toFake: ['Date'] });
     context.onTestFinished(() => { vi.useRealTimers(); });
-    vi.setSystemTime(new Date('2026-12-02T03:30:00+08:00'));
+    vi.setSystemTime(Math.max(...Object.values(verifiedRevisions).map(({ modifiedOn }) => Date.parse(modifiedOn))));
     const articleSlugs = new Set(Object.keys(verifiedRevisions)
       .filter((path) => /^\/(zh|en)\/news\//.test(path))
       .map((path) => path.split('/')[3]));

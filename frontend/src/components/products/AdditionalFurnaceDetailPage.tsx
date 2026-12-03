@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ProductPatents } from './ProductPatents';
 import { JsonLd } from '@/components/JsonLd';
 import { getFaqJsonLd, getProductDetailJsonLd } from '@/lib/seo/jsonld';
 import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
@@ -540,7 +541,7 @@ export function AdditionalFurnaceDetailPage({
                 <Link href={`/zh/news/${waterTougheningGuide.slug}`}>{waterTougheningGuide.title}</Link>
               </p>
             )}
-            {showShovelConfigurations && <p className={styles.related}><Link href="/zh/about#patent-06-gas-heated-rapid-solution-aluminum-tooth-furnace">查看燃气加热快速固溶铲齿炉专利</Link></p>}
+            {showShovelConfigurations && <ProductPatents slug={furnace.id} />}
             {!en ? (
               <p className={styles.related}>
                 <Link href="/zh/service/installation-after-sales">了解安装与售后配合</Link>

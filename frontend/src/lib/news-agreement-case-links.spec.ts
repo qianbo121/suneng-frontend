@@ -46,11 +46,13 @@ const references = [
   [
     "aluminum-liner-solution-furnace-basket-weight",
     "cylinder-liner-solution-aging"
-  ]
+  ],
+  ['long-bar-fork-furnace-quench-transfer-time', 'fork-long-bar-batch-quench'],
+  ['copper-wire-annealing-four-chambers-one-charging-car', 'fork-copper-wire-four-chamber-annealing'],
 ] as const;
 
 describe('approved bilingual article case references', () => {
-  it.each(['zh', 'en'])('preserves all eleven approved %s references in rendered article HTML', (locale) => {
+  it.each(['zh', 'en'])('preserves the approved %s references in rendered article HTML', (locale) => {
     for (const [articleSlug, caseSlug] of references) {
       for (const prefix of ['', 'https://www.jssngyl.cn', 'https://jssngyl.cn']) {
         const href = `${prefix}/${locale}/case/${caseSlug}`;
@@ -58,6 +60,16 @@ describe('approved bilingual article case references', () => {
         expect(html).toContain(`href="${href}"`);
       }
     }
+  });
+
+  it('preserves the crankshaft project link in the reviewed Chinese article only', () => {
+    const slug = 'crankshaft-mesh-belt-quench-temper-supplier-selection';
+    const path = '/zh/case/crankshaft-annual-output';
+    const href = 'https://www.jssngyl.cn' + path;
+    const html = prepareNewsArticleHtml(`<p><a href="${href}">曲轴网带项目</a></p>`, {articleSlug: slug, locale: 'zh'});
+    expect(html).toContain(`href="${href}"`);
+    expect(isHiddenCaseEntry(path, '/zh/news/other-article')).toBe(true);
+    expect(isHiddenCaseEntry('/en/case/crankshaft-annual-output', '/en/news/' + slug)).toBe(true);
   });
 
   it('keeps unapproved sources, unrelated cases and other languages outside the exception', () => {

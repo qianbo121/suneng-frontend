@@ -4,9 +4,17 @@ import { Suspense, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
 import { LoadingFeedback } from '@/components/common/LoadingFeedback';
+import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
+import meshInfographics from '@/lib/seo/mesh-infographic-indexing.json';
 import { PUBLIC_CASE_SLUGS, PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public-case-allowlist';
 import { APPROVED_GUIDE_PATHS, APPROVED_PROCUREMENT_PATHS, ENGLISH_EQUIPMENT_PROCUREMENT_PATH } from '@/lib/publication-scope';
 import type { Locale } from '@/types/site';
+
+const readableInfographics = new Set([
+  ...meshInfographics.slugs.map((slug) => '/zh/infographics/' + slug),
+  '/zh/infographics/' + BUCKET_TEETH_INFOGRAPHIC_SLUG,
+  '/en/infographics/' + BUCKET_TEETH_INFOGRAPHIC_SLUG,
+]);
 
 export function PageLoadingBoundary({ children, locale }: { children: ReactNode; locale: Locale }) {
   const pathname = usePathname();
@@ -51,9 +59,10 @@ export function PageLoadingBoundary({ children, locale }: { children: ReactNode;
     || procurementOrService
     || informationPage
     || publishedCase
+    || readableInfographics.has(pagePath)
     || /^\/(?:zh|en)\/news\/[^/]+\/?$/.test(pathname)
     || /^\/(?:zh|en)\/news\/?$/.test(pathname)
-    || /^\/(?:zh|en)\/news-prerendered\/[1-9]\d*\/?$/.test(pathname)
+    || /^\/(?:zh|en)\/news-prerendered\/(?:[1-9]\d*|infographics)\/?$/.test(pathname)
   )) return children;
 
   return (

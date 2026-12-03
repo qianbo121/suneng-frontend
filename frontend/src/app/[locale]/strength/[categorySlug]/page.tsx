@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: StrengthCategoryPageProps) {
   return buildMetadata({
     title: locale === 'en' ? 'Qualifications & Patent Certificates | Suneng' : '荣誉资质与专利证书',
     description: locale === 'en'
-      ? 'View Suneng company registration, National High-Tech Enterprise recognition, ISO 9001 quality management certification and 14 patent certificates, with original documents.'
-      : '集中查阅江苏苏能工业炉有限公司营业执照、国家高新技术企业证书、ISO 9001 质量管理体系认证和全部 14 项授权专利原件。',
+      ? 'View Suneng company registration, National High-Tech Enterprise recognition, ISO 9001 quality management certification and 16 patent certificates, with original documents.'
+      : '集中查阅江苏苏能工业炉有限公司营业执照、国家高新技术企业证书、ISO 9001 质量管理体系认证和全部 16 项授权专利原件。',
     path: `/${locale}/strength/honors`,
     locale,
     alternateLocales: {
