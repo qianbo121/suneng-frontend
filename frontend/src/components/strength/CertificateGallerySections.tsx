@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { shovelPagePath } from '@/lib/shovel-furnace-configurations';
 import { localizeCertificate } from '@/constants/certificates-en';
 import type { CertificateItem } from '@/constants/certificates';
 import type { Locale } from '@/types/site';
@@ -108,6 +107,7 @@ export function CertificateGallerySections({
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.subtitle}</p>
+                  {item.productEvidence?.abstract && <p>{item.productEvidence.abstract[locale]}</p>}
                   <dl className={styles.patentDetails}>
                     {item.patentNo ? <div><dt>{english ? 'Patent number' : '专利号'}</dt><dd translate="no">{item.patentNo}</dd></div> : null}
                     {item.authorizedDate ? <div><dt>{english ? 'Grant publication date' : '授权公告日'}</dt><dd><time dateTime={item.authorizedDate}>{item.authorizedDate}</time></dd></div> : null}
@@ -120,8 +120,11 @@ export function CertificateGallerySections({
                   >
                     {english ? 'View Original' : '查看原件'}
                   </OriginalImageLink>
-                  {!english && item.id === 'patent-06-gas-heated-rapid-solution-aluminum-tooth-furnace' &&
-                    <Link className={`${styles.textLink} ml-3`} href={shovelPagePath}>查看叉车炉配置</Link>}
+                  {item.productEvidence && (
+                    <Link className={`${styles.textLink} ml-3`} href={`/${locale}/products/detail/${item.productEvidence.slug}`}>
+                      {item.productEvidence.linkText[locale]}
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}

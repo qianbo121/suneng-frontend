@@ -8,6 +8,7 @@ import { HiArrowRight } from 'react-icons/hi2';
 
 import { JsonLd } from '@/components/JsonLd';
 import { MeshBeltRelated } from './MeshBeltRelated';
+import { ProductPatents } from './ProductPatents';
 import { BeltAgreementTable, BeltFeatureOverview } from './MeshBeltAgreement';
 import { BuyerSelectionGuide } from './BuyerSelectionGuide';
 import { productBuyerGuide } from '@/lib/buyer-selection-guides';
@@ -490,6 +491,7 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
                 </article>
               ))}
             </div>
+            {showMeshBeltAgreement && <ProductPatents slug={slug} />}
           </section>
 
           <section id="faq" className={styles.section}>
