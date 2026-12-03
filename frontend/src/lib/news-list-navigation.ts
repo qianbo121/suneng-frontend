@@ -6,10 +6,13 @@ import type { Locale } from '@/types/site';
 export const RESOURCE_LIST_POSITION = 'resourceListPosition';
 const POSITION_KEY = 'suneng:resource-list-position:';
 const PENDING_KEY = 'suneng:resource-list-return';
+const DETAIL_SOURCE = 'resourceDetailSource';
+const resourceDetailPath = /^\/(zh|en)\/(?:news|infographics)\/[^/?#]+$/;
 
 export type ResourceListPosition = { href: string; y: number; savedAt: number };
 let pending: ResourceListPosition | undefined;
 const positions = new Map<string, ResourceListPosition>();
+let opening: { detail: string; list: string } | undefined;
 
 // Return navigation may only target this language's resource list. Keep the
 // same normalization as the list controls; never accept an external redirect.
@@ -32,9 +35,42 @@ export function safeResourceListHref(value: string | null | undefined, locale: L
   }
 }
 
-export function resourceDetailHref(href: string, returnTo: string) {
-  if (!/^\/(?:zh|en)\/(?:news|infographics)\/[^/?#]+$/.test(href)) return href;
+export function resourceDetailHref(href: string, returnTo: string, from: 'list' | 'related' = 'list') {
+  if (from === 'list' || !resourceDetailPath.test(href)) return href;
   return `${href}?${new URLSearchParams({ returnTo })}`;
+}
+
+// A same-tab Next navigation keeps the list in memory until the new history
+// entry exists. Bookmarks and copied article links carry only the article URL.
+export function rememberArticleSource(detail: string, list: string | null) {
+  const match = resourceDetailPath.exec(detail);
+  const safeList = match && safeResourceListHref(list, match[1] as Locale);
+  opening = safeList ? { detail, list: safeList } : undefined;
+}
+
+export function currentResourceListSource(locale: Locale) {
+  const explicit = safeResourceListHref(new URLSearchParams(location.search).get('returnTo'), locale);
+  if (explicit) return explicit;
+  const detail = location.pathname;
+  if (!resourceDetailPath.test(detail)) return null;
+  let source = opening?.detail === detail ? opening.list : null;
+  if (source) opening = undefined;
+  const saved = history.state?.[DETAIL_SOURCE];
+  if (!source && saved?.detail === detail) return safeResourceListHref(saved.list, locale);
+
+  // Native links (including a new tab or a click before hydration) supply
+  // the referring list. Don't reuse the initial referrer on a later SPA visit.
+  if (!source && document.referrer) {
+    const first = performance.getEntriesByType?.('navigation')[0];
+    const from = new URL(document.referrer);
+    if (first && new URL(first.name).pathname === detail && from.origin === location.origin) {
+      source = safeResourceListHref(from.pathname + from.search, locale);
+    }
+  }
+  if (source) {
+    history.replaceState({ ...history.state, [DETAIL_SOURCE]: { detail, list: source } }, '');
+  }
+  return source;
 }
 
 function readPosition(value: unknown, href: string): ResourceListPosition | undefined {

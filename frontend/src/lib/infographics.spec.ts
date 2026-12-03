@@ -28,7 +28,10 @@ describe('ten supplied infographic resources', () => {
       expect(item.rows.length).toBeGreaterThan(0);
       expect(item.conditions.length).toBeGreaterThan(0);
       expect(item.paragraphs.length).toBeGreaterThanOrEqual(3);
-      expect(item.caption).toContain('非项目实拍');
+      if (item.slug !== 'bucket-teeth-liners-furnace-selection') {
+        expect(JSON.stringify(item)).not.toMatch(/示意|非(?:项目)?实拍|(?:AI|人工智能)\s*生成/i);
+        expect(getInfographicPages(item).every((page) => page.imageAlt.trim().length > 0)).toBe(true);
+      }
       expect(item.paragraphs.every((paragraph) => !paragraph.startsWith('#'))).toBe(true);
     }
     expect(

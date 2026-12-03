@@ -22,7 +22,7 @@ export type InfographicResource = {
   imageAlt: string;
   imageSize?: { width: number; height: number };
   additionalPages?: { image: string; imageAlt: string; width: number; height: number }[];
-  caption: string;
+  caption?: string;
   paragraphs: string[];
   sourceNote: string;
   sourceUrl?: string;
@@ -83,8 +83,7 @@ export const infographicResources: InfographicResource[] = [
     id: -1000,
     title: '螺丝钉用同一台网带炉，做淬火和做渗碳，每小时的产量差多少？',
     image: '/images/infographics/mesh-belt-500-screws-20261118.png',
-    imageAlt: '螺丝钉用同一台网带炉，做淬火和做渗碳，每小时的产量差多少？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+    imageAlt: '500 毫米网带炉处理螺丝钉的两种工艺，对照淬火和渗碳的协议产量与工序。',
     paragraphs: [
       '同一台网带炉，处理螺丝钉时，淬火和渗碳的小时产量并不一定相同。江苏苏能工业炉有限公司的一份紧固件网带炉协议分别约定：淬火300公斤/小时、渗碳150公斤/小时，相差150公斤/小时。',
       '这台设备的有效网带宽度为500毫米，加热段长4700毫米。设备尺寸没变，但工艺变了，渗碳工件需要在炉内停留更久，处理量就可能下降。',
@@ -131,8 +130,7 @@ export const infographicResources: InfographicResource[] = [
     id: -999,
     title: '买网带炉油淬回火线，冷却塔和水泵厂家给配吗，还是得我们自己买？',
     image: '/images/infographics/mesh-belt-cooling-water-supply.png',
-    imageAlt: '买网带炉油淬回火线，冷却塔和水泵厂家给配吗，还是得我们自己买？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+    imageAlt: '网带油淬回火线的冷却水配套，对比厂家供货和沿用买方设施时的设备与接管分工。',
     paragraphs: [
       '购买网带炉油淬回火线，冷却塔和循环水泵可以由炉厂配套，也可以在核实条件后沿用厂区原有系统，关键是把供货清单和工程接口写明白。',
       '为什么用了淬火油还要冷却水？因为淬火油槽要散热，循环风机和托辊轴承座等位置也可能需要冷却，不能只准备淬火介质。',
@@ -184,8 +182,7 @@ export const infographicResources: InfographicResource[] = [
     id: -998,
     title: '500 毫米宽的网带炉做硝盐等温淬火，一小时能做多少公斤？',
     image: '/images/infographics/mesh-belt-500-salt-isothermal-capacity.png',
-    imageAlt: '500 毫米宽的网带炉做硝盐等温淬火，一小时能做多少公斤？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+    imageAlt: '500 毫米网带硝盐等温淬火线的整线处理量、盐浴停留时间和工件流转顺序。',
     paragraphs: [
       '主炉网带宽500毫米的硝盐等温淬火线，一小时能处理多少公斤？江苏苏能工业炉有限公司的一份项目协议中，主炉网带宽500毫米，中小型金属零部件的整线约定处理量约300公斤/小时。这是该项目的协议数值，不是所有500毫米网带炉的通用产能。',
       '工件先在保护气氛下加热，再进入硝盐槽，随后经提升输送进入清洗工序。协议中的3～15分钟，指工件随网带在盐液中运行的时间，不是整条线的总处理时间。硝盐槽旁还有用于置换盐液的副槽。',
@@ -237,8 +234,7 @@ export const infographicResources: InfographicResource[] = [
     title: '网带调质线的淬火炉和回火炉各报了一个产量，整线产量能把这两个数加起来吗？',
     image: '/images/infographics/mesh-belt-quench-temper-capacity-boundary.png',
     imageAlt:
-      '网带调质线的淬火炉和回火炉各报了一个产量，整线产量能把这两个数加起来吗？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+      '同一批工件先淬火再回火的计重路径，标出分炉产量和整线终验收计重位置。',
     paragraphs: [
       '网带调质线的淬火炉和回火炉各报一个处理量，整线产量能相加吗？不能。同一批工件先淬火、再回火，把两段重量相加，相当于把同一批工件算了两次。',
       '江苏苏能工业炉有限公司的一份托辊网带调质线协议分别列出了淬火炉、回火炉和最终验收的产量口径。其中终验收条款写有“约150公斤/小时”，并注明实际产量会受工件形状尺寸、单件重量、堆料方式和工艺要求影响。',
@@ -290,8 +286,7 @@ export const infographicResources: InfographicResource[] = [
     id: -996,
     title: '网带油淬回火线报每小时约 300 公斤，是指淬火炉还是整条线？',
     image: '/images/infographics/mesh-belt-oil-quench-temper-300-capacity.png',
-    imageAlt: '网带油淬回火线报每小时约 300 公斤，是指淬火炉还是整条线？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+    imageAlt: '网带油淬回火线从上料到回火后冷却的工序，标出每小时约 300 公斤对应的整线范围。',
     paragraphs: [
       '网带油淬回火线标注约300公斤/小时，到底是淬火炉还是整线？江苏苏能工业炉有限公司的一份保护气氛油淬回火线协议中，这一数值对应中小金属零部件走完整条生产线的约定处理量，包含后段回火和回火后冷却。',
       '该项目从上料开始，经保护气氛淬火炉加热、油槽淬火、脱油、清洗、回火，再到回火后冷却。主炉网带宽500毫米、加热段长4700毫米，只描述前段淬火炉，不能代替全部整线范围。',
@@ -344,8 +339,7 @@ export const infographicResources: InfographicResource[] = [
     title: '网带炉规格表上写的最大产量，换成我这款 U 型螺栓做调质，也能做到吗？',
     image: '/images/infographics/mesh-belt-u-bolt-rated-capacity.png',
     imageAlt:
-      '网带炉规格表上写的最大产量，换成我这款 U 型螺栓做调质，也能做到吗？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+      'U 型螺栓网带调质选型，对照设备规格上限与核算实际产量所需的工件、布料和工艺条件。',
     paragraphs: [
       '网带炉规格表写“最大约1500公斤/小时”，换成自己的U型螺栓做调质，也能达到吗？不能直接保证。这个数字是设备规格上限，实际处理量还取决于工件尺寸、材料、热处理要求和在网带上的摆放间距。',
       '江苏苏能工业炉有限公司的一份标准件网带调质线协议列出：主炉网带宽1000毫米、加热区长12000毫米；主炉燃气加热功率约400千瓦、电加热功率约310千瓦。这些参数能帮助比较炉子规格，但不能单独证明某款U型螺栓的持续处理量。',
@@ -401,8 +395,7 @@ export const infographicResources: InfographicResource[] = [
     id: -994,
     title: '曲轴网带调质线只给了年产件数，能直接换算成每小时多少公斤吗？',
     image: '/images/infographics/crankshaft-annual-count-hourly-capacity.png',
-    imageAlt: '曲轴网带调质线只给了年产件数，能直接换算成每小时多少公斤吗？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+    imageAlt: '曲轴网带调质线从年需求件数换算平均小时处理量的步骤，列出单件重量和有效生产时间。',
     paragraphs: [
       '曲轴网带调质线只写了年产件数，能直接换算成每小时多少公斤吗？不能。轻曲轴和重曲轴都算一件，仅有“件数”，还缺单件重量和能够分配给订单的有效生产时间。',
       '江苏苏能工业炉有限公司的一份曲轴网带调质线协议列出的规格上限为淬火调质最大约100万件/年，主炉网带宽1200毫米、加热区长13800毫米。它们能说明设备的部分规格，但推不出你的订单每小时要处理多少公斤。',
@@ -455,8 +448,7 @@ export const infographicResources: InfographicResource[] = [
     title: '我们的小零件要做光亮淬火，一小时要做一吨，得给厂家哪些资料才能选网带炉？',
     image: '/images/infographics/bright-quench-mesh-belt-selection-inputs.png',
     imageAlt:
-      '我们的小零件要做光亮淬火，一小时要做一吨，得给厂家哪些资料才能选网带炉？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+      '小零件光亮淬火选型资料，列出代表工件、材质、铺料厚度以及每小时一吨的设计条件。',
     paragraphs: [
       '小零件计划每小时做1吨光亮淬火，选网带炉前需要准备什么？先选一种常加工的代表工件，提供品种规格、单件重量、网带上的铺料厚度、材质，以及工艺曲线或加热时间与温度要求。',
       '江苏苏能工业炉有限公司的一份保护气氛光亮淬火线设计方案，以约1000公斤/小时作为设计参考值，并要求买方书面确认代表工件和产量。该方案的主炉网带宽1000毫米、加热段长10000毫米、电加热功率约500千瓦。',
@@ -512,8 +504,7 @@ export const infographicResources: InfographicResource[] = [
     id: -992,
     title: '转向臂锻件一批做正火，一批做调质，前面加热能共用一台网带炉吗？',
     image: '/images/infographics/steering-arm-normalizing-quenching-shared-furnace.png',
-    imageAlt: '转向臂锻件一批做正火，一批做调质，前面加热能共用一台网带炉吗？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+    imageAlt: '转向臂正火与调质共用前炉的两条路线，对照出炉后空冷与淬火、回火的设备。',
     paragraphs: [
       '转向臂锻件一批做正火、一批做调质，前面加热可以共用网带炉吗？江苏苏能工业炉有限公司的一份转向臂类锻件技术文本，确实把正火加热与调质工艺中的淬火加热安排在同一台托辊网带炉中。',
       '但“共用前炉”不等于两条后续工艺路线都已配置齐全。技术文本对调质件的淬火、回火及冷却路线有说明；正火件的出料点和冷却安排，还需要厂家在设备布置图中明确。两类工件交替生产时，也要核对如何切换，以及是否需要专门的切换机构。',
@@ -561,8 +552,7 @@ export const infographicResources: InfographicResource[] = [
     title: '气瓶铝内胆做固溶，厂家说一炉能装多少公斤，料框的重量也算进去吗？',
     image: '/images/infographics/aluminum-liner-solution-furnace-basket-load.png',
     imageAlt:
-      '气瓶铝内胆做固溶，厂家说一炉能装多少公斤，料框的重量也算进去吗？：设备示意与图文要点',
-    caption: '设备画面为AI生成示意，非项目实拍；参数及适用范围以本篇图文说明为准。',
+      '气瓶铝内胆的装框和转运计重，区分每炉工件装载量、料框重量和整框转运载荷。',
     paragraphs: [
       '气瓶铝内胆固溶炉说每炉能装1600公斤，包含料框重量吗？在江苏苏能工业炉有限公司的一份铝内胆固溶炉协议中，每炉额定装载量不超过1600公斤，明确不含料框重量。',
       '但核算转运平台和小车承重时，需要把装好内胆的整框重量算进去，也就是该框内胆净重加料框自重，不能直接照搬炉内净装载量。',

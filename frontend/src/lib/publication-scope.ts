@@ -175,6 +175,8 @@ const articleCaseReferences: Record<string, readonly string[]> = {
   'bright-quenching-one-tonne-hour-selection-inputs': ['bright-quench-design'],
   'steering-forging-shared-normalizing-quenching-furnace': ['steering-forgings'],
   'aluminum-liner-solution-furnace-basket-weight': ['cylinder-liner-solution-aging'],
+  'long-bar-fork-furnace-quench-transfer-time': ['fork-long-bar-batch-quench'],
+  'copper-wire-annealing-four-chambers-one-charging-car': ['fork-copper-wire-four-chamber-annealing'],
 };
 
 /** Limit case entrances to the reviewed sources while keeping public case URLs accessible. */
@@ -182,6 +184,9 @@ export function isHiddenCaseEntry(href: string, sourcePath?: string): boolean {
   try {
     const url = new URL(href, 'https://www.jssngyl.cn');
     if (!['www.jssngyl.cn', 'jssngyl.cn'].includes(url.hostname)) return false;
+    if (sourcePath === '/zh/news/crankshaft-mesh-belt-quench-temper-supplier-selection' &&
+        url.pathname === '/zh/case/crankshaft-annual-output' &&
+        !isWithdrawnRequestPath(url.pathname)) return false;
     const source = sourcePath?.match(/^\/(zh|en)(\/.*)$/);
     const article = sourcePath?.match(/^\/(zh|en)\/news\/([^/]+)$/);
     const caseSlug = url.pathname.match(/^\/(zh|en)\/case\/([^/]+)$/);

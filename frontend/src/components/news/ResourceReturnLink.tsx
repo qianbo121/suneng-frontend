@@ -5,9 +5,10 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { HiArrowLeft } from 'react-icons/hi2';
 import {
+  currentResourceListSource,
+  rememberArticleSource,
   requestResourceListRestore,
   resourceDetailHref,
-  safeResourceListHref,
 } from '@/lib/news-list-navigation';
 import type { Locale } from '@/types/site';
 import type { NewsContentType } from '@/lib/news-content-type';
@@ -29,10 +30,7 @@ export function ResourceReturnLink({
   const fallback = `/${locale}/news?format=${contentType}`;
   const [href, setHref] = useState(fallback);
   useEffect(() => {
-    setHref(
-      safeResourceListHref(new URLSearchParams(location.search).get('returnTo'), locale) ??
-        fallback,
-    );
+    setHref(currentResourceListSource(locale) ?? fallback);
   }, [fallback, locale, pathname]);
   return (
     <Link
@@ -50,10 +48,7 @@ export function ResourceReturnLink({
         )
           return;
         event.preventDefault();
-        const source = safeResourceListHref(
-          new URLSearchParams(location.search).get('returnTo'),
-          locale,
-        );
+        const source = currentResourceListSource(locale);
         const target = source ?? fallback;
         requestResourceListRestore(target, Boolean(source));
         router.push(target, { scroll: false });
@@ -106,20 +101,30 @@ export function ResourceReadingLink({
   className?: string;
   children: ReactNode;
 }) {
+  const router = useRouter();
   const pathname = usePathname();
   const [target, setTarget] = useState(href);
   useEffect(() => {
-    const source = safeResourceListHref(
-      new URLSearchParams(location.search).get('returnTo'),
-      locale,
-    );
-    setTarget(source ? resourceDetailHref(href, source) : href);
+    const source = currentResourceListSource(locale);
+    // A new tab opened from a related article has the article as its referrer,
+    // so keep the original list in that secondary link's native destination.
+    setTarget(source ? resourceDetailHref(href, source, 'related') : href);
   }, [href, locale, pathname]);
   return (
     <Link
       href={target}
       className={className}
-      onNavigate={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+      onNavigate={(event) => {
+        const source = currentResourceListSource(locale);
+        if (source && resourceDetailHref(href, source) === href) {
+          rememberArticleSource(href, source);
+          if (target !== href) {
+            event.preventDefault();
+            router.push(href);
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }}
     >
       {children}
     </Link>

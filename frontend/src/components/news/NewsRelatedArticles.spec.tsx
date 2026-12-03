@@ -1,9 +1,9 @@
-import { createElement, type ComponentProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/components/layout/NavigationLink', () => ({
-  NavigationLink: (props: ComponentProps<'a'>) => createElement('a', props),
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/zh/news/current-article',
+  useRouter: () => ({ push: vi.fn() }),
 }));
 
 import { NewsRelatedArticles } from './NewsRelatedArticles';

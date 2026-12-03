@@ -98,7 +98,9 @@ describe('reviewed news copy', () => {
     expect(summary).toContain('江苏苏能工业炉有限公司');
     expect(summary).toMatch(/炉门开到位后，从工件开始出炉计到整批棒料全部浸没。$/);
     expect(applyNewsListCopy(mapNewsCard('zh', item)).summary.zh).toBe(summary);
-    expect(item.contentZh).toBe(chineseSources['153'].contentZh);
+    const caseLink = '<p><a href="/zh/case/fork-long-bar-batch-quench">查看长棒料沿炉门横放、整批淬火的项目案例</a></p>';
+    expect(item.contentZh).toContain(caseLink);
+    expect(item.contentZh?.replace(caseLink, '')).toBe(chineseSources['153'].contentZh);
   });
 
   it('preserves unavailable detail and list results without a local fallback article', async () => {

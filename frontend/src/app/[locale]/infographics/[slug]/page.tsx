@@ -4,6 +4,7 @@ import { InfographicDetail } from '@/components/infographics/InfographicDetail';
 import { getInfographic } from '@/lib/infographics';
 import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { isReleasedMeshInfographic } from '@/lib/seo/mesh-infographic-indexing';
 import type { Locale } from '@/types/site';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -19,12 +20,17 @@ async function resolveResource(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { resource, locale } = await resolveResource(params);
-  if (resource.slug === BUCKET_TEETH_INFOGRAPHIC_SLUG) {
+  const bilingual = resource.slug === BUCKET_TEETH_INFOGRAPHIC_SLUG;
+  if (bilingual || (locale === 'zh' && isReleasedMeshInfographic(resource.slug))) {
     const path = '/infographics/' + resource.slug;
     return buildMetadata({
-      title: resource.title, description: resource.summary, locale,
+      title: resource.title,
+      description: resource.summary, locale,
       path: '/' + locale + path, image: resource.image, type: 'article',
-      alternateLocales: { 'en-US': '/en' + path, 'zh-CN': '/zh' + path, 'x-default': '/zh' + path },
+      alternateLocales: {
+        ...(bilingual ? { 'en-US': '/en' + path } : {}),
+        'zh-CN': '/zh' + path, 'x-default': '/zh' + path,
+      },
     });
   }
   return {
