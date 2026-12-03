@@ -209,6 +209,17 @@ const acceptedGroups = [
     '/zh/news/long-bar-fork-furnace-quench-transfer-time',
     '/zh/products/detail/shovel-furnace',
   ] },
+  { date: '2026-12-03', source: 'b20dc423106ea31fdff3ff872e0d7d291ca7b00f', offset: '+08:00', paths: [
+    '/zh/products/detail/shovel-furnace',
+    '/zh/products/detail/mesh-belt-furnace',
+    '/zh/products/detail/aluminum-solution-aging-line',
+    '/zh/products/detail/cylinder-curing-line',
+    '/zh/products/detail/annealing-solution-line',
+    '/zh/about',
+    '/en/about',
+    '/zh/news/shuju-news-21',
+    '/en/news/shuju-news-21',
+  ] },
 ];
 const releasedCases = [
   'bright-quench-design', 'crankshaft-annual-output', 'cylinder-liner-solution-aging',
@@ -271,8 +282,8 @@ describe('verified sitemap revision evidence', () => {
 
   it('uses the approved Beijing calendar day during the overnight release', () => {
     const product = '/zh/products/detail/shovel-furnace';
-    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-01T23:59:59+08:00'))).toBeUndefined();
-    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T03:00:00+08:00'))).toBe('2026-12-02');
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T23:59:59+08:00'))).toBeUndefined();
+    expect(getVerifiedSitemapLastModified(product, new Date('2026-12-03T03:00:00+08:00'))).toBe('2026-12-03');
     expect(verifiedSitemapDay('2026-02-30', new Date('2026-12-05'), '+08:00')).toBeUndefined();
   });
 
