@@ -18,6 +18,8 @@ const titles: Record<string, string> = {
   '一种快速冷却的电阻炉': 'Rapid-Cooling Resistance Furnace',
   '一种保温效果好的电阻炉': 'Resistance Furnace with Improved Thermal Insulation',
   '一种高精度电热热风烘箱': 'High-Precision Electric Hot-Air Oven',
+  '一种铝合金气瓶淬火设备': 'Quenching Equipment for Aluminum-Alloy Gas Cylinders',
+  '一种网带炉排气装置': 'Exhaust Device for Mesh-Belt Furnaces',
 };
 
 export function localizeCertificate(item: CertificateItem, locale: 'zh' | 'en'): CertificateItem {
@@ -40,7 +42,7 @@ export function localizeCertificate(item: CertificateItem, locale: 'zh' | 'en'):
     initialIssuedDate: item.initialIssuedDate ? details[item.initialIssuedDate] || item.initialIssuedDate : undefined,
     authorizedDate: item.authorizedDate ? details[item.authorizedDate] || item.authorizedDate : undefined,
     validUntil: item.validUntil ? details[item.validUntil] || item.validUntil : undefined,
-    alt: `Jiangsu Suneng Industrial Furnace: ${title}`,
+    alt: item.altEn ?? `Jiangsu Suneng Industrial Furnace: ${title}`,
     subtitle: item.category === 'patent'
       ? item.subtitle === '发明专利证书' ? 'Invention Patent Certificate' : 'Utility Model Patent Certificate'
       : item.id === 'qualification-high-tech-enterprise' ? 'Recognized in 2024' : item.subtitle ? details[item.subtitle] || item.subtitle : undefined,

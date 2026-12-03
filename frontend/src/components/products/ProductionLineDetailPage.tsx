@@ -6,6 +6,7 @@ import { HiArrowRight, HiChevronDown } from 'react-icons/hi2';
 
 import { JsonLd } from '@/components/JsonLd';
 import { EntryCaseEvidence } from '@/components/case-studies/CaseEvidenceLinks';
+import { ProductPatents } from './ProductPatents';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
 import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { getStaticProductBySlug } from '@/constants/static-products';
@@ -421,6 +422,7 @@ export function ProductionLineDetailPage({ content, locale = 'zh' }: { content: 
               <HiArrowRight aria-hidden="true" />
             </a>
           </div>
+          {locale === 'zh' && <ProductPatents slug={content.pageId} />}
         </div>
       </section>
 
