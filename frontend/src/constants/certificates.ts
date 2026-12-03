@@ -313,12 +313,16 @@ export const SUNENG_PATENT_CERTIFICATES: CertificateItem[] = [
       slug: 'mesh-belt-furnace',
       linkText: { zh: '查看网带炉配置', en: 'View the mesh-belt furnace' },
       abstract: {
-        zh: '抽风机把炉内废气抽入处理箱，由过滤网拦截颗粒物、活性炭板吸附有害气体，排气管内壁则由电机带动的毛刷辊清理，拆下螺栓即可抽出毛刷辊。',
-        en: 'A fan draws furnace exhaust into a box where a filter screen traps particles and an activated carbon panel adsorbs harmful gases. A motor drives a brush roller that cleans the inside of the exhaust duct. Removing the bolt allows the roller to be pulled out.',
+        zh: '抽风机抽出炉内废气，经集气罩引入处理箱，由过滤网拦截颗粒物、活性炭板吸附有害气体，排气管内壁则由电机带动的毛刷辊清理，拆下螺栓即可抽出毛刷辊。',
+        en: 'An exhaust fan draws waste gas out of the furnace. A collection hood directs the gas into a treatment box, where a filter screen traps particles and an activated carbon panel adsorbs harmful gases. A motor drives a brush roller that cleans the inside of the exhaust duct. Removing the bolt allows the roller to be pulled out.',
       },
     },
     sortOrder: 16,
-    verification: { source: 'http://epub.cnipa.gov.cn/cred/CN222912310U', checkedAt: '2026-12-03', note: '核对授权证书首页及证书二维码。' },
+    verification: {
+      source: 'http://epub.cnipa.gov.cn/cred/CN222912310U',
+      checkedAt: '2026-12-03',
+      note: '授权信息已核对证书首页及二维码。设备结构依据授权公告 CN 222912310 U 首页的（57）摘要。',
+    },
   },
 ];
 

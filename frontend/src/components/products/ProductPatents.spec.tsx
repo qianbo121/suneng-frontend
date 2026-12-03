@@ -35,9 +35,10 @@ describe('published product patent evidence', () => {
     });
   });
 
-  it('describes exhaust filtering and brush removal from the published abstract', () => {
+  it('describes the exhaust gas path, filtering and brush removal from the published abstract', () => {
     const card = render('mesh-belt-furnace').querySelectorAll('li')[1];
     const description = card.querySelector('p')?.textContent;
+    expect(description).toContain('抽风机抽出炉内废气，经集气罩引入处理箱');
     expect(description).toContain('过滤网拦截颗粒物、活性炭板吸附有害气体');
     expect(description).toContain('电机带动的毛刷辊清理，拆下螺栓即可抽出毛刷辊');
     expect(description).not.toContain('环保性能');
