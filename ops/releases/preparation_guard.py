@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import stat
 
+import frontend_image_cache
 from phase_runtime import digest, exclusive_json, now
 
 LIVE_FILES = ('RELEASE_ARTIFACTS.json', 'verified-images.override.yml', 'DEPLOY_COMMIT',
@@ -184,7 +185,13 @@ class PreparationGuard:
             if json.loads(self.release.receipt_path.read_text()) != expected_receipt:
                 raise ProtectionChanged('Committed release receipt changed')
             images = expected_receipt['images']
-            if json.loads(self.release.pins_path.read_text()) != {'services': {name: {'image': image, 'pull_policy': 'never'} for name, image in images.items()}}:
+            expected_pins = {'services': {name: {'image': image, 'pull_policy': 'never'}
+                                          for name, image in images.items()}}
+            volume = self.release.image_cache_bindings.get(images.get('frontend'))
+            if volume is not None:
+                frontend_image_cache.attach(expected_pins, volume)
+            actual_pins = json.loads(self.release.pins_path.read_text())
+            if digest(actual_pins) != digest(expected_pins):
                 raise ProtectionChanged('Committed image selection changed')
             expected_marker = self.release.original_marker
             if stage in {'after-commit', 'finished'} and self.release.manifest.get('sourceCommit') and not self.release.preserve_frontend:
