@@ -4,6 +4,13 @@ export type NewsContentType = 'article' | 'infographic';
 export type NewsContentFormat = NewsContentType;
 
 export const BUCKET_TEETH_INFOGRAPHIC_SLUG = 'bucket-teeth-liners-furnace-selection';
+export const BEARING_RING_INFOGRAPHIC_SLUG = 'bearing-ring-mesh-belt-supplier-checklist';
+export const CRANKSHAFT_CHECKLIST_SLUG = 'crankshaft-mesh-belt-purchasing-checklist';
+export const ALUMINUM_TRANSFER_CHECKLIST_SLUG = 'aluminum-solution-quench-transfer-checklist';
+export const bilingualInfographicSlugs = [
+  BUCKET_TEETH_INFOGRAPHIC_SLUG, BEARING_RING_INFOGRAPHIC_SLUG,
+  CRANKSHAFT_CHECKLIST_SLUG, ALUMINUM_TRANSFER_CHECKLIST_SLUG,
+];
 
 export const NEWS_CONTENT_FORMATS = [
   { id: 'article', zh: '技术文章', en: 'Technical Articles' },
