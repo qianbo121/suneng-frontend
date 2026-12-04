@@ -19,6 +19,8 @@
 .section dd { margin: 0; }
 @media (max-width: 640px) {
   .scroll table { width: 44rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-top: 1px solid #d8e1e9; border-left: 1px solid #d8e1e9; }
+  .scroll table.overviewTable { width: 51rem; }
+  .overviewTable thead th:nth-child(2) { width: 7rem; }
   .scroll thead th:first-child { width: 12rem; }
   .scroll thead th:last-child { width: 10rem; }
   .scroll th, .scroll td { border-width: 0 1px 1px 0; }

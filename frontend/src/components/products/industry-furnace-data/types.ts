@@ -23,6 +23,7 @@ type OptionGroup = {
 
 type Solution = {
   title: string;
+  detailLink?: { href: string; label: string };
   image?: string;
   alt?: string;
   eyebrow: string;
