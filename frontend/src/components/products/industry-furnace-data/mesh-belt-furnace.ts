@@ -257,14 +257,14 @@ const zhHeroInfo: FurnacePageConfig['heroInfo'] = [
 
 export const meshBeltChineseOverview: FurnacePageConfig = {
   ...meshBeltFurnacePageConfig,
-  description: '江苏苏能工业炉有限公司在泰州姜堰设计制造网带炉。苏能已有的配置中，螺丝钉可在同一台网带炉上分别做淬火和渗碳，曲轴用网带线做淬火回火。处理中小金属零件，有油淬回火线和硝盐等温淬火线两种配置。小型轴承套圈可先试铺料，再评估是否适合用网带线生产。',
+  description: '江苏苏能工业炉有限公司在泰州姜堰设计制造网带炉。苏能已有的配置中，螺丝钉可在同一台网带炉上分别做淬火和渗碳，曲轴用网带线做淬火回火。处理中小金属零件，有油淬回火线和硝盐等温淬火线两种配置。小型轴承套圈、链条链片和销轴、卡簧挡圈等薄件以及高强度垫圈，可先试铺料，再评估是否适合用网带线生产。',
   heroInfo: zhHeroInfo,
   productProperties: zhHeroInfo.map(([name, value]) => ({ name, value })),
   workpieces: [
     {
       ...meshBeltFurnacePageConfig.workpieces[0],
       title: '螺丝钉、曲轴与小型轴承套圈',
-      text: '螺丝钉可在同一台炉内分别淬火或渗碳，曲轴可用网带线淬火回火。小型轴承套圈要先试铺料，检查交接时是否翻倒或套叠，再核变形和每小时合格件数。',
+      text: '螺丝钉可在同一台炉内分别淬火或渗碳，曲轴可用网带线淬火回火。小型轴承套圈要先试铺料，检查交接时是否翻倒或套叠，再核变形和每小时合格件数。链条链片和销轴、卡簧挡圈、高强度垫圈也可采用网带线连续淬火回火。装载方式先用样件试铺，变形量在淬火、回火后按图纸复测。',
     },
     ...meshBeltFurnacePageConfig.workpieces.slice(1),
   ],
