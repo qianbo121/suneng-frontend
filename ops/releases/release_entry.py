@@ -54,6 +54,7 @@ def relative(value):
 def handoff_tools():
     """Reject mixed/old modules before the maintained entry can apply a release."""
     import frontend_handoff
+    import frontend_image_cache
     import frontend_release
     import preparation_guard
     root = Path(__file__).resolve().parent
@@ -62,7 +63,7 @@ def handoff_tools():
                   getattr(preparation_guard.PreparationGuard, 'FRONTEND_CONTINUITY_VERSION', None) == 2,
                   'frontend-continuity-tools-required')
     result = {}
-    for module in (frontend_handoff, frontend_release, preparation_guard):
+    for module in (frontend_handoff, frontend_image_cache, frontend_release, preparation_guard):
         path = Path(module.__file__).resolve()
         contract.need(path.parent == root, 'frontend-tools-directory-mismatch')
         result[path.name] = guard.digest(path)

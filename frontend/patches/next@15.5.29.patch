@@ -1,6 +1,6 @@
 --- a/dist/server/image-optimizer.js
 +++ b/dist/server/image-optimizer.js
-@@ -958,6 +958,9 @@
+@@ -962,6 +962,9 @@
              socket: _req.socket,
              maximumResponseBody
          });
@@ -12,7 +12,7 @@
          if (!mocked.res.statusCode) {
 --- a/dist/esm/server/image-optimizer.js
 +++ b/dist/esm/server/image-optimizer.js
-@@ -840,6 +840,9 @@
+@@ -844,6 +844,9 @@
              socket: _req.socket,
              maximumResponseBody
          });

@@ -24,7 +24,7 @@ from test_release_contract import recovery_input, recovery_report
 class HandoffToolTests(unittest.TestCase):
     def test_current_tool_identity_is_recorded(self):
         observed = entry.handoff_tools()
-        self.assertEqual(set(observed['sha256']), {'frontend_handoff.py','frontend_release.py','preparation_guard.py','release_entry.py'})
+        self.assertEqual(set(observed['sha256']), {'frontend_handoff.py','frontend_image_cache.py','frontend_release.py','preparation_guard.py','release_entry.py'})
         self.assertEqual(observed['directory'], str(Path(entry.__file__).resolve().parent))
 
     def test_old_or_mixed_handoff_modules_are_rejected(self):
