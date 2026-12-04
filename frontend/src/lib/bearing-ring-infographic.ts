@@ -31,7 +31,7 @@ export const bearingRingInfographic: InfographicResource = {
   ],
   flows: [],
   conditions: ['比较产量前，先约定统计时段、图纸的合格判据，以及统计到哪一道工序。', '核对厂家的同类经验时，请对方指出记录中具体处理的是哪种套圈。'],
-  sourceNote: '阅读配套文章：小型轴承套圈选厂家，怎样核对铺料、变形和合格产量？',
+  sourceNote: '小型轴承套圈用网带线淬火回火，选厂家时怎么核对铺料、变形和合格产量？',
   sourceUrl: '/zh/news/' + article,
 };
 
@@ -51,7 +51,7 @@ export const bearingRingInfographicEn: InfographicResource = {
   paragraphs: [
     'Layout limit = rings per row × belt speed ÷ row pitch. Use metres per hour for speed and metres for pitch to get pieces per hour. Follow the same sample batch through loading, discharge and quench entry. Record where rings tip or nest, and recount the rings per row after adjustments.',
     'Weight limit = verified line throughput for these rings (kg/h) ÷ mass per ring (kg/piece). Use the lower of the two limits to estimate feed. When changing belt speed, check residence time in the effective heating zone.',
-    'For each numbered ring, record belt position, orientation on quench entry, before-and-after measurements and the acceptance limit. If grinding follows, check the machining allowance at the point of greatest distortion.',
+    'For each numbered ring, record belt position, orientation at quench entry, before-and-after measurements and the acceptance limit. If grinding follows, check the machining allowance at the point of greatest distortion.',
   ],
   flows: [],
   conditions: ['Agree the counting period, drawing criteria and final process step before comparing output.', 'For a reference project, ask which specific bearing ring is identified in the trial records.'],

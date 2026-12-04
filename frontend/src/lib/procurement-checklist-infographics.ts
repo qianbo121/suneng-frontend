@@ -77,7 +77,7 @@ export const crankshaftGraphicEn: InfographicResource = {
 export const aluminumGraphicEn: InfographicResource = {
   ...aluminum,
   title: 'Aluminium solution treatment: how to time and verify transfer to water',
-  summary: 'A cylinder-liner line shows how to define the stopwatch interval, average three loaded trials and verify equipment operation and part properties.',
+  summary: 'A composite-cylinder liner line shows how to define the stopwatch interval, average three loaded trials and verify equipment operation and part properties.',
   equipmentLabel: 'Vertical solution furnace',
   image: '/images/infographics/aluminum-solution-quench-transfer-checklist-en.png',
   imageAlt: 'Aluminium liner acceptance checklist showing the transfer timing points, three full-load readings, equipment run and mechanical-property checks.',
