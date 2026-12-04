@@ -18,6 +18,7 @@ import time
 import uuid
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
+import frontend_image_cache
 from component_lifecycle import active_components, retired_admin
 from storage_policy import working_space
 from frontend_html import frontend_html_probe
@@ -489,6 +490,7 @@ class Release:
         self.admin_only = manifest.get('adminOnly', False)
         self.backend_only = manifest.get('backendOnly', False)
         self.preserve_frontend = self.admin_only or self.backend_only
+        self.image_cache_bindings = frontend_image_cache.release_bindings(live, preserve_frontend=self.preserve_frontend)
         self.script = health_script
         self.receipt_path = live / 'RELEASE_ARTIFACTS.json'
         self.pins_path = live / 'verified-images.override.yml'
@@ -553,8 +555,12 @@ class Release:
                 str(self.live / 'docker-compose.prod.yml'), '-f', str(override or self.override)]
 
     def write_override(self, path, images):
-        atomic_json(path, {'services': {name: {'image': image, 'pull_policy': 'never'}
-                                       for name, image in images.items()}})
+        doc = {'services': {name: {'image': image, 'pull_policy': 'never'}
+                            for name, image in images.items()}}
+        cache = self.image_cache_bindings.get(images.get('frontend'))
+        if cache:
+            frontend_image_cache.attach(doc, cache)
+        atomic_json(path, doc)
 
     def replace_frontend(self, override=None):
         # The historical method name is kept for frontend-only callers and tests.
@@ -728,6 +734,11 @@ class Release:
                 raise RuntimeError('Admin image was not built from the same reviewed source')
             admin_candidate = self.admin_check(require_cache=self.admin_only and kind != 'rollback')
         same = all(self.target[name] == self.receipt['images'][name] for name in self.components)
+        if same and not self.preserve_frontend:
+            front = self.target['frontend']
+            if front in self.image_cache_bindings:
+                actual = json.loads(run(['docker', 'inspect', 'corp-site-frontend']))[0]
+                frontend_image_cache.check_same_image_binding(self.image_cache_bindings[front], actual.get('Mounts', []))
         check_html = self.manifest.get('htmlCachePolicy') == 'no-store' and not self.preserve_frontend
         check_acquisition = (kind == 'deploy' and not self.preserve_frontend
                              and self.target['frontend'] != self.receipt['images']['frontend'])

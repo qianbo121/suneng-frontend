@@ -12,6 +12,7 @@ import re
 import time
 import uuid
 
+from frontend_image_cache import recovery_compose
 
 UPSTREAM = re.compile(rb'(upstream\s+frontend_upstream\s*\{\s*server\s+)frontend:3000(;\s*\})')
 ACTIVE = '/etc/nginx/nginx.conf'
@@ -143,8 +144,7 @@ class Handoff:
             raise RuntimeError('Current frontend source identity is invalid')
         self.previous_env = {**self.env, 'DEPLOY_COMMIT': source}
         override = self.directory / 'serving-copy.override.json'
-        override.write_text(json.dumps({'services':{'frontend':{'image':row['Image'], 'pull_policy':'never'}}}))
-        self.previous_compose = [*self.compose, '-f', str(override)]
+        self.previous_compose = recovery_compose(self.compose, override, row)
         (self.directory/'template-before').write_bytes(self.original_template)
         (self.directory/'active-before').write_bytes(self.original_active)
         (self.directory/'before.json').write_text(json.dumps({'frontendId':row['Id'], 'image':row['Image'],
