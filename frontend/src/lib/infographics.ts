@@ -3,6 +3,8 @@ import { forkFurnaceInfographics } from './fork-furnace-infographics';
 import type { Locale } from '@/types/site';
 import { newsUiText } from './news-ui';
 import { bucketTeethInfographicEn } from './bucket-teeth-infographic.en';
+import { bearingRingInfographic, bearingRingInfographicEn } from './bearing-ring-infographic';
+import { aluminumGraphic, aluminumGraphicEn, crankshaftGraphic, crankshaftGraphicEn } from './procurement-checklist-infographics';
 import imageVariants from './infographic-image-variants.json';
 import {
   NEWS_DECISION_TOPICS,
@@ -20,6 +22,7 @@ export type InfographicResource = {
   furnaces: NewsFurnaceFilterId[];
   image: string;
   imageAlt: string;
+  openOriginal?: boolean;
   imageSize?: { width: number; height: number };
   additionalPages?: { image: string; imageAlt: string; width: number; height: number }[];
   caption?: string;
@@ -35,6 +38,9 @@ export type InfographicResource = {
 // Supplied ten-poster package. Keep explicit IDs and the first resource URL;
 // transcribe the supplied content without inventing dates or English editions.
 export const infographicResources: InfographicResource[] = [
+  crankshaftGraphic,
+  aluminumGraphic,
+  bearingRingInfographic,
   ...forkFurnaceInfographics,
   {
     slug: 'mesh-belt-500-screws',
@@ -563,9 +569,11 @@ export const infographicResources: InfographicResource[] = [
   },
 ];
 
+const englishInfographics = [crankshaftGraphicEn, aluminumGraphicEn, bearingRingInfographicEn, bucketTeethInfographicEn];
+
 export function getInfographic(slug: string, locale: Locale = 'zh') {
-  if (locale === 'en') return slug === bucketTeethInfographicEn.slug ? bucketTeethInfographicEn : undefined;
-  return infographicResources.find((item) => item.slug === slug);
+  const resources = locale === 'en' ? englishInfographics : infographicResources;
+  return resources.find((item) => item.slug === slug);
 }
 
 export function getInfographicPages(resource: InfographicResource) {
@@ -590,7 +598,7 @@ export function getInfographicTopicLabel(resource: InfographicResource, locale: 
 }
 
 export function getInfographicCards(locale: Locale = 'zh'): NewsListCardItem[] {
-  const resources = locale === 'en' ? [bucketTeethInfographicEn] : infographicResources;
+  const resources = locale === 'en' ? englishInfographics : infographicResources;
   return resources.map((item) => ({
     id: item.id,
     slug: item.slug,

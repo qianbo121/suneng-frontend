@@ -9,7 +9,8 @@ import { HiArrowRight } from 'react-icons/hi2';
 import { JsonLd } from '@/components/JsonLd';
 import { MeshBeltRelated } from './MeshBeltRelated';
 import { ProductPatents } from './ProductPatents';
-import { BeltAgreementTable, BeltFeatureOverview } from './MeshBeltAgreement';
+import { BeltAgreementTable, BeltFeatureOverview, PublishedBearingRingArticleLink } from './MeshBeltAgreement';
+import { meshBeltChineseOverview } from './industry-furnace-data/mesh-belt-furnace';
 import { BuyerSelectionGuide } from './BuyerSelectionGuide';
 import { productBuyerGuide } from '@/lib/buyer-selection-guides';
 import { bearingRingGuides } from '@/lib/bearing-ring-guides';
@@ -66,7 +67,9 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
   const navItems = showMeshBeltAgreement
     ? [sectionNav[0], ['agreement-capacity', '协议参数'] as const, ['equipment-features', '设备特点'] as const, ...sectionNav.slice(1)]
     : localizeCoreValue(sectionNav, locale);
-  const config = localizeCoreValue(industryFurnacePageConfigs[slug], locale);
+  const config = showMeshBeltAgreement
+    ? meshBeltChineseOverview
+    : localizeCoreValue(industryFurnacePageConfigs[slug], locale);
   const furnace = homeSingleFurnaces.find((item) => item.id === slug);
   const animationKind = furnace?.animationKind;
   const homepageHeroImage = getHomepageFurnaceImage(slug);
@@ -170,8 +173,9 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
               </div>
             )}
             <p className={styles.heroDescription}>{config.description}</p>
+            {showMeshBeltAgreement && <p className={styles.heroDescription}>{industryFurnacePageConfigs[slug].description}</p>}
 
-            <ProductHeroDetails label={locale === 'en' ? 'Technical conditions and tags' : "查看选型条件与方案标签"}>
+            <ProductHeroDetails label={locale === 'en' ? 'Technical conditions and tags' : "查看选型条件与方案标签"} initiallyOpen={showMeshBeltAgreement || undefined}>
             <div className={styles.tagList} aria-label={locale === 'en' ? `${config.name} configuration tags` : `${config.name}方案标签`}>
               {config.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
@@ -279,8 +283,11 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
               </div>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-medium text-blue-800 underline underline-offset-4">
                 <Link href={ringGuide.href}>{ringGuide.linkText}</Link>
-                {slug === 'mesh-belt-furnace' && (
-                  <Link href="/zh/case/overseas-austemper">查看苏能等温淬火线协议约定的工件和产量</Link>
+                {showMeshBeltAgreement && (
+                  <>
+                    <Link href="/zh/case/overseas-austemper">查看苏能等温淬火线协议约定的工件和产量</Link>
+                    <PublishedBearingRingArticleLink />
+                  </>
                 )}
               </div>
             </section>
@@ -325,6 +332,9 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
                     <p>{solution.eyebrow}</p>
                     <h3>{solution.title}</h3>
                     <span>{solution.text}</span>
+                    {solution.detailLink && (
+                      <Link className="mt-2 inline-block font-medium text-blue-800 underline underline-offset-4" href={solution.detailLink.href}>{solution.detailLink.label}</Link>
+                    )}
                     {!solution.image && (
                       <dl className={styles.solutionCardChecks}>
                         <dt>{t("适用条件")}</dt>

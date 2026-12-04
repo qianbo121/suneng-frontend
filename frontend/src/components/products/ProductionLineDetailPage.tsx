@@ -167,11 +167,23 @@ function relatedHref(label: string, locale: Locale): string | undefined {
   return undefined;
 }
 
+const meshBeltGuides: Partial<Record<string, { href: string; label: string }>> = {
+  'mesh-belt-carbonitriding-line': {
+    href: '/zh/products/detail/mesh-belt-furnace#agreement-capacity',
+    label: '查看网带炉总页的螺丝钉配置与处理量',
+  },
+  'roller-mesh-belt-line': {
+    href: '/zh/products/detail/mesh-belt-furnace#workpieces',
+    label: '查看网带炉总页的适用工件和铺料条件',
+  },
+};
+
 export function ProductionLineDetailPage({ content, locale = 'zh' }: { content: ProductionLineContent; locale?: Locale }) {
   const en = locale === 'en';
   const t = (zh: string, english: string) => en ? english : zh;
   const processData = en ? getEnglishLineProcess(content.pageId) : { model: productionLineProcessMaps[content.pageId], steps: getLineProcessSteps(content) };
   const s = content.sections;
+  const meshBeltGuide = locale === 'zh' ? meshBeltGuides[content.pageId] : undefined;
   const englishFastenerLine = en && content.pageId === 'fastener-quench-temper-line';
   const showFastenerAgreement = !en && content.pageId === 'fastener-quench-temper-line';
   const sectionNavigation = content.sectionNavigation.filter(item => TECHNICAL_CONTENT_PUBLISHED || item.href !== '#project');
@@ -266,6 +278,11 @@ export function ProductionLineDetailPage({ content, locale = 'zh' }: { content: 
             <h1 id="fastener-title">{s.overview.title}</h1>
             <p className={styles.subtitle}>{s.overview.subtitle}</p>
             <p className={styles.heroDescription}>{s.overview.description}</p>
+            {meshBeltGuide && (
+              <Link className={styles.resourceLink} href={meshBeltGuide.href} prefetch={false}>
+                {meshBeltGuide.label} <HiArrowRight aria-hidden="true" />
+              </Link>
+            )}
           </div>
           {content.images['hero-line'] ? (
             <ProductionLineGallery

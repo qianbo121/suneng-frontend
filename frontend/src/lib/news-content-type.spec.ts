@@ -18,15 +18,20 @@ describe('independent infographic resources', () => {
     for (const source of [cards, toNewsListLiteCards(cards, 'zh')]) {
       const graphics = getNewsListView(source, parseNewsListState('format=infographic'), 10);
       const articles = getNewsListView(source, parseNewsListState('format=article'), 10);
-      expect(graphics.total).toBe(19);
+      expect(graphics.total).toBe(22);
       expect(graphics.items).toHaveLength(10);
       expect(graphics.items.every((item) => item.contentType === 'infographic')).toBe(true);
       expect(articles.items.every((item) => item.contentType !== 'infographic')).toBe(true);
       expect(graphics.total + articles.total).toBe(cards.length);
-      expect(graphics.items[0].href).toBe('/zh/infographics/bucket-teeth-liners-furnace-selection');
+      expect(graphics.items.slice(0, 4).map((item) => item.slug)).toEqual([
+        'aluminum-solution-quench-transfer-checklist', 'crankshaft-mesh-belt-purchasing-checklist',
+        'bearing-ring-mesh-belt-supplier-checklist', 'bucket-teeth-liners-furnace-selection',
+      ]);
       const nextPage = getNewsListView(source, parseNewsListState('format=infographic&page=2'), 10);
-      expect(nextPage.items).toHaveLength(9);
-      expect(new Set([...graphics.items, ...nextPage.items].map((item) => item.slug)).size).toBe(19);
+      expect(nextPage.items).toHaveLength(10);
+      const lastPage = getNewsListView(source, parseNewsListState('format=infographic&page=3'), 10);
+      expect(lastPage.items).toHaveLength(2);
+      expect(new Set([...graphics.items, ...nextPage.items, ...lastPage.items].map((item) => item.slug)).size).toBe(22);
       expect(graphics.items[0].date).toBe('');
     }
   });
@@ -39,14 +44,21 @@ describe('independent infographic resources', () => {
     }
   });
 
-  it('shows the one translated infographic in both English list renderings', () => {
+  it('shows the translated infographics in both English list renderings', () => {
     expect(normalizeNewsContentFormat('infographic', 'en')).toBe('infographic');
     const cards = includeInfographicNewsResources(includeStandaloneNewsResources([], 'en'), 'en');
     for (const source of [cards, toNewsListLiteCards(cards, 'en')]) {
       const view = getNewsListView(source, parseNewsListState('format=infographic', 'en'), 10);
-      expect(view.items.map((item) => item.href)).toEqual(['/en/infographics/bucket-teeth-liners-furnace-selection']);
-      expect(view.items[0].title.en).toContain('bucket teeth');
-      expect(view.items[0].image).toMatch(/01-en\.png$/);
+      expect(view.items.map((item) => item.href)).toEqual([
+        '/en/infographics/aluminum-solution-quench-transfer-checklist', '/en/infographics/crankshaft-mesh-belt-purchasing-checklist',
+        '/en/infographics/bearing-ring-mesh-belt-supplier-checklist', '/en/infographics/bucket-teeth-liners-furnace-selection',
+      ]);
+      expect(view.items[0].title.en).toContain('Aluminium');
+      expect(view.items[1].title.en).toContain('crankshafts');
+      expect(view.items[2].title.en).toContain('Small bearing rings');
+      expect(view.items.slice(0, 3).every(item => item.image?.endsWith('checklist-en.png'))).toBe(true);
+      expect(view.items[3].title.en).toContain('bucket teeth');
+      expect(view.items[3].image).toMatch(/01-en\.png$/);
       expect(getNewsListView(source, parseNewsListState('', 'en'), 10).items.every(item => item.contentType !== 'infographic')).toBe(true);
     }
   });

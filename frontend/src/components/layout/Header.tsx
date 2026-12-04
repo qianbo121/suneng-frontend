@@ -15,7 +15,7 @@ import {
   HiLanguage,
 } from 'react-icons/hi2';
 
-import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
+import { bilingualInfographicSlugs } from '@/lib/news-content-type';
 import { isZhOnlyPath } from '@/lib/i18n/zh-only';
 import { buildBrandImageAlt } from '@/lib/seo';
 import { getLocalizedNavigation } from '@/mock/navigation';
@@ -62,8 +62,8 @@ function buildLocaleSwitchPath(
   currentLocale: 'zh' | 'en',
 ) {
   if (currentLocale === 'zh' && nextLocale === 'en' && pathname.startsWith('/zh/infographics/')) {
-    return pathname === `/zh/infographics/${BUCKET_TEETH_INFOGRAPHIC_SLUG}`
-      ? `/en/infographics/${BUCKET_TEETH_INFOGRAPHIC_SLUG}` : '/en/news';
+    const slug = pathname.slice('/zh/infographics/'.length).replace(/\/$/, '');
+    return bilingualInfographicSlugs.includes(slug) ? `/en/infographics/${slug}` : '/en/news';
   }
   // Switching to English from a Chinese-only page (no /en counterpart) lands on
   // the English home instead of a 404. The source of truth is ZH_ONLY_PATHS.
