@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import unittest
 
 import preparation_guard as guard
+import frontend_image_cache as cache
 
 
 def container(name='/corp-site-frontend'):
@@ -16,6 +17,55 @@ def container(name='/corp-site-frontend'):
 
 
 class PreparationGuardTest(unittest.TestCase):
+    def test_committed_pins_and_recovery_match_only_the_registered_frontend(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            release, path, state, command = self.fixture(tmp)
+            release.pins_path = release.live / 'verified-images.override.yml'
+            release.receipt_path = release.live / 'RELEASE_ARTIFACTS.json'
+            release.original_marker = (release.live / 'DEPLOY_COMMIT').read_bytes()
+            old_image = 'sha256:' + 'a' * 64
+            new_image = 'sha256:' + 'b' * 64
+            volume = 'suneng-website-img-regression'
+            release.image_cache_bindings = {new_image: volume}
+            operation = guard.PreparationGuard(path, release, command)
+            operation.begin()
+
+            def select(stage, image, pins):
+                receipt = {'images': {'frontend': image, 'backend': old_image}}
+                release.receipt_path.write_text(json.dumps(receipt))
+                release.pins_path.write_text(json.dumps(pins))
+                operation.check(stage, expected_receipt=receipt)
+
+            legacy = {'services': {service: {'image': old_image, 'pull_policy': 'never'}
+                                   for service in ('frontend', 'backend')}}
+            registered = copy.deepcopy(legacy)
+            registered['services']['frontend']['image'] = new_image
+            cache.attach(registered, volume)
+            for stage in ('after-commit', 'finished'):
+                select(stage, new_image, registered)
+            select('after-recovery', old_image, legacy)
+            invalid_fields = (
+                (('services', 'frontend', 'image'), old_image),
+                (('volumes', cache.ALIAS, 'name'), volume + '-other'),
+                (('volumes', cache.ALIAS, 'external'), False),
+                (('services', 'frontend', 'volumes', 0, 'target'), '/wrong'),
+                (('services', 'frontend', 'volumes', 0, 'volume', 'nocopy'), 1),
+                (('services', 'backend', 'volumes'), registered['services']['frontend']['volumes']),
+                (('services', 'frontend', 'pull_policy'), 'always'),
+            )
+            for keys, value in invalid_fields:
+                with self.subTest(keys=keys), self.assertRaises(guard.ProtectionChanged):
+                    wrong = copy.deepcopy(registered)
+                    node = wrong
+                    for key in keys[:-1]:
+                        node = node[key]
+                    node[keys[-1]] = value
+                    select('after-commit', new_image, wrong)
+            with self.assertRaises(guard.ProtectionChanged):
+                unexpected = copy.deepcopy(legacy)
+                cache.attach(unexpected, volume)
+                select('after-recovery', old_image, unexpected)
+
     def retained_fixture(self, tmp):
         release, path, state, command = self.fixture(tmp)
         release.pending_path = release.live/'DEPLOYMENT_IN_PROGRESS.json'
