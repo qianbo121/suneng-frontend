@@ -3,7 +3,11 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import styles from './PitFurnaceDetailPage.module.css';
 
-export function ProductHeroDetails({ label, children }: { label: string; children: ReactNode }) {
+export function ProductHeroDetails({ label, children, initiallyOpen }: {
+  label: string;
+  children: ReactNode;
+  initiallyOpen?: boolean;
+}) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -17,7 +21,7 @@ export function ProductHeroDetails({ label, children }: { label: string; childre
   }, []);
 
   return (
-    <details ref={detailsRef} className={styles.heroDetails}>
+    <details ref={detailsRef} className={styles.heroDetails} open={initiallyOpen}>
       <summary>{label}</summary>
       {children}
     </details>

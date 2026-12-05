@@ -31,6 +31,7 @@
     },
     {
       "model": "RCWT-160/105-9/6",
+      "workpiece": "螺丝钉",
       "size": "500×4700 mm",
       "power": "160 kW",
       "process": "淬火／渗碳",
@@ -43,6 +44,7 @@
     },
     {
       "selectionCode": "QT-500/4700",
+      "workpiece": "中小金属零件",
       "size": "500×4700 mm",
       "power": "130 kW",
       "process": "油淬+回火整线",
@@ -53,6 +55,7 @@
     },
     {
       "selectionCode": "AT-500/4700",
+      "workpiece": "中小金属零件",
       "size": "500×4700 mm",
       "power": "130 kW",
       "process": "硝盐等温淬火整线",
@@ -73,6 +76,7 @@
     },
     {
       "selectionCode": "QT-1200/13800",
+      "workpiece": "曲轴",
       "size": "1200×13800 mm",
       "power": "—",
       "process": "曲轴淬火+回火",
@@ -82,6 +86,7 @@
     },
     {
       "selectionCode": "BQ-1000/10000",
+      "workpiece": "中小金属零部件（设计方案）",
       "size": "1000×10000 mm",
       "power": "约500 kW",
       "process": "光亮淬火+回火",

@@ -1,4 +1,4 @@
-import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
+import { bilingualInfographicSlugs } from '@/lib/news-content-type';
 import { reviewedNewsImage } from '@/lib/news-display-revisions';
 import { isWithdrawnTechnicalPath } from '@/lib/publication-scope';
 import { getEnglishCases } from '@/lib/cases/english';
@@ -40,9 +40,9 @@ const beijingCalendarDay = new Intl.DateTimeFormat('en-CA', {
 });
 const sitemapLocales: Locale[] = ['zh', 'en'];
 const zhOnlyLocales: Locale[] = ['zh'];
-const bilingualInfographicPath = `/infographics/${BUCKET_TEETH_INFOGRAPHIC_SLUG}`;
+const bilingualInfographicPaths = bilingualInfographicSlugs.map((slug) => `/infographics/${slug}`);
 const englishStaticPaths = new Set([
-  bilingualInfographicPath,
+  ...bilingualInfographicPaths,
   '/inquiry',
   '/case',
   '/',
@@ -147,7 +147,7 @@ function collectStaticRoutes(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    { path: bilingualInfographicPath, changeFrequency: 'monthly', priority: 0.6 },
+    ...bilingualInfographicPaths.map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { path: '/products', changeFrequency: 'weekly', priority: 0.9 },
     {
       path: '/products/detail/fastener-quench-temper-line/cqi-9',

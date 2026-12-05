@@ -333,6 +333,22 @@
 .article figure {
   margin: 0;
 }
+.zoomFigure {
+  position: relative;
+}
+.originalLink {
+  display: inline-block;
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--blue);
+  text-decoration: underline;
+}
+.originalLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+}
 .article h1 {
   overflow-wrap: anywhere;
 }

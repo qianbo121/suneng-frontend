@@ -59,7 +59,7 @@ export function InfographicDetail({ resource, locale = 'zh' }: { resource: Infog
               <h2>{en ? 'Illustrated guide' : '完整图解'}</h2>
             </div>
             {pages.map((page, index) => (
-              <figure key={page.image}>
+              <figure key={page.image} className={resource.openOriginal ? styles.zoomFigure : undefined}>
                 <div className={styles.imageFrame}>
                   <picture>
                     <source
@@ -78,6 +78,11 @@ export function InfographicDetail({ resource, locale = 'zh' }: { resource: Infog
                     />
                   </picture>
                 </div>
+                {resource.openOriginal && (
+                  <a className={styles.originalLink} href={page.image}>
+                    {en ? 'View full-size image' : '查看高清原图'}
+                  </a>
+                )}
               </figure>
             ))}
           </section>

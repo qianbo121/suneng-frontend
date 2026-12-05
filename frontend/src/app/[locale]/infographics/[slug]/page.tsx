@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { InfographicDetail } from '@/components/infographics/InfographicDetail';
 import { getInfographic } from '@/lib/infographics';
-import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
+import { bilingualInfographicSlugs } from '@/lib/news-content-type';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { isReleasedMeshInfographic } from '@/lib/seo/mesh-infographic-indexing';
 import type { Locale } from '@/types/site';
@@ -20,7 +20,7 @@ async function resolveResource(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { resource, locale } = await resolveResource(params);
-  const bilingual = resource.slug === BUCKET_TEETH_INFOGRAPHIC_SLUG;
+  const bilingual = bilingualInfographicSlugs.includes(resource.slug);
   if (bilingual || (locale === 'zh' && isReleasedMeshInfographic(resource.slug))) {
     const path = '/infographics/' + resource.slug;
     return buildMetadata({

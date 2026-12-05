@@ -3,7 +3,7 @@ import revisedArticles from '@/lib/news-reviewed-copy.json';
 import verifiedRevisions from '@/lib/seo/verified-sitemap-revisions.json';
 import infographicBatch from '@/lib/seo/mesh-infographic-indexing.json';
 import { infographicResources } from '@/lib/infographics';
-import { BUCKET_TEETH_INFOGRAPHIC_SLUG } from '@/lib/news-content-type';
+import { bilingualInfographicSlugs } from '@/lib/news-content-type';
 import { resolveSitemap } from 'next/dist/build/webpack/loaders/metadata/resolve-route-data';
 
 vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }));
@@ -132,7 +132,7 @@ describe('sitemap freshness signals', () => {
 
   it('publishes the 18 Chinese graphics and dates the four bilingual article URLs at the Beijing day boundary', async () => {
     const day = '2026-12-08';
-    const slugs = infographicResources.filter((item) => item.slug !== BUCKET_TEETH_INFOGRAPHIC_SLUG).map((item) => item.slug);
+    const slugs = infographicResources.filter((item) => !bilingualInfographicSlugs.includes(item.slug)).map((item) => item.slug);
     const graphics = slugs.map((slug) => '/zh/infographics/' + slug);
     const articles = infographicBatch.articleSlugs.flatMap((slug) => ['zh', 'en'].map((locale) => '/' + locale + '/news/' + slug));
     const paths = [...graphics, ...articles];
