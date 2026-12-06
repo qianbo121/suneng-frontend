@@ -10,7 +10,7 @@ export const NEWS_LIST_PRERENDER_SEGMENT = 'news-prerendered';
 // next.config.mjs; larger numbers stay on the on-demand route.
 export const NEWS_LIST_PRERENDER_MAX_PAGE = 200;
 
-const INTERNAL_PATH = new RegExp(`^/(?:zh|en)/${NEWS_LIST_PRERENDER_SEGMENT}(?:/|$)`);
+const INTERNAL_PATH = new RegExp(`^/(?:zh|en)/${NEWS_LIST_PRERENDER_SEGMENT}(?:/|$)`, 'i');
 
 export function isInternalNewsListPath(pathname: string) {
   return INTERNAL_PATH.test(pathname);
