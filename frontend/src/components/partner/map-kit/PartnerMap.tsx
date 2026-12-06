@@ -39,6 +39,7 @@ export type PartnerMapProps = {
   provinces: readonly Province[];
   /** Copy files inside the package's assets/ directory to public/partner-map/. */
   assetBasePath?: string;
+  deferHitRegions?: boolean;
   initialProvince?: string | null;
   /** When supplied, this prefix must be unique on the current page. */
   idPrefix?: string;
@@ -101,6 +102,7 @@ export default function PartnerMap({
   partners,
   provinces,
   assetBasePath = '/partner-map',
+  deferHitRegions = false,
   initialProvince = null,
   idPrefix,
   headingLevel = 1,
@@ -464,7 +466,9 @@ export default function PartnerMap({
                 key={province.code}
                 data-province-code={province.code}
                 className="suneng-map-region"
-                d={province.path}
+                // The base map is already visible. Its transparent click regions only need
+                // geometry once the embedded map can respond to input.
+                d={!deferHitRegions || enhanced || selected === province.code ? province.path : undefined}
                 data-interactive={interactive ? 'true' : 'false'}
                 data-selected={selected === province.code ? 'true' : 'false'}
                 data-hovered={hovered === province.code ? 'true' : 'false'}

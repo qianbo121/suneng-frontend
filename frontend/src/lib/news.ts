@@ -224,8 +224,8 @@ export async function getNewsListPageData(
   };
 }
 
-export const getNewsDetailPageData = cache(async (slug: string) => {
-  const detailResult = await getNewsDetail(slug);
+export const getNewsDetailPageData = cache(async (slug: string, revision?: string) => {
+  const detailResult = await getNewsDetail(slug, revision);
   const item = detailResult.data;
   return {
     article: item,

@@ -125,6 +125,8 @@ function isMissingCaseListPage(pathname: string, searchParams: URLSearchParams) 
 
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Only this guard can select a cached publication revision.
+  if (request.headers.has('x-suneng-news-revision')) return new NextResponse(null, { status: 400 });
   if (isRefusedPath(pathname)) return withdrawnResponse(pathname);
   if (pathname !== '/en/inquiry' && routablePathname(pathname).replace(/\/+$/, '').toLowerCase() === '/en/inquiry') {
     const canonical = new URL(request.url);
@@ -192,11 +194,20 @@ export default async function middleware(request: NextRequest) {
     const resolution = await getNewsRouteResolution(
       pathname,
       process.env.API_BASE_URL_INTERNAL || process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || '',
+      fetch,
+      request.method === 'GET' || request.method === 'HEAD',
     );
     if (resolution?.availability === 'available' && resolution.redirectPath) {
       return permanentRedirect(request, resolution.redirectPath);
     }
     if (resolution?.availability === 'missing') return newsNotFoundResponse(englishNewsDetail ? 'en' : 'zh');
+    if (resolution?.availability === 'available' && resolution.revision) {
+      const headers = new Headers(request.headers);
+      headers.set('x-suneng-news-revision', resolution.revision);
+      const response = NextResponse.next({ request: { headers } });
+      response.headers.set('Cache-Control', 'private, no-store');
+      return response;
+    }
   }
 
   // Keep legacy unprefixed content URLs deterministic for crawlers. Only the
@@ -240,6 +251,7 @@ export const config = {
     '/((?!api|_next|_vercel|.*\\..*).*)',
     '/:locale(zh|en)/case/:path*',
     '/:locale(zh|en)/news/:path*',
+    '/:locale(zh|en)/news-prerendered/:path*',
     '/:locale(zh|en)/products/detail/:path*',
   ],
 };

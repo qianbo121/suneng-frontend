@@ -1,7 +1,5 @@
 'use client';
 
-import { getHomeProductionLines } from '@/lib/home-products-localized';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -17,7 +15,7 @@ import { HiArrowLeft, HiArrowRight, HiChevronDoubleRight } from 'react-icons/hi2
 
 import { HomeFurnaceCard } from './HomeFurnaceCard';
 import { ProductionLineAnimationCard } from '@/components/products/ProductionLineAnimationCard';
-import { homeProductionLines, homeSingleFurnaces } from '@/lib/home-product-types';
+import { type HomeProductionLine, homeSingleFurnaces } from '@/lib/home-product-types';
 import { isProductionLineAnimationApproved } from '@/lib/production-line-animation-approval';
 
 import styles from './ProductTypesShowcase.module.css';
@@ -47,10 +45,9 @@ type DragState = {
   dragging: boolean;
 };
 
-export function ProductTypesShowcase({ locale = 'zh' }: { locale?: 'zh' | 'en' }) {
+export function ProductTypesShowcase({ locale, lines }: { locale: 'zh' | 'en'; lines: readonly HomeProductionLine[] }) {
   const english = locale === 'en';
   const t = (zh: string, en: string) => english ? en : zh;
-  const lines = getHomeProductionLines(locale);
   const railRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
@@ -68,15 +65,15 @@ export function ProductTypesShowcase({ locale = 'zh' }: { locale?: 'zh' | 'en' }
     const gap = Number.parseFloat(window.getComputedStyle(rail).columnGap) || 0;
     const step = firstCard.getBoundingClientRect().width + gap;
     const nextIndex = Math.min(
-      homeProductionLines.length - 1,
+      lines.length - 1,
       Math.max(0, Math.round(rail.scrollLeft / step)),
     );
     const isScrollable = rail.scrollWidth > rail.clientWidth + 4;
 
     setActiveLineIndex(nextIndex);
     setCanScrollPrevious(isScrollable && nextIndex > 0);
-    setCanScrollNext(isScrollable && nextIndex < homeProductionLines.length - 1);
-  }, []);
+    setCanScrollNext(isScrollable && nextIndex < lines.length - 1);
+  }, [lines.length]);
 
   useEffect(() => {
     const rail = railRef.current;
@@ -304,11 +301,11 @@ export function ProductTypesShowcase({ locale = 'zh' }: { locale?: 'zh' | 'en' }
                 <span
                   className={styles.linePaginationValue}
                   style={{
-                    width: `${((activeLineIndex + 1) / homeProductionLines.length) * 100}%`,
+                    width: `${((activeLineIndex + 1) / lines.length) * 100}%`,
                   }}
                 />
               </span>
-              <span aria-hidden="true">{String(homeProductionLines.length).padStart(2, '0')}</span>
+              <span aria-hidden="true">{String(lines.length).padStart(2, '0')}</span>
             </span>
 
             <button

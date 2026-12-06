@@ -1,4 +1,5 @@
 import { addFastenerCaseLink } from '@/lib/news-fastener-case-link';
+import { newsRevision } from '@/lib/news-revision';
 import { safeApiGet } from '@/lib/api/client';
 import { applyReviewedNewsCopy } from '@/lib/news-reviewed-copy';
 import { applyEnglishNewsCopy } from '@/lib/english-news';
@@ -59,10 +60,14 @@ export function getLatestNews() {
   });
 }
 
-export async function getNewsDetail(slug: string) {
+export async function getNewsDetail(slug: string, revision?: string) {
   const result = await safeApiGet<NewsApiItem>(`/v1/news/${slug}`, {
     cache: 'no-store',
+    ...(revision ? { searchParams: { revision } } : {}),
   });
+  if (revision && (!result.data || await newsRevision(result.data) !== revision)) {
+    throw new Error('Published news changed during rendering');
+  }
   return result.data
     ? { ...result, data: await addFastenerCaseLink(applyNewsReferenceCleanup(await applyEnglishNewsCopy(await applyReviewedNewsCopy(result.data)))) }
     : result;
