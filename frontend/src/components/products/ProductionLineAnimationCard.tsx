@@ -1,6 +1,6 @@
 'use client';
 
-import { homeLineMotionCopyEn } from '@/lib/home-products-localized';
+import { homeLineMotionCopyEn } from '@/lib/home-line-motion-copy-en';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';

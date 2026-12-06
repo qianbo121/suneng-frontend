@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { getHomeProductionLines, homeLineMotionCopyEn } from './home-products-localized';
+import { getHomeProductionLines } from './home-products-localized';
+import { homeLineMotionCopyEn } from './home-line-motion-copy-en';
 import { getStaticProductBySlug } from '@/constants/static-products';
 import { isZhOnlyPath } from '@/lib/i18n/zh-only';
 import { productCenterProductionLines } from './products-landing-data';

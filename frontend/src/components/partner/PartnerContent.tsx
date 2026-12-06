@@ -42,6 +42,7 @@ export function PartnerContent({ locale, embedded = false }: { locale: Locale; e
         <div className={styles.map}>
           <PartnerMap
             headingLevel={2}
+            deferHitRegions={embedded}
             title={t("近年合作分布")}
             locale={locale}
             assetBasePath="/partner-map"
