@@ -1,6 +1,6 @@
 // Selection copy grounded in the source notes listed in docs/four-furnace-content-20260910/.
 // Project-specific dimensions, cycle times and acceptance limits are deliberately not catalog ratings.
-import { barLoad, copperCoilSharing, fittingLoad, shovelNamingSummary, shovelTransferLimits } from './shovel-furnace-configurations';
+import { barLoad, copperCoilSharing, fittingLoad, shovelNamingSummary, shovelPageTitle, shovelQuenchNames, shovelTransferLimits } from './shovel-furnace-configurations';
 
 type Copy = { zh: string; en: string };
 const c = (zh: string, en: string): Copy => ({ zh, en });
@@ -26,11 +26,11 @@ export const shovelPriorityWorkpieces: { title: string; text: string; caution?: 
 export const additionalFurnaceDetailContent: Record<string, DetailContent> = {
   'shovel-furnace': {
     title: c(
-      '叉车炉｜长棒料淬火与管件固溶',
+      shovelPageTitle,
       'Fork-Handling Furnace for Long-Bar Quenching and Solution Treatment of Pipe Fittings',
     ),
     description: c(
-      `${shovelNamingSummary}专用叉料车可将长棒料或整筐不锈钢管件、法兰送入炉前水槽。选快速淬火炉时，先核对整批载荷和入水时间。铜合金线材卷退火时，一台叉料车可为多个炉室装卸。`,
+      `${shovelNamingSummary}长棒料淬火或不锈钢管件、法兰固溶时，叉料车把整批棒料或整筐管件、法兰送入炉前水槽。铜合金线材卷退火时，一台叉料车可为多个炉室装卸。${shovelQuenchNames}选快速淬火炉时，先核对整批载荷和入水时间。`,
       'Suneng designs and builds fork-handling furnaces, also called shovel furnaces. For long-bar quenching and solution treatment of stainless pipe fittings and flanges, a dedicated carriage moves the batch from the chamber into a front quench tank. For copper-alloy wire annealing, one carriage can load and unload several chambers.',
     ),
     tags: [
