@@ -6,6 +6,7 @@ import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { HomepageTaskCards } from '@/components/home/HomepageTaskCards';
 import { ProductTypesShowcase } from '@/components/home/ProductTypesShowcase';
 import { WorkpieceRouter } from '@/components/home/WorkpieceRouter';
+import { getHomeProductionLines } from '@/lib/home-products-localized';
 import { getHomepageNewsData } from '@/lib/homepage-news.server';
 import { localizeHomeWorkpieces } from '@/lib/home-workpieces-localized';
 import { mapNewsToHomeTopicArticles } from '@/lib/home-article-topics';
@@ -89,7 +90,7 @@ export function HomepageV2({ locale = 'zh' }: { locale?: 'zh' | 'en' }) {
 
       <WorkpieceRouter catalog={workpieceRouterCatalog} locale={locale} />
 
-      <ProductTypesShowcase locale={locale} />
+      <ProductTypesShowcase locale={locale} lines={getHomeProductionLines(locale)} />
 
       {!english ? <HomePurchaseGuides /> : null}
 

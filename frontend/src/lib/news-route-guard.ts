@@ -1,9 +1,11 @@
+import { newsRevision } from './news-revision';
 import englishIndex from './english-news-index.json';
 
 export type NewsRouteAvailability = 'available' | 'missing' | 'unknown';
 export type NewsRouteResolution = {
   availability: NewsRouteAvailability;
   redirectPath?: string;
+  revision?: string;
 };
 
 type FetchLike = typeof fetch;
@@ -24,6 +26,7 @@ export async function getNewsRouteResolution(
   pathname: string,
   apiBaseUrl: string,
   fetchImpl: FetchLike = fetch,
+  includeRevision = false,
 ): Promise<NewsRouteResolution | null> {
   const isEnglish = pathname.startsWith('/en/news/');
   const slug = getZhNewsSlug(isEnglish ? pathname.replace('/en/', '/zh/') : pathname);
@@ -47,7 +50,7 @@ export async function getNewsRouteResolution(
       // Ordinary Chinese slugs already use the public endpoint's visibility
       // decision. Numeric legacy URLs also need its canonical slug, using this
       // same request rather than issuing another lookup from middleware.
-      if (!isEnglish && !isNumericSlug) return { availability: 'available' };
+      if (!isEnglish && !isNumericSlug && !includeRevision) return { availability: 'available' };
       const result = await response.json();
       const item = result.data ?? result;
       if (!item || typeof item.status !== 'string' || typeof item.isPublished !== 'boolean')
@@ -61,6 +64,9 @@ export async function getNewsRouteResolution(
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item.slug))
           return { availability: 'unknown' };
         available.redirectPath = `/${isEnglish ? 'en' : 'zh'}/news/${item.slug}`;
+      }
+      if (includeRevision && !isNumericSlug && item.slug === slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        available.revision = await newsRevision(item);
       }
       if (!isEnglish) return available;
       if (item.titleEn?.trim() && item.contentEn?.replace(/<[^>]+>/g, '').trim())

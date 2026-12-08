@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 
 describe('news offline cache contract', () => {
-  it('keeps detail data and full routes out of persistent caches', () => {
+  it('keeps the fallback public page dynamic and its live publication reads uncached', () => {
     const apiSource = readFileSync(resolve(process.cwd(), 'src/lib/api/news.ts'), 'utf8');
     const pageSource = readFileSync(
       resolve(process.cwd(), 'src/app/[locale]/news/[slug]/page.tsx'),
