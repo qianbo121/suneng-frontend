@@ -1,4 +1,4 @@
-import { bilingualInfographicSlugs } from '@/lib/news-content-type';
+import { bilingualInfographicSlugs, chineseOnlyInfographicSlugs } from '@/lib/news-content-type';
 import { reviewedNewsImage } from '@/lib/news-display-revisions';
 import { isWithdrawnTechnicalPath } from '@/lib/publication-scope';
 import { getEnglishCases } from '@/lib/cases/english';
@@ -10,7 +10,7 @@ import type { MetadataRoute } from 'next';
 import { publicPathExists } from '@/lib/seo/config';
 import { absoluteUrl } from '@/lib/seo/metadata';
 import { getVerifiedSitemapLastModified } from '@/lib/seo/verified-sitemap-revisions';
-import { isReleasedMeshInfographic, meshInfographicSlugs, newChineseArticleSlugs } from '@/lib/seo/mesh-infographic-indexing';
+import { isIndexableChineseInfographic, newChineseArticleSlugs } from '@/lib/seo/mesh-infographic-indexing';
 import { getAllNewsForDecisionCenter } from '@/lib/api/news';
 import { getReviewedEnglishNewsCover } from '@/lib/english-news-presentation';
 import { getNewsContentModifiedTime } from '@/lib/news-dates';
@@ -119,8 +119,8 @@ function route(url: string, options: Omit<SitemapEntry, 'url'>): SitemapEntry {
   };
 }
 
-function collectMeshInfographicRoutes(): MetadataRoute.Sitemap {
-  return meshInfographicSlugs.filter(isReleasedMeshInfographic).map((slug) => {
+function collectChineseInfographicRoutes(): MetadataRoute.Sitemap {
+  return chineseOnlyInfographicSlugs.filter(isIndexableChineseInfographic).map((slug) => {
     const path = `/infographics/${slug}`;
     return route(localizedPath('zh', path), {
       changeFrequency: 'monthly', priority: 0.6,
@@ -415,7 +415,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...collectProductRoutes(),
     ...(await collectNewsRoutes()),
-    ...collectMeshInfographicRoutes(),
+    ...collectChineseInfographicRoutes(),
   ]
     .filter((item) => !isWithdrawnTechnicalPath(item.url))
     // A public page must not advertise a withdrawn language version either.

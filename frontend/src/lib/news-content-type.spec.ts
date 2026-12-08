@@ -18,7 +18,7 @@ describe('independent infographic resources', () => {
     for (const source of [cards, toNewsListLiteCards(cards, 'zh')]) {
       const graphics = getNewsListView(source, parseNewsListState('format=infographic'), 10);
       const articles = getNewsListView(source, parseNewsListState('format=article'), 10);
-      expect(graphics.total).toBe(22);
+      expect(graphics.total).toBe(25);
       expect(graphics.items).toHaveLength(10);
       expect(graphics.items.every((item) => item.contentType === 'infographic')).toBe(true);
       expect(articles.items.every((item) => item.contentType !== 'infographic')).toBe(true);
@@ -30,9 +30,27 @@ describe('independent infographic resources', () => {
       const nextPage = getNewsListView(source, parseNewsListState('format=infographic&page=2'), 10);
       expect(nextPage.items).toHaveLength(10);
       const lastPage = getNewsListView(source, parseNewsListState('format=infographic&page=3'), 10);
-      expect(lastPage.items).toHaveLength(2);
-      expect(new Set([...graphics.items, ...nextPage.items, ...lastPage.items].map((item) => item.slug)).size).toBe(22);
+      expect(lastPage.items).toHaveLength(5);
+      expect(new Set([...graphics.items, ...nextPage.items, ...lastPage.items].map((item) => item.slug)).size).toBe(25);
       expect(graphics.items[0].date).toBe('');
+    }
+  });
+
+  it.each(['recommended', 'updated'])('protects the eight forklift guides and the three new cards in %s order', (sort) => {
+    for (const source of [cards, toNewsListLiteCards(cards, 'zh')]) {
+      const view = (page: number) => getNewsListView(
+        [...source].reverse(), parseNewsListState(`format=infographic&sort=${sort}&page=${page}`), 10,
+      ).items.map((item) => item.slug);
+      expect(view(1).slice(4)).toEqual([
+        'fork-long-bars-quench-transfer-time', 'fork-pipe-flanges-basket-immersion',
+        'fork-copper-wire-four-chambers-one-car', 'fork-furnace-trays-and-trial-workpieces',
+        'fork-two-furnaces-two-cooling-boxes', 'fork-copper-coil-furnace-net-load',
+      ]);
+      expect(view(2).slice(0, 6)).toEqual([
+        'fork-alloy-bars-650-tonnes-monthly', 'fork-gas-solution-natural-gas-per-tonne',
+        'circlip-retaining-ring-mesh-belt-selection', 'forklift-quench-water-entry-timing',
+        'chain-plates-pins-mesh-belt-selection', 'mesh-belt-500-screws',
+      ]);
     }
   });
 

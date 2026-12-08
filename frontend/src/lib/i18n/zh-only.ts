@@ -1,6 +1,6 @@
 import { isWithdrawnTechnicalPath, isPublishedGuide } from '@/lib/publication-scope';
 import { PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public-case-allowlist';
-import meshInfographics from '@/lib/seo/mesh-infographic-indexing.json';
+import { chineseOnlyInfographicSlugs } from '@/lib/news-content-type';
 import type { Locale } from '@/types/site';
 
 /**
@@ -9,7 +9,7 @@ import type { Locale } from '@/types/site';
  * are locale-agnostic (no /zh or /en prefix). Keep in sync with the zh-only
  * entries in app/sitemap.ts.
  */
-export const ZH_ONLY_PATHS = new Set(meshInfographics.slugs.map((slug) => '/infographics/' + slug));
+export const ZH_ONLY_PATHS = new Set(chineseOnlyInfographicSlugs.map((slug) => '/infographics/' + slug));
 
 function stripLocale(path: string): string {
   const stripped = path.replace(/^\/(zh|en)(?=\/|$)/, '');
