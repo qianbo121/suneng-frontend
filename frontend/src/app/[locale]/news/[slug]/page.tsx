@@ -44,6 +44,7 @@ type NewsDetailPageProps = {
   params: Promise<{
     locale: string;
     slug: string;
+    revision?: string;
   }>;
 };
 
@@ -54,11 +55,11 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function generateMetadata({ params }: NewsDetailPageProps) {
-  const { locale, slug } = await params;
+  const { locale, slug, revision } = await params;
   const currentLocale = (locale === 'en' ? 'en' : 'zh') as Locale;
   const lookupSlug = getCanonicalNewsSlug(slug);
 
-  const { article: apiArticle, error } = await getNewsDetailPageData(lookupSlug);
+  const { article: apiArticle, error } = await getNewsDetailPageData(lookupSlug, revision);
   // Public news must come from the published content endpoint, never bundled examples.
   const article = apiArticle;
 
@@ -118,11 +119,11 @@ export async function generateMetadata({ params }: NewsDetailPageProps) {
 }
 
 export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
-  const { locale, slug } = await params;
+  const { locale, slug, revision } = await params;
   const currentLocale = (locale === 'en' ? 'en' : 'zh') as Locale;
   const lookupSlug = getCanonicalNewsSlug(slug);
 
-  const { article: apiArticle, error } = await getNewsDetailPageData(lookupSlug);
+  const { article: apiArticle, error } = await getNewsDetailPageData(lookupSlug, revision);
   // Public news must come from the published content endpoint, never bundled examples.
   const article = apiArticle;
 

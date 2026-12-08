@@ -118,7 +118,11 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    return { beforeFiles: [...unavailablePreviewRewrites, ...newsListPrerenderRewrites] };
+    return { beforeFiles: [...unavailablePreviewRewrites, {
+      source: '/:locale(zh|en)/news/:slug',
+      has: [{ type: 'header', key: 'x-suneng-news-revision', value: '(?<newsRevision>[a-f0-9]{64})' }],
+      destination: '/:locale/news-prerendered/detail/:slug/:newsRevision',
+    }, ...newsListPrerenderRewrites] };
   },
   async redirects() {
     return [
