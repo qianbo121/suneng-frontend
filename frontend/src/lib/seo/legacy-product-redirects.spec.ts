@@ -45,6 +45,9 @@ const reassignedEquipmentMappings = [
   ['145', '/zh/products/detail/gas-nitriding-furnace'],
   ['146', '/zh/products/detail/aluminum-solution-aging-line'],
   ['149', '/zh/products/detail/aluminum-solution-aging-line'],
+  ['174', '/zh/products/detail/bell-furnace'],
+  ['176', '/zh/products/detail/bell-furnace'],
+  ['184', '/zh/products/detail/pit-furnace'],
 ] as const;
 const approvedUiProcurementMappings = [
   ['132', '/zh/articles/special-industrial-furnace-procurement-assessment#room-gas-forging-regenerative-assessment'],
@@ -58,15 +61,12 @@ const approvedUiProcurementMappings = [
   ['153', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['155', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
   ['157', '/zh/articles/special-industrial-furnace-procurement-assessment#solution-nitriding-atmosphere-assessment'],
-  ['174', '/zh/articles/special-industrial-furnace-procurement-assessment#large-bell-assessment'],
-  ['176', '/zh/articles/special-industrial-furnace-procurement-assessment#large-bell-assessment'],
   ['178', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
   ['179', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
   ['180', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
   ['181', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
   ['182', '/zh/articles/special-industrial-furnace-procurement-assessment#spheroidizing-assessment'],
   ['183', '/zh/articles/special-industrial-furnace-procurement-assessment#spheroidizing-assessment'],
-  ['184', '/zh/articles/special-industrial-furnace-procurement-assessment#spheroidizing-assessment'],
   ['185', '/zh/articles/special-industrial-furnace-procurement-assessment#spheroidizing-assessment'],
   ['205', '/zh/service/industrial-furnace-parts-purchasing#parts-heating'],
   ['206', '/zh/service/industrial-furnace-parts-purchasing#parts-baskets-welded'],
@@ -98,7 +98,7 @@ const approvedUiProcurementMappings = [
   ['245', '/zh/articles/special-industrial-furnace-procurement-assessment#oven-preheat-curing-assessment'],
 ] as const;
 const verifiedMappings = [...verifiedProducts, ...reassignedEquipmentMappings, ...verifiedWorkshopPages, ...verifiedAnnealingFurnaces, ...approvedUiProcurementMappings];
-const continuedMappings = [["126", "/zh/products/detail/trolley-furnace#selection"], ["127", "/zh/articles/special-industrial-furnace-procurement-assessment#drying-furnace-assessment"], ["128", "/zh/articles/special-industrial-furnace-procurement-assessment#drying-furnace-assessment"], ["129", "/zh/products/detail/trolley-furnace#selection"], ["130", "/zh/products/detail/trolley-furnace#selection"], ["131", "/zh/products/detail/trolley-furnace#selection"], ["133", "/zh/articles/special-industrial-furnace-procurement-assessment#gas-furnace-assessment"], ["134", "/zh/products/detail/trolley-furnace#selection"], ["135", "/zh/products/detail/trolley-furnace#selection"], ["190", "/zh/articles/special-industrial-furnace-procurement-assessment#stainless-annealing-pickling-assessment"], ["191", "/zh/articles/special-industrial-furnace-procurement-assessment#stainless-annealing-pickling-assessment"], ["192", "/zh/articles/special-industrial-furnace-procurement-assessment#stainless-annealing-pickling-assessment"], ["197", "/zh/service/industrial-furnace-parts-purchasing#parts-mesh-belt"], ["198", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["199", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["200", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["201", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["202", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["203", "/zh/service/industrial-furnace-parts-purchasing#parts-heat-resistant-identity"], ["204", "/zh/service/industrial-furnace-parts-purchasing#parts-heat-resistant-identity"], ["229", "/zh/service/industrial-furnace-parts-purchasing#parts-heating"], ["230", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["231", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["232", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["233", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["234", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["235", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["236", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["237", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["238", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["239", "/zh/service/industrial-furnace-parts-purchasing#parts-guide-chain"], ["240", "/zh/service/industrial-furnace-parts-purchasing#parts-guide-chain"]] as const;
+const continuedMappings = [["126", "/zh/products/detail/trolley-furnace#selection"], ["127", "/zh/articles/special-industrial-furnace-procurement-assessment#drying-furnace-assessment"], ["128", "/zh/articles/special-industrial-furnace-procurement-assessment#drying-furnace-assessment"], ["129", "/zh/products/detail/trolley-furnace#selection"], ["130", "/zh/products/detail/trolley-furnace#selection"], ["131", "/zh/products/detail/trolley-furnace#selection"], ["133", "/zh/articles/special-industrial-furnace-procurement-assessment#gas-furnace-assessment"], ["134", "/zh/products/detail/trolley-furnace#selection"], ["135", "/zh/products/detail/trolley-furnace#selection"], ["190", "/zh/products/detail/annealing-solution-line"], ["191", "/zh/products/detail/annealing-solution-line"], ["192", "/zh/products/detail/annealing-solution-line"], ["197", "/zh/service/industrial-furnace-parts-purchasing#parts-mesh-belt"], ["198", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["199", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["200", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["201", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["202", "/zh/service/industrial-furnace-parts-purchasing#parts-gas-radiant"], ["203", "/zh/service/industrial-furnace-parts-purchasing#parts-heat-resistant-identity"], ["204", "/zh/service/industrial-furnace-parts-purchasing#parts-heat-resistant-identity"], ["229", "/zh/service/industrial-furnace-parts-purchasing#parts-heating"], ["230", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["231", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["232", "/zh/service/industrial-furnace-parts-purchasing#parts-brand-fit"], ["233", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["234", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["235", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["236", "/zh/service/industrial-furnace-parts-purchasing#parts-trays-baskets"], ["237", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["238", "/zh/service/industrial-furnace-parts-purchasing#parts-pusher-column-beam"], ["239", "/zh/service/industrial-furnace-parts-purchasing#parts-guide-chain"], ["240", "/zh/service/industrial-furnace-parts-purchasing#parts-guide-chain"]] as const;
 const allVerifiedMappings = [...verifiedMappings, ...continuedMappings];
 const verifiedDirectoryIds = ['123', '125', '142', '143', '147', '156', '158', '242', '164', '165', '159', '160', '161', '162', '163', '170', '171', '172', '173', '141', '175', '177'] as const;
 const mappingLedger = JSON.parse(readFileSync(new URL('docs/acquisition-repair-20261004/legacy-product-mappings.json', root), 'utf8')) as {
@@ -345,9 +345,9 @@ describe('verified original-PHP product redirects', () => {
     // All redirect destinations and rejection rules are unchanged.
     expect(createHash('sha256').update(baseline).digest('hex'))
       .toBe('ce89cb24d799456c156e21bcf0cad2d78223216e36b86a54e87f39ade205f8e8');
-    expect(approvedUiProcurementMappings).toHaveLength(49);
-    expect(reassignedEquipmentMappings).toHaveLength(6);
-    expect(new Set(approvedUiProcurementMappings.map(([, path]) => new URL('https://www.jssngyl.cn' + path).hash)).size).toBe(9);
+    expect(approvedUiProcurementMappings).toHaveLength(46);
+    expect(reassignedEquipmentMappings).toHaveLength(9);
+    expect(new Set(approvedUiProcurementMappings.map(([, path]) => new URL('https://www.jssngyl.cn' + path).hash)).size).toBe(8);
   });
 
   it('keeps the mapping ledger consistent and binds new IDs to exact original directory links', () => {
