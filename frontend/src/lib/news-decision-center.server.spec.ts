@@ -200,7 +200,7 @@ it.each(['zh', 'en'] as const)('keeps the localized public case in plain and fil
   expect(matches[0].date).toBe('2026-09-18T01:00:00+08:00');
   expect((await getNewsResourceListData(locale)).data).toEqual(cards);
   const graphicSlugs = cards.filter((card) => card.contentType === 'infographic').map((card) => card.slug);
-  expect(graphicSlugs).toHaveLength(locale === 'zh' ? 22 : 4);
+  expect(graphicSlugs).toHaveLength(locale === 'zh' ? 25 : 4);
   expect(graphicSlugs).toEqual(expect.arrayContaining([
     'bearing-ring-mesh-belt-supplier-checklist', 'crankshaft-mesh-belt-purchasing-checklist',
     'aluminum-solution-quench-transfer-checklist', 'bucket-teeth-liners-furnace-selection',
