@@ -1,5 +1,5 @@
 import { additionalFurnaces, getAdditionalFurnace } from '@/lib/additional-furnaces';
-import { shovelHeroImage, shovelSearchSummary } from '@/lib/shovel-furnace-configurations';
+import { shovelHeroImage, shovelPageTitle, shovelSearchSummary } from '@/lib/shovel-furnace-configurations';
 import { AdditionalFurnaceDetailPage } from '@/components/products/AdditionalFurnaceDetailPage';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -132,7 +132,7 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
   const addition = getAdditionalFurnace(slug);
   const isChineseShovelFurnace = currentLocale === 'zh' && slug === 'shovel-furnace';
   if (addition) return buildMetadata({
-    title: isChineseShovelFurnace ? '叉车炉厂家｜叉车式快速淬火炉用于长棒料淬火与管件固溶' : (currentLocale === 'zh' ? `${addition.name}｜结构与选型` : addition.nameEn),
+    title: isChineseShovelFurnace ? shovelPageTitle : (currentLocale === 'zh' ? `${addition.name}｜结构与选型` : addition.nameEn),
     description: isChineseShovelFurnace ? shovelSearchSummary : currentLocale === 'zh' ? addition.summary : addition.summaryEn,
     path: `/${currentLocale}/products/detail/${slug}`, pageKey: 'product-detail', image: slug === 'shovel-furnace' ? shovelHeroImage : addition.image,
     alternateLocales: {

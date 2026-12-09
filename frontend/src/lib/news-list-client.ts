@@ -75,6 +75,7 @@ export function toNewsListLiteCards(items: NewsListCardItem[], locale: Locale): 
       ...(item.listRecommendedPosition !== undefined
         ? { listRecommendedPosition: item.listRecommendedPosition }
         : {}),
+      ...(item.infographicListOrder !== undefined ? { infographicListOrder: item.infographicListOrder } : {}),
       image: item.image,
       title: { zh: locale === 'zh' ? item.title.zh : '', en: locale === 'en' ? item.title.en : '' },
       summary: {

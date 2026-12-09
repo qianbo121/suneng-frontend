@@ -261,6 +261,14 @@ describe('verified sitemap revision evidence', () => {
         modifiedOn: stamp.modifiedOn, sourceCommit: stamp.sourceCommit, modifiedOnOffset: '+08:00',
       };
     }
+    for (const slug of meshBatch.supplierSelectionSlugs) {
+      const path = '/zh/infographics/' + slug;
+      if (!Object.hasOwn(ledger, path)) continue;
+      const { modifiedOn, sourceCommit } = ledger[path];
+      expect(verifiedSitemapDay(modifiedOn, new Date(), '+08:00')).toBe(modifiedOn);
+      expect(sourceCommit).toMatch(/^[a-f0-9]{40}$/);
+      accepted[path] = { modifiedOn, sourceCommit, modifiedOnOffset: '+08:00' };
+    }
     expect(revisions).toEqual(accepted);
     for (const [path, revision] of Object.entries(accepted)) {
       expect(getVerifiedSitemapLastModified(path, new Date(revision.modifiedOn))).toBe(revision.modifiedOn);
