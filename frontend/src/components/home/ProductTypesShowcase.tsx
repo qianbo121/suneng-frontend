@@ -15,7 +15,7 @@ import { HiArrowLeft, HiArrowRight, HiChevronDoubleRight } from 'react-icons/hi2
 
 import { HomeFurnaceCard } from './HomeFurnaceCard';
 import { ProductionLineAnimationCard } from '@/components/products/ProductionLineAnimationCard';
-import { type HomeProductionLine, homeSingleFurnaces } from '@/lib/home-product-types';
+import { type HomeProductionLine, type HomeSingleFurnace, homeSingleFurnaces } from '@/lib/home-product-types';
 import { isProductionLineAnimationApproved } from '@/lib/production-line-animation-approval';
 
 import styles from './ProductTypesShowcase.module.css';
@@ -326,7 +326,7 @@ export function ProductTypesShowcase({ locale, lines }: { locale: 'zh' | 'en'; l
 
         <div className={styles.furnaceGrid} role="group" aria-label={t('单炉产品类型', 'Individual furnace types')}>
           {homeSingleFurnaces.map((item) => {
-            let homeItem = item;
+            let homeItem: HomeSingleFurnace = item;
             if (!english && item.id === 'shovel-furnace') {
               homeItem = { ...item, description: '叉车炉又称铲齿炉，快速淬火配置也称叉车式快速淬火炉、叉车式淬火炉。铲齿取件，快速转运。' };
             }
