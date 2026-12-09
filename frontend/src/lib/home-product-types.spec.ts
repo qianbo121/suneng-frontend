@@ -45,7 +45,7 @@ describe('homepage product types data', () => {
       { name: '井式炉', description: '轴杆长件 · 竖向装炉' },
       { name: '罩式炉', description: '卷材线材 · 整体热处理' },
       { name: '推杆炉', description: '批量工件 · 节拍式处理' },
-      { name: '网带炉', description: '多种零件的连续热处理，例如螺丝钉淬火或渗碳、曲轴淬火回火。' },
+      { name: '网带炉', description: '小型零件 · 连续处理' },
       { name: '辊底炉', description: '板材棒材 · 连续输送' },
       { name: '转底炉', description: '环形炉底 · 节拍加热' },
     ]);

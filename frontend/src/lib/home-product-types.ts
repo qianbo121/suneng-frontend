@@ -165,7 +165,7 @@ export const homeSingleFurnaces = [
     englishName: 'MESH BELT FURNACE',
     nameEn: 'Mesh Belt Furnace',
     name: '网带炉',
-    description: '多种零件的连续热处理，例如螺丝钉淬火或渗碳、曲轴淬火回火。',
+    description: '小型零件 · 连续处理',
     descriptionEn: 'Continuous annealing and tempering for small parts and standard components.',
     image: '/images/home/product-center/reviewed-20260909/mesh-belt-furnace-v1.png',
     imageAlt: '网带式热处理炉设备',
