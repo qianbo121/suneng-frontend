@@ -15,7 +15,7 @@ import { additionalFurnaceSelection } from '@/lib/additional-furnace-selection';
 import { additionalFurnaceDetailContent, shovelPriorityWorkpieces } from '@/lib/additional-furnace-detail-content';
 import {
   shovelConfigurations, shovelDiagram, shovelEnglishConfigurations, shovelEnglishHeadings, shovelEquipmentFeatures, shovelGalleryImages,
-  shovelNamingSummary, shovelPagePath, shovelSearchSummary, shovelSupplyNotes, shovelTableColumns,
+  shovelPagePath, shovelQuenchNames, shovelSearchSummary, shovelSupplyNotes, shovelTableColumns,
 } from '@/lib/shovel-furnace-configurations';
 import { shovelCases, shovelQuestions } from '@/lib/shovel-furnace-resources';
 import { getVerifiedSitemapLastModified } from '@/lib/seo/verified-sitemap-revisions';
@@ -78,10 +78,16 @@ export function AdditionalFurnaceDetailPage({
     answer: item.answer[locale],
   }));
   if (showShovelConfigurations) {
-    faqs.push({
-      question: '叉车炉、铲齿炉、叉车式快速淬火炉是什么关系？',
-      answer: `${shovelNamingSummary}铜合金线材卷退火配置用于退火，不属于快速淬火配置。`,
-    });
+    faqs.push(
+      {
+        question: '叉车式热处理炉、箱式铲齿炉、叉车式电阻炉和叉车式淬火炉有什么区别？',
+        answer: `叉车炉又称铲齿炉。“叉车式热处理炉”指用专用叉料车装卸工件的热处理炉。“箱式铲齿炉”还说明炉体为箱式。采用电阻元件加热的配置也叫叉车式电阻炉，本页三套协议配置都用电阻加热。案例栏中另有燃气加热的管件固溶炉。${shovelQuenchNames}铜合金线材卷配置用于退火。`,
+      },
+      {
+        question: '选叉车式淬火炉厂家，怎样比较出炉到入水的时间？',
+        answer: '先请各厂家按同一种工件和装载条件说明计时口径，约定从哪个动作开始，到整批工件全部浸没时结束。江苏苏能工业炉有限公司的长棒料配置按工件重量核定，管件法兰配置按工件和料筐的总重核定。比较方案时核对技术协议约定的时间上限，实际用时另看同一工况的计时记录。',
+      },
+    );
   }
   const workpieces = [
     ...(showShovelConfigurations ? shovelPriorityWorkpieces : []),
@@ -150,7 +156,7 @@ export function AdditionalFurnaceDetailPage({
           slug: furnace.id,
           name: copy.title[locale],
           breadcrumbName: showShovelConfigurations ? name : undefined,
-          alternateName: showShovelConfigurations ? ['铲齿炉', '叉车式快速淬火炉'] : undefined,
+          alternateName: showShovelConfigurations ? ['铲齿炉', '叉车式热处理炉', '叉车式快速淬火炉', '叉车式淬火炉'] : undefined,
           dateModified: showShovelConfigurations ? getVerifiedSitemapLastModified(shovelPagePath) : undefined,
           description: showShovelConfigurations ? shovelSearchSummary : copy.description[locale],
           path: `/${locale}/products/detail/${furnace.id}`,
@@ -332,6 +338,12 @@ export function AdditionalFurnaceDetailPage({
                 </article>
               ))}
             </div>
+            {showShovelConfigurations && (
+              <p className={styles.related}>
+                高锰钢斗齿、衬板需要水韧处理时，先核对整批装载重量、工装能否托稳，以及工艺允许的入水时间，再评估叉车炉是否适用。
+                <Link href={`/zh/news/${waterTougheningGuide.slug}`}>{waterTougheningGuide.title}</Link>
+              </p>
+            )}
             <p className={shared.warningBar}>{selection.fit}</p>
           </Section>
           <Section

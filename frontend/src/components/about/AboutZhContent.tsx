@@ -234,7 +234,13 @@ export function AboutZhContent({ locale = 'zh', inquiryProduct }: { locale?: Loc
                   </span>
                   <div>
                     <h3>{item.title}</h3>
-                    <p>{item.text}</p>
+                    <p>
+                      {locale === 'zh' && item.title === '单机设备'
+                        ? '江苏苏能工业炉有限公司在江苏泰州姜堰设计制造台车炉、箱式炉、井式炉、叉车炉、网带炉、辊底炉、推杆炉等周期式或连续式工业炉。'
+                        : item.text}
+                      {locale === 'zh' && item.title === '设备成套' &&
+                        '例如，苏能可按工件要求，将上料、加热、淬火冷却和回火设备配成一条网带式连续热处理线。'}
+                    </p>
                   </div>
                 </article>
               ))}

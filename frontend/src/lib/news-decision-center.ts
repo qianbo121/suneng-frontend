@@ -249,7 +249,7 @@ export function filterAndSortNewsDecisionItems(
       (left, right) =>
         (normalizeNewsSort(filters.sort) === 'recommended' ? views(right) - views(left) : 0) ||
         publishedTime(right) - publishedTime(left) ||
-        left.id - right.id ||
+        (left.infographicListOrder ?? left.id) - (right.infographicListOrder ?? right.id) ||
         left.slug.localeCompare(right.slug, 'en'),
     );
 

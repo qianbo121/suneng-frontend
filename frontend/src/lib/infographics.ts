@@ -1,5 +1,6 @@
 import type { NewsListCardItem } from '@/types/news';
 import { forkFurnaceInfographics } from './fork-furnace-infographics';
+import { supplierSelectionInfographics } from './supplier-selection-infographics';
 import type { Locale } from '@/types/site';
 import { newsUiText } from './news-ui';
 import { bucketTeethInfographicEn } from './bucket-teeth-infographic.en';
@@ -29,6 +30,7 @@ export type InfographicResource = {
   paragraphs: string[];
   sourceNote: string;
   sourceUrl?: string;
+  references?: { label: string; href: string }[];
   tags?: string[];
   rows: { label: string; value: string; condition: string }[];
   flows: { title: string; text: string }[];
@@ -38,10 +40,12 @@ export type InfographicResource = {
 // Supplied ten-poster package. Keep explicit IDs and the first resource URL;
 // transcribe the supplied content without inventing dates or English editions.
 export const infographicResources: InfographicResource[] = [
-  crankshaftGraphic,
   aluminumGraphic,
+  crankshaftGraphic,
   bearingRingInfographic,
   ...forkFurnaceInfographics,
+  // Move this group to the front only after the 21 December crawler retest closes.
+  ...supplierSelectionInfographics,
   {
     slug: 'mesh-belt-500-screws',
     topic: 'quality',
@@ -599,8 +603,9 @@ export function getInfographicTopicLabel(resource: InfographicResource, locale: 
 
 export function getInfographicCards(locale: Locale = 'zh'): NewsListCardItem[] {
   const resources = locale === 'en' ? englishInfographics : infographicResources;
-  return resources.map((item) => ({
+  return resources.map((item, position) => ({
     id: item.id,
+    ...(locale === 'zh' ? { infographicListOrder: position } : {}),
     slug: item.slug,
     href: `/${locale}/infographics/${item.slug}`,
     contentType: 'infographic',

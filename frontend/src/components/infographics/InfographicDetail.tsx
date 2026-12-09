@@ -131,6 +131,11 @@ export function InfographicDetail({ resource, locale = 'zh' }: { resource: Infog
                   <a href={resource.sourceUrl}>{resource.sourceNote}</a>
                 </p>
               )}
+              {resource.references?.map((reference) => (
+                <p key={reference.href}>
+                  <a href={reference.href}>{reference.label}</a>
+                </p>
+              ))}
               {resource.tags && <p>{resource.tags.map((tag) => `#${tag}`).join(' ')}</p>}
             </div>
           </section>

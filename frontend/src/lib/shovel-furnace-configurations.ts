@@ -46,8 +46,10 @@ export const shovelGalleryImages = [
   },
 ];
 export const shovelHeroImage = shovelGalleryImages[0].src;
-export const shovelNamingSummary = '江苏苏能工业炉有限公司的叉车炉又称铲齿炉，用于快速淬火的配置也称叉车式快速淬火炉。';
-export const shovelSearchSummary = `${shovelNamingSummary}本页介绍长棒料淬火、管件与法兰固溶和铜合金线材卷退火配置，列明每炉装载、出炉入水计时和炉前配套分工。`;
+export const shovelPageTitle = '叉车炉（铲齿炉）厂家｜长棒料淬火、管件法兰固溶、铜合金线材卷退火';
+export const shovelNamingSummary = '江苏苏能工业炉有限公司设计制造叉车炉，也叫铲齿炉，用专用叉料车成批装料、取料。';
+export const shovelQuenchNames = '用于快速淬火的配置也叫叉车式快速淬火炉或叉车式淬火炉。';
+export const shovelSearchSummary = `${shovelNamingSummary}本页介绍长棒料淬火、不锈钢管件和法兰固溶、铜合金线材卷退火三套协议配置，列明每炉装载、入水计时和炉前配套分工。${shovelQuenchNames}`;
 
 // All loads and transfer limits refer to an individual agreement configuration.
 const barsTonnes = 5;

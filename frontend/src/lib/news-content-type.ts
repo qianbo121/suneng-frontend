@@ -1,4 +1,10 @@
 import type { Locale } from '@/types/site';
+import infographicScope from './seo/mesh-infographic-indexing.json';
+
+export const chineseOnlyInfographicSlugs = [
+  ...infographicScope.slugs,
+  ...infographicScope.supplierSelectionSlugs,
+];
 
 export type NewsContentType = 'article' | 'infographic';
 export type NewsContentFormat = NewsContentType;
