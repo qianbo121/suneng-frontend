@@ -238,7 +238,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                     {formatNewsDisplayDate(article.publishDate)}
                   </time>
                 </span>
-                <span translate="no">{getEngineeringTeamAuthorName()}</span>
+                <span translate="no">{getEngineeringTeamAuthorName(currentLocale, slug)}</span>
               </div>
             </header>
 

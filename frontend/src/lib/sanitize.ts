@@ -5,7 +5,7 @@ import { newsImageNoteReplacements } from './news-image-notes';
 import { getReviewedNewsImageDescription } from './news-image-descriptions';
 import { marked } from 'marked';
 import { repairNewsPresentation } from './news-presentation-repairs';
-import { normalizeNewsAttribution } from './news-attribution';
+import { getReviewedChineseByline, normalizeNewsAttribution } from './news-attribution';
 import { normalizeNewsContactFormat } from './news-contact-format';
 import { resolveMergedAboutLink } from './about-section-navigation';
 
@@ -326,8 +326,11 @@ export function prepareNewsArticleHtml(
   });
 
   repairNewsPresentation(root, options.articleSlug, options.locale);
-  if (options.locale === 'zh') normalizeNewsContactFormat(root);
-  normalizeNewsAttribution(root, options.locale);
+  // These signed articles retain the three approved contact and attribution paragraphs.
+  if (!getReviewedChineseByline(options.locale, options.articleSlug)) {
+    if (options.locale === 'zh') normalizeNewsContactFormat(root);
+    normalizeNewsAttribution(root, options.locale);
+  }
   return DOMPurify.sanitize(root.innerHTML);
 }
 

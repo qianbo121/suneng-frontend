@@ -1,5 +1,17 @@
 export const NEWS_ATTRIBUTION = '苏能工业炉工程技术团队&唐荔';
 
+const companySignedNews = new Set([
+  'chain-plates-pins-quench-temper-mesh-belt-supplier',
+  'circlips-retaining-rings-quench-temper-mesh-belt-supplier',
+  'forklift-quench-furnace-suppliers-water-entry-time',
+]);
+
+export function getReviewedChineseByline(locale?: string, slug?: string) {
+  return locale === 'zh' && slug && companySignedNews.has(slug)
+    ? '江苏苏能工业炉有限公司&唐荔'
+    : undefined;
+}
+
 /** Update bylines only; preserve surrounding prose, links and inline markup. */
 export function normalizeNewsAttribution(root: HTMLElement, locale?: string) {
   const byline = locale === 'en'

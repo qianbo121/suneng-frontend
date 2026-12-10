@@ -1,5 +1,5 @@
 import { translateLineValue } from '@/lib/production-line-content-en';
-import { NEWS_ATTRIBUTION } from '@/lib/news-attribution';
+import { getReviewedChineseByline, NEWS_ATTRIBUTION } from '@/lib/news-attribution';
 import { homeSingleFurnaces } from '@/lib/home-product-types';
 import { continuousFurnaceCards, periodicFurnaceCards, getProductListProductionLines } from '@/lib/products-landing-data';
 import {
@@ -89,12 +89,18 @@ function schemaLanguage(locale: Locale) {
   return isEnglishLocale(locale) ? 'en-US' : 'zh-CN';
 }
 
-export function getEngineeringTeamAuthorName() {
-  return NEWS_ATTRIBUTION;
+export function getEngineeringTeamAuthorName(locale?: Locale, slug?: string) {
+  return getReviewedChineseByline(locale, slug) ?? NEWS_ATTRIBUTION;
 }
 
 /** Keep approved case and news coauthors aligned without changing source records. */
-export function getEngineeringTeamAuthorsJsonLd(locale: Locale = 'zh') {
+export function getEngineeringTeamAuthorsJsonLd(locale: Locale = 'zh', slug?: string) {
+  if (getReviewedChineseByline(locale, slug)) {
+    return [
+      { '@type': 'Organization', '@id': LOCAL_BUSINESS_ID, name: COMPANY_NAME },
+      { '@type': 'Person', name: '唐荔' },
+    ];
+  }
   return [{
     '@type': 'Organization',
     '@id': `${LOCAL_BUSINESS_URL}#engineering-team`,
@@ -477,7 +483,7 @@ export function getArticleJsonLd(article: ArticleJsonLdInput, locale: Locale = '
     datePublished: article.datePublished,
     dateModified,
     author: article.author === 'engineering-team'
-      ? getEngineeringTeamAuthorsJsonLd(locale)
+      ? getEngineeringTeamAuthorsJsonLd(locale, article.slug)
       : { '@id': LOCAL_BUSINESS_ID },
     reviewedBy: article.reviewerName
       ? getTechnicalReviewerJsonLd(article.reviewerName)
