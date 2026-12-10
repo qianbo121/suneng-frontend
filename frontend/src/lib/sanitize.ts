@@ -5,7 +5,10 @@ import { newsImageNoteReplacements } from './news-image-notes';
 import { getReviewedNewsImageDescription } from './news-image-descriptions';
 import { marked } from 'marked';
 import { repairNewsPresentation } from './news-presentation-repairs';
-import { getReviewedChineseByline, normalizeNewsAttribution } from './news-attribution';
+import {
+  COMPANY_NEWS_BYLINE, LAST_LEGACY_NEWS_ID, getReviewedChineseByline,
+  normalizeNewsAttribution, resolveNewChineseNewsByline,
+} from './news-attribution';
 import { normalizeNewsContactFormat } from './news-contact-format';
 import { resolveMergedAboutLink } from './about-section-navigation';
 
@@ -50,6 +53,7 @@ type PrepareNewsArticleHtmlOptions = {
   stackSimpleTables?: boolean;
   coverImage?: string | null;
   articleSlug?: string;
+  articleId?: number;
   locale?: string;
 };
 
@@ -157,6 +161,15 @@ export function prepareNewsArticleHtml(
   value?: string | null,
   options: PrepareNewsArticleHtmlOptions = {},
 ) {
+  return prepareNewsArticleContent(value, options).html;
+}
+
+export function prepareNewsArticleContent(
+  value?: string | null,
+  options: PrepareNewsArticleHtmlOptions = {},
+) {
+  const useSavedByline = options.locale === 'zh' && (options.articleId ?? 0) > LAST_LEGACY_NEWS_ID;
+  let byline = useSavedByline ? COMPANY_NEWS_BYLINE : getReviewedChineseByline(options.locale, options.articleSlug);
   const source = value || '';
   const hasMarkdownHeading = /(^|\n)\s*#{1,6}[ \t]+\S/.test(source);
   const hasHtml = /<\/?[a-z][^>]*>/i.test(source);
@@ -164,11 +177,11 @@ export function prepareNewsArticleHtml(
     hasMarkdownHeading && !hasHtml
       ? DOMPurify.sanitize(marked.parse(source, { async: false, breaks: true }))
       : sanitizeRichTextHtml(source);
-  if (!sanitized) return '';
+  if (!sanitized) return { html: '', byline };
 
   const root = DOMPurify.sanitize(sanitized, { RETURN_DOM: true }) as HTMLElement;
   const document = root.ownerDocument;
-  if (!document) return sanitized;
+  if (!document) return { html: sanitized, byline };
   applyNewsDisplayRevisions(root, options.articleSlug, options.locale);
 
   // The reviewed spare-parts article already contains explicit headings, so it
@@ -326,12 +339,13 @@ export function prepareNewsArticleHtml(
   });
 
   repairNewsPresentation(root, options.articleSlug, options.locale);
-  // These signed articles retain the three approved contact and attribution paragraphs.
-  if (!getReviewedChineseByline(options.locale, options.articleSlug)) {
+  if (useSavedByline) {
+    byline = resolveNewChineseNewsByline(root);
+  } else if (!byline) {
     if (options.locale === 'zh') normalizeNewsContactFormat(root);
     normalizeNewsAttribution(root, options.locale);
   }
-  return DOMPurify.sanitize(root.innerHTML);
+  return { html: DOMPurify.sanitize(root.innerHTML), byline };
 }
 
 export function richTextToPlainText(value?: string | null) {

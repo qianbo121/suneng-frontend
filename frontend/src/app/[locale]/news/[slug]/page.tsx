@@ -23,7 +23,7 @@ import {
   formatNewsDisplayDate,
   mapNewsCard,
   getNewsDetailPageData,
-  normalizeNewsHtml,
+  getNewsArticleContent,
   resolveNewsImage,
 } from '@/lib/news';
 import { getNewsContentModifiedTime } from '@/lib/news-dates';
@@ -152,7 +152,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const image = resolveNewsImage(article, {
     locale: currentLocale,
   });
-  const html = normalizeNewsHtml(currentLocale, article, { coverImage: image });
+  const { html, byline } = getNewsArticleContent(currentLocale, article, { coverImage: image });
   const newsLabel = NEWS_LABEL[currentLocale];
   const contentId = `news-body-${article.id}`;
   const modifiedTime = getNewsContentModifiedTime(article, currentLocale);
@@ -207,6 +207,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               datePublished: article.publishDate,
               dateModified: modifiedTime || article.publishDate,
               author: 'engineering-team',
+              byline,
             },
             currentLocale,
           ),
@@ -238,7 +239,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                     {formatNewsDisplayDate(article.publishDate)}
                   </time>
                 </span>
-                <span translate="no">{getEngineeringTeamAuthorName(currentLocale, slug)}</span>
+                <span translate="no">{byline ?? getEngineeringTeamAuthorName(currentLocale, slug)}</span>
               </div>
             </header>
 

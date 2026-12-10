@@ -13,7 +13,7 @@ import { toAssetUrl } from '@/lib/api/client';
 import { compactText } from '@/lib/seo';
 import { absoluteUrl, buildMetadata } from '@/lib/seo/metadata';
 import { filterCanonicalNewsItems, hasPublishableEnglishNews } from '@/lib/news-routing';
-import { prepareNewsArticleHtml } from '@/lib/sanitize';
+import { prepareNewsArticleContent } from '@/lib/sanitize';
 import { newsSearchText } from '@/lib/news-search-text';
 import { getNewsSummary } from '@/lib/news-summary';
 import { localizeText } from '@/lib/utils';
@@ -111,12 +111,21 @@ export function normalizeNewsHtml(
   item: NewsApiItem,
   options?: { coverImage?: string | null },
 ) {
+  return getNewsArticleContent(locale, item, options).html;
+}
+
+export function getNewsArticleContent(
+  locale: Locale,
+  item: NewsApiItem,
+  options?: { coverImage?: string | null },
+) {
   const content = localizeText(locale, item.contentZh, item.contentEn);
   const localized = locale === 'en' ? localizeEnglishNewsPresentation(content, item.slug) : content;
-  return prepareNewsArticleHtml(applyReviewedNewsSourcePresentation(locale, item.slug, localized), {
+  return prepareNewsArticleContent(applyReviewedNewsSourcePresentation(locale, item.slug, localized), {
     coverImage: options?.coverImage,
     stackSimpleTables: locale === 'en',
     articleSlug: item.slug,
+    articleId: item.id,
     locale,
   });
 }
