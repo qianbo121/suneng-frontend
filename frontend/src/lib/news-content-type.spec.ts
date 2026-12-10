@@ -18,7 +18,7 @@ describe('independent infographic resources', () => {
     for (const source of [cards, toNewsListLiteCards(cards, 'zh')]) {
       const graphics = getNewsListView(source, parseNewsListState('format=infographic'), 10);
       const articles = getNewsListView(source, parseNewsListState('format=article'), 10);
-      expect(graphics.total).toBe(25);
+      expect(graphics.total).toBe(27);
       expect(graphics.items).toHaveLength(10);
       expect(graphics.items.every((item) => item.contentType === 'infographic')).toBe(true);
       expect(articles.items.every((item) => item.contentType !== 'infographic')).toBe(true);
@@ -30,8 +30,11 @@ describe('independent infographic resources', () => {
       const nextPage = getNewsListView(source, parseNewsListState('format=infographic&page=2'), 10);
       expect(nextPage.items).toHaveLength(10);
       const lastPage = getNewsListView(source, parseNewsListState('format=infographic&page=3'), 10);
-      expect(lastPage.items).toHaveLength(5);
-      expect(new Set([...graphics.items, ...nextPage.items, ...lastPage.items].map((item) => item.slug)).size).toBe(25);
+      expect(lastPage.items).toHaveLength(7);
+      expect(lastPage.items.slice(-2).map((item) => item.slug)).toEqual([
+        'aluminum-cylinder-drop-bottom-quench-water-entry', 'wound-cylinder-curing-batch-or-continuous',
+      ]);
+      expect(new Set([...graphics.items, ...nextPage.items, ...lastPage.items].map((item) => item.slug)).size).toBe(27);
       expect(graphics.items[0].date).toBe('');
     }
   });
@@ -70,6 +73,7 @@ describe('independent infographic resources', () => {
       expect(view.items.map((item) => item.href)).toEqual([
         '/en/infographics/aluminum-solution-quench-transfer-checklist', '/en/infographics/crankshaft-mesh-belt-purchasing-checklist',
         '/en/infographics/bearing-ring-mesh-belt-supplier-checklist', '/en/infographics/bucket-teeth-liners-furnace-selection',
+        '/en/infographics/aluminum-cylinder-drop-bottom-quench-water-entry', '/en/infographics/wound-cylinder-curing-batch-or-continuous',
       ]);
       expect(view.items[0].title.en).toContain('Aluminium');
       expect(view.items[1].title.en).toContain('crankshafts');

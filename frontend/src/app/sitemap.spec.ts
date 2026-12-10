@@ -170,7 +170,9 @@ describe('sitemap freshness signals', () => {
         expect(entry.alternates?.languages).toEqual({ 'zh-CN': entry.url, 'x-default': entry.url });
       }
       vi.setSystemTime(new Date('2026-12-11T05:00:00Z'));
-      expect(await read()).toEqual(sitemap);
+      // Later releases may update other pages between these two reads.
+      const batch = (entries: typeof sitemap) => entries.filter(entry => paths.includes(new URL(entry.url).pathname));
+      expect(batch(await read())).toEqual(batch(sitemap));
     } finally {
       for (const [path, row] of saved) {
         if (row) ledger[path] = row;
@@ -263,8 +265,8 @@ describe('sitemap freshness signals', () => {
     const entries = await buildSitemap();
     const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
     for (const [path, day] of [
-      ['/zh', '2026-12-02'], ['/zh/products', '2026-11-21'],
-      ['/zh/products/detail/shovel-furnace', '2026-12-03'], ['/zh/about', '2026-12-03'],
+      ['/en', '2026-12-02'], ['/zh/products', '2026-11-21'],
+      ['/zh/products/detail/mesh-belt-furnace', '2026-12-03'], ['/en/about', '2026-12-03'],
       ['/zh/products/detail/pusher-furnace', '2026-11-09'],
       ['/zh/products/detail/copper-wire-annealing-line', '2026-11-14'],
     ]) {

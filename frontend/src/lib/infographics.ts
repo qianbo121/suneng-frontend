@@ -6,6 +6,7 @@ import { newsUiText } from './news-ui';
 import { bucketTeethInfographicEn } from './bucket-teeth-infographic.en';
 import { bearingRingInfographic, bearingRingInfographicEn } from './bearing-ring-infographic';
 import { aluminumGraphic, aluminumGraphicEn, crankshaftGraphic, crankshaftGraphicEn } from './procurement-checklist-infographics';
+import { cylinderCuringEn, cylinderCuringZh, cylinderQuenchEn, cylinderQuenchZh } from './cylinder-infographics';
 import imageVariants from './infographic-image-variants.json';
 import {
   NEWS_DECISION_TOPICS,
@@ -571,9 +572,11 @@ export const infographicResources: InfographicResource[] = [
     ],
     sourceNote: '本文根据江苏苏能工业炉技术资料整理',
   },
+  cylinderQuenchZh,
+  cylinderCuringZh,
 ];
 
-const englishInfographics = [crankshaftGraphicEn, aluminumGraphicEn, bearingRingInfographicEn, bucketTeethInfographicEn];
+const englishInfographics = [crankshaftGraphicEn, aluminumGraphicEn, bearingRingInfographicEn, bucketTeethInfographicEn, cylinderQuenchEn, cylinderCuringEn];
 
 export function getInfographic(slug: string, locale: Locale = 'zh') {
   const resources = locale === 'en' ? englishInfographics : infographicResources;

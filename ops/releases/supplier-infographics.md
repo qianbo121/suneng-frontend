@@ -6,14 +6,18 @@
 | 叉车式快速淬火炉怎么比入水时间？ | /zh/infographics/forklift-quench-water-entry-timing | 待上线回执 |
 | 链片和销轴连续淬火回火，网带线厂家怎么选？ | /zh/infographics/chain-plates-pins-mesh-belt-selection | 待上线回执 |
 
-**收录和日期。** 正式前台切换后，三个详情页允许索引，中文网址进入网站地图。日期取各页实际对外可访问的上线回执。没有日期凭据时，地图先列网址，日期留空。核回上线结果后，在相应官网版本中登记实际日期：
+## 本次六页合发后的日期登记
+
+中文首页 `/zh`、「关于我们」`/zh/about`、叉车炉专页 `/zh/products/detail/shovel-furnace` 和上表三张中文图解随同一个前台版本公开。已审候选地图里，前三页分别显示 12 月 2 日、3 日、3 日，三张图解已列出、日期为空。
+
+从六页的正式内容切换回执取得实际北京时间和版本，核过六页内容后，在既定的图解日期小版本内一起登记。若六页在北京时间 12 月 9 日上线，就填 2026-12-09；若顺延，按实际日填写。即使小版本隔天才发布，也沿用六页内容的上线日。正式版本以其完整提交号为准。
 
 ```text
-node frontend/scripts/mesh-infographic-release-day.mjs --record-supplier-release <已审内容的完整提交号> <实际北京时间日期>
-node frontend/scripts/mesh-infographic-release-day.mjs --check-supplier-release <已审内容的完整提交号> <同一日期>
+node frontend/scripts/mesh-infographic-release-day.mjs --record-six-page-release <六页内容实际上线的完整提交号> <实际北京时间日期>
+node frontend/scripts/mesh-infographic-release-day.mjs --check-six-page-release <同一完整提交号> <同一日期>
 ```
 
-日期格式为 YYYY-MM-DD。三页同日公开可一起登记。若只有部分页面已有凭据，在日期后仅列这些网址的最后一段。日期登记随官网版本生效后，逐页核正文、收录标记、正式网址和网站地图日期，将公开回读结果与上线回执放在一起。
+核对日期账本只变动这六个中文网址，经正常检查和发布后，从公网重新读取 [官网网站地图](https://www.jssngyl.cn/sitemap.xml)。在交接单逐页填写实际条数、原样返回的修改日期、读取北京时间和原始地图存档。每个网址各出现一次、修改日期均与内容上线日相符，才登记通过。缺项、重复、日期为空或仍旧时，留下实读值，小版本复核保持待办。
 
 **12 月 21 日字节复测。** 复测结束前，中文图文资料的“最新发布”和“推荐阅读”都保留原来的前 12 张。三张测试页“料盘和试产工件”“两台炉配两台冷却箱”“铜线卷 7.5 吨”分别在第 1 页第 8、9、10 位。三张新图接在八张叉车炉图解后面，占第 2 页第 3、4、5 位。
 

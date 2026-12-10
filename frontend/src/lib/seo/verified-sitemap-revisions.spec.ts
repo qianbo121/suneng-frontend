@@ -250,7 +250,7 @@ describe('verified sitemap revision evidence', () => {
     // A stamped release copy must contain the entire reviewed batch with one date and content commit.
     const graphics = meshBatch.slugs.map((slug) => '/zh/infographics/' + slug);
     const articles = meshBatch.articleSlugs.flatMap((slug) => ['zh', 'en'].map((locale) => '/' + locale + '/news/' + slug));
-    const ledger: Record<string, { modifiedOn: string; sourceCommit: string; modifiedOnOffset?: string }> = revisions;
+    const ledger: Record<string, { modifiedOn: string; sourceCommit: string; modifiedOnOffset?: string; releaseCommit?: string }> = revisions;
     if (graphics.some((path) => Object.hasOwn(ledger, path))) {
       const stamp = ledger[graphics[0]];
       expect(stamp?.modifiedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -268,6 +268,22 @@ describe('verified sitemap revision evidence', () => {
       expect(verifiedSitemapDay(modifiedOn, new Date(), '+08:00')).toBe(modifiedOn);
       expect(sourceCommit).toMatch(/^[a-f0-9]{40}$/);
       accepted[path] = { modifiedOn, sourceCommit, modifiedOnOffset: '+08:00' };
+    }
+    const sixPageSources: Record<string, string> = {
+      '/zh': 'b2557fa013eb732abac86837428aeb2becdc6fcc',
+      '/zh/about': 'b2557fa013eb732abac86837428aeb2becdc6fcc',
+      '/zh/products/detail/shovel-furnace': 'bfff8e75765d0fa63d788261f095d1a68d595499',
+      '/zh/infographics/circlip-retaining-ring-mesh-belt-selection': '8f3cf86060674c35fd868fca682e0f6f4ebb1392',
+      '/zh/infographics/forklift-quench-water-entry-timing': '8f3cf86060674c35fd868fca682e0f6f4ebb1392',
+      '/zh/infographics/chain-plates-pins-mesh-belt-selection': '8f3cf86060674c35fd868fca682e0f6f4ebb1392',
+    };
+    if (Object.keys(sixPageSources).some(path => ledger[path]?.releaseCommit && ledger[path].sourceCommit === sixPageSources[path])) {
+      const { modifiedOn, releaseCommit } = ledger['/zh'];
+      expect(releaseCommit).toMatch(/^[a-f0-9]{40}$/);
+      expect(verifiedSitemapDay(modifiedOn, new Date(), '+08:00')).toBe(modifiedOn);
+      for (const [path, sourceCommit] of Object.entries(sixPageSources)) {
+        accepted[path] = { modifiedOn, sourceCommit, releaseCommit, modifiedOnOffset: '+08:00' };
+      }
     }
     expect(revisions).toEqual(accepted);
     for (const [path, revision] of Object.entries(accepted)) {
@@ -289,7 +305,7 @@ describe('verified sitemap revision evidence', () => {
   });
 
   it('uses the approved Beijing calendar day during the overnight release', () => {
-    const product = '/zh/products/detail/shovel-furnace';
+    const product = '/zh/products/detail/mesh-belt-furnace';
     expect(getVerifiedSitemapLastModified(product, new Date('2026-12-02T23:59:59+08:00'))).toBeUndefined();
     expect(getVerifiedSitemapLastModified(product, new Date('2026-12-03T03:00:00+08:00'))).toBe('2026-12-03');
     expect(verifiedSitemapDay('2026-02-30', new Date('2026-12-05'), '+08:00')).toBeUndefined();

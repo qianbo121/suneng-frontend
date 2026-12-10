@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const [mode, sourceCommit, receiptDay, ...slugs] = process.argv.slice(2);
 const supplierMode = mode === '--record-supplier-release' || mode === '--check-supplier-release';
-if ((!supplierMode && !['--stamp-today', '--check-today'].includes(mode)) || !/^[a-f0-9]{40}$/.test(sourceCommit ?? '')) {
+const sixPageMode = mode === '--record-six-page-release' || mode === '--check-six-page-release';
+if ((!sixPageMode && !supplierMode && !['--stamp-today', '--check-today'].includes(mode)) || !/^[a-f0-9]{40}$/.test(sourceCommit ?? '')) {
   throw new Error('Supply a supported release mode and the approved full content commit.');
 }
 const directory = new URL('../src/lib/seo/', import.meta.url);
@@ -29,12 +30,16 @@ function saveLedger() {
   }
 }
 
-if (supplierMode) {
+if (supplierMode || sixPageMode) {
   const parsed = new Date(receiptDay + 'T00:00:00Z');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(receiptDay ?? '') || !Number.isFinite(parsed.getTime()) ||
       parsed.toISOString().slice(0, 10) !== receiptDay || receiptDay > today) {
     throw new Error('Supply the confirmed Beijing calendar day (YYYY-MM-DD) from the public release receipt.');
   }
+}
+if (sixPageMode) {
+  recordSixPageRelease(sourceCommit);
+} else if (supplierMode) {
   const selected = slugs.length ? slugs : scope.supplierSelectionSlugs;
   if (!selected.length || !selected.every((slug) => scope.supplierSelectionSlugs.includes(slug))) {
     throw new Error('Only the three approved Chinese supplier guides can be recorded with this mode.');
@@ -52,6 +57,37 @@ if (supplierMode) {
   console.log(receiptDay + ' Beijing · verified Chinese supplier guides: ' + [...new Set(selected)].join(', '));
 } else {
   checkMeshBatch();
+}
+
+// The three content changes can ship under one production commit. Keep both
+// the individual content sources and the actual first public release receipt.
+function recordSixPageRelease(releaseCommit) {
+  if (slugs.length) throw new Error('The six-page release is registered together.');
+  const sources = [
+    ['/zh', 'b2557fa013eb732abac86837428aeb2becdc6fcc'],
+    ['/zh/about', 'b2557fa013eb732abac86837428aeb2becdc6fcc'],
+    ['/zh/products/detail/shovel-furnace', 'bfff8e75765d0fa63d788261f095d1a68d595499'],
+    ...scope.supplierSelectionSlugs.map(slug =>
+      ['/zh/infographics/' + slug, '8f3cf86060674c35fd868fca682e0f6f4ebb1392']),
+  ];
+  if (new Set(sources.map(([path]) => path)).size !== 6) throw new Error('Expected six approved URLs.');
+  let changed = false;
+  for (const [path, contentSource] of sources) {
+    const row = ledger[path];
+    if (row?.modifiedOn === receiptDay && row.sourceCommit === contentSource &&
+        row.releaseCommit === releaseCommit && row.modifiedOnOffset === '+08:00') continue;
+    const guide = path.startsWith('/zh/infographics/');
+    const compatibleGuide = !row || (row.modifiedOn === receiptDay && row.sourceCommit === contentSource &&
+      row.modifiedOnOffset === '+08:00' && !row.releaseCommit);
+    const compatibleExistingPage = row && row.modifiedOn < receiptDay && row.sourceCommit !== contentSource;
+    if (mode === '--check-six-page-release' || !(guide ? compatibleGuide : compatibleExistingPage)) {
+      throw new Error('Receipt differs from existing page evidence at ' + path + '. Check the first content switch.');
+    }
+    ledger[path] = { ...row, modifiedOn: receiptDay, sourceCommit: contentSource, releaseCommit, modifiedOnOffset: '+08:00' };
+    changed = true;
+  }
+  if (changed) saveLedger();
+  console.log(receiptDay + ' Beijing · six Chinese URLs verified for content release ' + releaseCommit);
 }
 
 function checkMeshBatch() {
