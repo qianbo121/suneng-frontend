@@ -41,12 +41,11 @@ export type InfographicResource = {
 // Supplied ten-poster package. Keep explicit IDs and the first resource URL;
 // transcribe the supplied content without inventing dates or English editions.
 export const infographicResources: InfographicResource[] = [
+  ...supplierSelectionInfographics,
   aluminumGraphic,
   crankshaftGraphic,
   bearingRingInfographic,
   ...forkFurnaceInfographics,
-  // Move this group to the front only after the 21 December crawler retest closes.
-  ...supplierSelectionInfographics,
   {
     slug: 'mesh-belt-500-screws',
     topic: 'quality',

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildNewsDecisionHref, filterAndSortNewsDecisionItems } from './news-decision-center';
 import { getInfographicCards } from './infographics';
-import { normalizeNewsContentFormat } from './news-content-type';
+import { isTechnicalArticleCard, newsTypeFromCategory, normalizeNewsContentFormat } from './news-content-type';
 import { includeInfographicNewsResources, includeStandaloneNewsResources } from './news-list-resources';
 import {
   getNewsListView,
@@ -23,7 +23,9 @@ describe('independent infographic resources', () => {
       expect(graphics.items.every((item) => item.contentType === 'infographic')).toBe(true);
       expect(articles.items.every((item) => item.contentType !== 'infographic')).toBe(true);
       expect(graphics.total + articles.total).toBe(cards.length);
-      expect(graphics.items.slice(0, 4).map((item) => item.slug)).toEqual([
+      expect(graphics.items.slice(0, 7).map((item) => item.slug)).toEqual([
+        'circlip-retaining-ring-mesh-belt-selection', 'forklift-quench-water-entry-timing',
+        'chain-plates-pins-mesh-belt-selection',
         'aluminum-solution-quench-transfer-checklist', 'crankshaft-mesh-belt-purchasing-checklist',
         'bearing-ring-mesh-belt-supplier-checklist', 'bucket-teeth-liners-furnace-selection',
       ]);
@@ -44,15 +46,16 @@ describe('independent infographic resources', () => {
       const view = (page: number) => getNewsListView(
         [...source].reverse(), parseNewsListState(`format=infographic&sort=${sort}&page=${page}`), 10,
       ).items.map((item) => item.slug);
-      expect(view(1).slice(4)).toEqual([
+      expect([...view(1), ...view(2)].slice(0, 16)).toEqual([
+        'circlip-retaining-ring-mesh-belt-selection', 'forklift-quench-water-entry-timing',
+        'chain-plates-pins-mesh-belt-selection',
+        'aluminum-solution-quench-transfer-checklist', 'crankshaft-mesh-belt-purchasing-checklist',
+        'bearing-ring-mesh-belt-supplier-checklist', 'bucket-teeth-liners-furnace-selection',
         'fork-long-bars-quench-transfer-time', 'fork-pipe-flanges-basket-immersion',
         'fork-copper-wire-four-chambers-one-car', 'fork-furnace-trays-and-trial-workpieces',
         'fork-two-furnaces-two-cooling-boxes', 'fork-copper-coil-furnace-net-load',
-      ]);
-      expect(view(2).slice(0, 6)).toEqual([
         'fork-alloy-bars-650-tonnes-monthly', 'fork-gas-solution-natural-gas-per-tonne',
-        'circlip-retaining-ring-mesh-belt-selection', 'forklift-quench-water-entry-timing',
-        'chain-plates-pins-mesh-belt-selection', 'mesh-belt-500-screws',
+        'mesh-belt-500-screws',
       ]);
     }
   });
@@ -148,5 +151,31 @@ describe('independent infographic resources', () => {
       true,
     );
     expect(getNewsListView(cards, state, 10).page).toBe(1);
+  });
+});
+
+describe('project reports', () => {
+  const [legacy] = includeStandaloneNewsResources([], 'zh');
+  const report = {
+    ...legacy, id: 2, slug: 'layout-specimen', href: undefined,
+    contentType: newsTypeFromCategory('project-report'),
+  };
+
+  it('uses the selected category and preserves the default type for older articles', () => {
+    expect(newsTypeFromCategory('company-news')).toBe('article');
+    expect(newsTypeFromCategory(null)).toBe('article');
+    expect([legacy, report].filter(isTechnicalArticleCard)).toEqual([legacy]);
+  });
+
+  it.each(['zh', 'en'] as const)('keeps direct links and browser filters consistent in %s', (locale) => {
+    const state = parseNewsListState('format=project-report', locale);
+    expect(hasNewsListFilters(state)).toBe(true);
+    expect(buildNewsDecisionHref('/' + locale + '/news', state)).toBe('/' + locale + '/news?format=project-report');
+    const cards = includeInfographicNewsResources([legacy, report], locale);
+    for (const data of [cards, toNewsListLiteCards(cards, locale)]) {
+      expect(getNewsListView(data, state, 10).items.map((item) => item.slug)).toEqual([report.slug]);
+      expect(getNewsListView(data, parseNewsListState(''), 10).items.map((item) => item.slug)).toEqual([legacy.slug]);
+      expect(getNewsListView(data, parseNewsListState('format=infographic'), 10).items).not.toContainEqual(report);
+    }
   });
 });

@@ -30,6 +30,23 @@ export const NEWS_LIST_SEO = {
   }
 >;
 
+export function buildProjectReportListMetadata(locale: Locale): Metadata {
+  const canonicalPath = `/${locale}/news?format=project-report`;
+  return buildMetadata({
+    title: locale === 'en' ? 'Industrial Furnace Project Reports' : '工业炉项目报道',
+    description: locale === 'en'
+      ? 'Site reports on industrial furnace projects by Jiangsu Suneng, including equipment, workpieces and the latest documented milestones.'
+      : '查看江苏苏能工业炉项目的现场报道，了解设备、处理工件和已完成的项目阶段。',
+    path: canonicalPath,
+    locale,
+    alternateLocales: {
+      'zh-CN': '/zh/news?format=project-report',
+      'en-US': '/en/news?format=project-report',
+      'x-default': '/zh/news?format=project-report',
+    },
+  });
+}
+
 export function buildNewsListMetadata(
   locale: Locale,
   currentPage: number,

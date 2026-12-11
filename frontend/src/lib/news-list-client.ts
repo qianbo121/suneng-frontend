@@ -49,7 +49,7 @@ export function isSameNewsListState(left: NewsListState, right: NewsListState) {
 }
 
 export function hasNewsListFilters(state: NewsListState) {
-  return state.format === 'infographic' || state.topic !== 'all' || state.furnace !== 'all' || state.sort !== DEFAULT_NEWS_SORT;
+  return (state.format ?? 'article') !== 'article' || state.topic !== 'all' || state.furnace !== 'all' || state.sort !== DEFAULT_NEWS_SORT;
 }
 
 // Mirrors the server page: an out-of-range page shows the last page.

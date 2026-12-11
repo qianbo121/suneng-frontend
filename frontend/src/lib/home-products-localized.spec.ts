@@ -25,6 +25,8 @@ describe('locale-specific homepage production line selection', () => {
       'track-shoe-press-quench-line',
       'forging-waste-heat-qt-line',
       'fastener-quench-temper-line',
+      'aluminum-forging-heating-line',
+      'cylinder-curing-line',
     ]);
     for (const line of chinese) {
       expect(isZhOnlyPath(line.href)).toBe(false);
@@ -34,6 +36,27 @@ describe('locale-specific homepage production line selection', () => {
       'forging-waste-heat-qt-line',
       'fastener-quench-temper-line',
     ]);
+  });
+
+  it('uses the published covers and reviewed process steps for the new Chinese homepage cards', () => {
+    const additions = getHomeProductionLines('zh').slice(3);
+    expect(additions.map(({ title }) => title)).toEqual([
+      '铝合金锻造加热生产线',
+      '缠绕气瓶连续固化生产线',
+    ]);
+    expect(additions.map(({ summary }) => summary)).toEqual([
+      '铝合金棒料、坯料在锻造前连续加热和均热，出炉测温后按锻机节拍送料。',
+      '纤维缠绕复合气瓶缠绕后上线，按树脂规定的温度曲线分区热风固化，再受控冷却。',
+    ]);
+    for (const item of additions) {
+      const listed = productCenterProductionLines.find((line) => line.id === item.id)!;
+      expect(listed.detailStatus).toBe('published');
+      expect(item.image).toBe(listed.image);
+      expect(item.image).toContain('/remaining-batch-v1/01-hero-');
+      expect(item.href).toBe(`/zh/products/detail/${item.id}`);
+      expect(item.steps).toEqual(listed.steps);
+      expect(item.imageAlt).toBe(listed.imageAlt);
+    }
   });
 
   it('gives every English spotlight a published English detail and matching animation captions', () => {

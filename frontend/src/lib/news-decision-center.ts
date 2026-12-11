@@ -1,7 +1,7 @@
 import type { Locale } from '@/types/site';
 import { newsUiText } from '@/lib/news-ui';
 import type { NewsListCardItem } from '@/types/news';
-import { normalizeNewsContentFormat } from '@/lib/news-content-type';
+import { newsFormatLabel, normalizeNewsContentFormat, type NewsContentFormat } from '@/lib/news-content-type';
 import { waterTougheningGuide } from './water-toughening-guide';
 
 export const NEWS_DECISION_TOPICS = [
@@ -222,6 +222,11 @@ function views(item: NewsListCardItem) {
   return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0;
 }
 
+export function getNewsListHeading(locale: Locale, topic: NewsDecisionTopicId, format?: NewsContentFormat) {
+  if (format === 'project-report' && topic === 'all') return newsFormatLabel(format, locale);
+  return newsUiText(locale, NEWS_DECISION_TOPICS.find((item) => item.id === topic)?.label || '');
+}
+
 export function isFeaturedNewsPage(filters: NewsDecisionFilters & { page?: number }) {
   return (
     normalizeNewsSort(filters.sort) === DEFAULT_NEWS_SORT &&
@@ -303,7 +308,7 @@ export function buildNewsDecisionHref(
   if (topic !== 'all') params.set('topic', topic);
   if (furnace !== 'all') params.set('furnace', furnace);
   const format = normalizeNewsContentFormat(filters.format);
-  if (format === 'infographic') params.set('format', format);
+  if (format !== 'article') params.set('format', format);
   if ((filters.page ?? 1) > 1) params.set('page', String(filters.page));
 
   const suffix = params.toString();

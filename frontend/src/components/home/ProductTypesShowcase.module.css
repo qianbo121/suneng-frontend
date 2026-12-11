@@ -569,6 +569,15 @@
     touch-action: auto;
   }
 
+  .section[data-locale='zh'] .homeLineRail {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+  }
+
+  .section[data-locale='zh'] .homeLineCard:nth-child(n + 4) {
+    margin-top: 24px;
+  }
+
   .homeLineRail[data-dragging='true'] {
     cursor: default;
     user-select: auto;
@@ -663,6 +672,121 @@
 
 .section .furnaceItem .furnaceDescription {
   margin-top: 10px;
+}
+
+.furnaceNameRow {
+  position: relative;
+}
+
+.furnaceNameLink {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.furnaceNameLink:focus-visible {
+  outline: 2px solid var(--home-blue, #0c4dcc);
+  outline-offset: 3px;
+}
+
+.furnaceItem[data-note-open] {
+  z-index: 2;
+}
+
+.furnaceItem[data-note-open] .furnaceNameLink,
+.furnaceNameLink:focus-visible {
+  color: var(--home-blue, #0c4dcc);
+}
+
+@media (any-hover: hover) {
+  .furnaceNameLink:hover {
+    color: var(--home-blue, #0c4dcc);
+  }
+}
+
+.furnaceNote {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  display: none;
+  width: min(308px, calc(100vw - 68px));
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #c4d4df;
+  border-radius: 7px;
+  background: white;
+  color: #253e50;
+  box-shadow: 0 4px 15px rgba(20, 47, 65, 0.12);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.furnaceNote::before {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  height: 5px;
+  content: '';
+}
+
+.furnaceItem[data-note-open] .furnaceNote {
+  display: block;
+}
+
+.furnaceItem[data-note-above] .furnaceNote {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + 4px);
+}
+
+.furnaceItem[data-note-above] .furnaceNote::before {
+  inset-block-start: 100%;
+  inset-block-end: auto;
+}
+
+@media (min-width: 1024px) {
+  .furnaceItem:nth-child(4n) .furnaceNote {
+    inset-inline: auto 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .furnaceItem:nth-child(2n) .furnaceNote {
+    inset-inline: auto 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .furnaceNameLink::after {
+    position: absolute;
+    inset: -9px -4px;
+    content: '';
+  }
+}
+
+@media (scripting: none) and (hover: hover) {
+  .furnaceItem:has(.furnaceNameLink:hover, .furnaceNote:hover, .furnaceNameLink:focus-visible) {
+    z-index: 2;
+  }
+
+  .furnaceNameRow:has(.furnaceNameLink:hover, .furnaceNote:hover, .furnaceNameLink:focus-visible) .furnaceNote {
+    display: block;
+  }
+}
+
+@media (scripting: none) and (hover: none) {
+  .furnaceNote {
+    position: static;
+    display: block;
+    width: auto;
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
 }
 
 .furnaceActions {
