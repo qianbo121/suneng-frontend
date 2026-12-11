@@ -7,7 +7,7 @@ const quench = {
 const curing = {
   id: -989, slug: CYLINDER_CURING_SLUG, topic: 'selection', furnaces: ['box', 'line'], openOriginal: true,
 } satisfies Partial<InfographicResource>;
-const quenchArticle = 'aluminum-liner-solution-furnace-basket-weight';
+const quenchArticle = 'aluminum-alloy-gas-cylinder-solution-treatment-drop-bottom-water-quench';
 const curingArticle = 'gas-cylinder-curing-batch-oven-continuous-line-selection';
 
 export const cylinderQuenchZh: InfographicResource = {
@@ -34,7 +34,7 @@ export const cylinderQuenchZh: InfographicResource = {
     '本筐转移用时等于约定停表时刻减去约定起表时刻。询价时附瓶坯图、装筐图和工艺允许的最长转移时间，供厂家核对水槽、热料路径和满筐验证条件。',
   ],
   conditions: ['16 支和 9 支属于固定水槽项目的两种装载约定。移动水箱专利讲的是入水动作，两种装载须按各自设备和项目核实。', '计时起点、终点、试验装法及合格判据均按项目约定。'],
-  // Set sourceUrl after the Chinese companion article is live and its address has been verified.
+  sourceUrl: '/zh/news/' + quenchArticle,
   sourceNote: '延伸阅读：铝合金件要做固溶处理，出炉后得尽快入水。用什么设备合适？',
 };
 
@@ -91,7 +91,7 @@ export const cylinderQuenchEn: InfographicResource = {
     'Transfer time equals the agreed stop time minus the agreed start time. Send the cylinder blank drawing, loading arrangement and process time limit with the inquiry so the supplier can check the tank position, hot-load path and full-basket test conditions.',
   ],
   conditions: ['The 16- and 9-piece examples belong to the fixed-tank agreement. The mobile-tank patent describes the transfer mechanism. Confirm capacity for the actual machine and load.', 'Agree the start event, endpoint, test load and pass criteria for the specific project.'],
-  sourceUrl: '/en/news/' + quenchArticle, sourceNote: 'Related reading: Does the rated load of an aluminum cylinder-liner solution furnace include the basket weight?',
+  sourceUrl: '/en/news/' + quenchArticle, sourceNote: 'Related reading: Which furnace can transfer aluminum alloy parts into water promptly after solution heat treatment?',
 };
 
 export const cylinderCuringEn: InfographicResource = {
