@@ -1,4 +1,4 @@
-import type { NewsContentFormat } from '@/lib/news-content-type';
+import { newsFormatLabel, type NewsContentFormat } from '@/lib/news-content-type';
 import Link from 'next/link';
 import { NewsPagination } from '@/components/news/NewsPagination';
 import { NEWS_PAGE_SIZE } from '@/constants/news';
@@ -47,19 +47,21 @@ function NewsListItem({
 }) {
   const meta = getNewsDecisionDisplayMeta(item, locale);
   const displayDate = item.listDisplayDate ?? formatNewsDisplayDate(item.date);
-  const isInfographic = item.contentType === 'infographic';
+  const isReport = item.contentType === 'project-report';
+  const textOnly = item.contentType === 'infographic' || (isReport && !item.image);
 
   const href = getNewsListCardHref(item, locale);
   const isCase = href === `/${locale}/case/${item.slug}`;
   const content = (
     <>
-      {!isInfographic && (
+      {!textOnly && (
         <div className={styles.articleImage}>
           <NewsCardImage
             src={item.image}
             alt={locale === 'en' ? item.title.en : `${item.title.zh}封面图`}
             priority={priority}
             sizes="(max-width: 700px) 112px, 176px"
+            allowFallback={!isReport}
             naturalRatio
           />
         </div>
@@ -70,8 +72,8 @@ function NewsListItem({
             <Link className={`${styles.articleTag} ${styles.caseIndexLink}`} href={`/${locale}/case`}>
               {locale === 'en' ? 'Project Case' : '项目案例'}
             </Link>
-          ) : <span className={styles.articleTag}>{meta.topicLabel}</span>}
-          <span className={styles.articleTag}>{meta.furnaceLabel}</span>
+          ) : <span className={styles.articleTag}>{isReport ? newsFormatLabel('project-report', locale) : meta.topicLabel}</span>}
+          {!isReport && <span className={styles.articleTag}>{meta.furnaceLabel}</span>}
           {displayDate ? (
             <time className={styles.articleDate} dateTime={displayDate}>{displayDate}</time>
           ) : null}
@@ -97,7 +99,7 @@ function NewsListItem({
         <ResourceDetailLink
           href={href}
           returnTo={returnTo}
-          className={`${styles.articleLink} ${isInfographic ? styles.textOnlyLink : ''}`}
+          className={`${styles.articleLink} ${textOnly ? styles.textOnlyLink : ''}`}
         >
           {content}
         </ResourceDetailLink>

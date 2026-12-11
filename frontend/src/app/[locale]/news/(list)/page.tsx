@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { normalizeNewsContentFormat } from '@/lib/news-content-type';
+import { isTechnicalArticleCard, normalizeNewsContentFormat } from '@/lib/news-content-type';
 
 import { getNewsListPageCount, NewsListRoute } from '@/components/news/NewsListRoute';
 import { NEWS_PAGE_SIZE } from '@/constants/news';
@@ -9,7 +9,7 @@ import {
   normalizeNewsFurnaceFilter,
   normalizeNewsSort,
 } from '@/lib/news-decision-center';
-import { buildNewsListMetadata } from '@/lib/news-list-metadata';
+import { buildNewsListMetadata, buildProjectReportListMetadata } from '@/lib/news-list-metadata';
 import { normalizeNewsPage } from '@/lib/news-pagination';
 import { Locale } from '@/types/site';
 
@@ -42,10 +42,17 @@ export async function generateMetadata({ params, searchParams }: NewsPageProps) 
   validatePageNumber(page);
   const currentLocale = (locale === 'en' ? 'en' : 'zh') as Locale;
   const currentPage = normalizeNewsPage(page);
-  const hasActiveFilters = Boolean(q?.trim() || topic || furnace || sort || format);
+  const hasOtherFilters = Boolean(q?.trim() || topic || furnace || sort);
+  if (format === 'project-report' && currentPage === 1 && !hasOtherFilters) {
+    const { data } = await getNewsResourceListData(currentLocale);
+    if (data?.some((item) => item.contentType === 'project-report')) {
+      return buildProjectReportListMetadata(currentLocale);
+    }
+  }
+  const hasActiveFilters = hasOtherFilters || Boolean(format);
   if (!hasActiveFilters && currentPage > 1) {
     const { data } = await getNewsResourceListData(currentLocale);
-    if (data && currentPage > Math.max(1, Math.ceil(data.filter((item) => item.contentType !== 'infographic').length / NEWS_PAGE_SIZE))) {
+    if (data && currentPage > Math.max(1, Math.ceil(data.filter(isTechnicalArticleCard).length / NEWS_PAGE_SIZE))) {
       notFound();
     }
   }
@@ -66,7 +73,7 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
   const topic = normalizeNewsDecisionTopic(topicParam);
   const furnace = normalizeNewsFurnaceFilter(furnaceParam);
   const hasActiveFilters = Boolean(query || topicParam || furnaceParam || sortParam || formatParam);
-  if (data && !hasActiveFilters && currentPage > getNewsListPageCount(sourceItems.filter((item) => item.contentType !== 'infographic').length)) {
+  if (data && !hasActiveFilters && currentPage > getNewsListPageCount(sourceItems.filter(isTechnicalArticleCard).length)) {
     notFound();
   }
 

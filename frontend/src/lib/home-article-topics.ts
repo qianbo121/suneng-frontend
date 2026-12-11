@@ -1,3 +1,4 @@
+import { isTechnicalArticleCard } from '@/lib/news-content-type';
 import {
   NEWS_DECISION_TOPICS,
   getNewsDecisionTopic,
@@ -37,7 +38,7 @@ export function mapNewsToHomeTopicArticles(
 ): HomeTopicArticle[] {
   // The homepage promotes articles only; infographics stay in the resource center.
   return items
-    .filter((item) => item.contentType !== 'infographic')
+    .filter(isTechnicalArticleCard)
     .sort((left, right) => Date.parse(right.date) - Date.parse(left.date) || left.id - right.id)
     .map((item) => ({
       id: item.id,

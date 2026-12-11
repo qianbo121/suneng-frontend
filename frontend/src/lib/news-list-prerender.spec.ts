@@ -94,6 +94,12 @@ describe('prerendered news list rewrites', () => {
     },
   );
 
+  it.each(['/zh/news?format=project-report', '/en/news?format=project-report&q=furnace'])(
+    'includes project report links in the initial document for %s', (path) => {
+      expect(rewriteTarget(path)).toBe(path.slice(0, 3) + '/news-prerendered/project-reports');
+    },
+  );
+
   it('recognises direct requests for the internal route', () => {
     expect(isInternalNewsListPath('/zh/news-prerendered')).toBe(true);
     expect(isInternalNewsListPath('/zh/news-prerendered/2')).toBe(true);

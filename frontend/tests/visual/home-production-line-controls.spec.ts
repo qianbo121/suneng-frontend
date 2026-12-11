@@ -47,16 +47,27 @@ for (const locale of ['zh', 'en'] as const) {
         return Math.abs(element.scrollLeft - target);
       }, index), { message: 'Production line reaches its snap position' }).toBeLessThanOrEqual(1);
     };
-    await next.click();
-    await expectLineSettled(1);
-    await expect(status).toHaveAttribute('aria-label', locale === 'en' ? '2 of 3' : '第 2 条，共 3 条');
-    await next.click();
-    await expectLineSettled(2);
-    await expect(status).toHaveAttribute('aria-label', locale === 'en' ? '3 of 3' : '第 3 条，共 3 条');
+    const total = locale === 'zh' ? 5 : 3;
+    const label = (index: number) => locale === 'en' ? `${index + 1} of ${total}` : `第 ${index + 1} 条，共 ${total} 条`;
+    if (locale === 'zh') {
+      await expect(rail.locator('[data-production-line-card]')).toHaveCount(total);
+      await expect(status).toHaveAttribute('aria-label', label(0));
+    }
+    for (let index = 1; index < total; index++) {
+      await next.click();
+      await expectLineSettled(index);
+      await expect(status).toHaveAttribute('aria-label', label(index));
+    }
     await expect(next).toBeDisabled();
-    await previous.click();
-    await expectLineSettled(1);
-    await expect(status).toHaveAttribute('aria-label', locale === 'en' ? '2 of 3' : '第 2 条，共 3 条');
+    const returnIndex = locale === 'zh' ? 0 : 1;
+    for (let index = total - 2; index >= returnIndex; index--) {
+      await previous.click();
+      await expectLineSettled(index);
+      await expect(status).toHaveAttribute('aria-label', label(index));
+    }
+    if (locale === 'zh') {
+      await expect(previous).toBeDisabled();
+    }
     await page.screenshot({ path: testInfo.outputPath(`${locale}-line-controls.png`) });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 

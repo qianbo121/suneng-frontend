@@ -16,10 +16,13 @@ type NewsCardImageProps = {
   priority: boolean;
   sizes: string;
   naturalRatio?: boolean;
+  allowFallback?: boolean;
 };
 
-export function NewsCardImage({ src, alt, priority, sizes, naturalRatio = false }: NewsCardImageProps) {
-  const [currentSrc, setCurrentSrc] = useState(src || NEWS_FALLBACK_IMAGE);
+export function NewsCardImage({ src, alt, priority, sizes, naturalRatio = false, allowFallback = true }: NewsCardImageProps) {
+  const fallback = allowFallback ? NEWS_FALLBACK_IMAGE : '';
+  const [currentSrc, setCurrentSrc] = useState(src || fallback);
+  if (!currentSrc) return null;
 
   return (
     <Image
@@ -34,8 +37,8 @@ export function NewsCardImage({ src, alt, priority, sizes, naturalRatio = false 
         ? { display: 'block', width: '100%', height: 'auto' }
         : currentSrc === reviewedPressureCover ? { objectFit: 'contain' } : undefined}
       onError={() => {
-        if (currentSrc !== NEWS_FALLBACK_IMAGE) {
-          setCurrentSrc(NEWS_FALLBACK_IMAGE);
+        if (currentSrc !== fallback) {
+          setCurrentSrc(fallback);
         }
       }}
     />

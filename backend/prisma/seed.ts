@@ -393,6 +393,7 @@ async function seedNewsCategoriesAndNews() {
       nameEn: 'Industry News',
       sortOrder: 20,
     },
+    { slug: 'project-report', nameZh: '项目报道', nameEn: 'Project Reports', sortOrder: 30 },
   ];
 
   const categoryIdBySlug = new Map<string, number>();

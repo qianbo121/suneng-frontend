@@ -96,6 +96,39 @@ export const homeProductionLines = [
   },
 ] as const satisfies readonly HomeProductionLine[];
 
+export const additionalChineseHomeLines = [
+  {
+    title: '铝合金锻造加热生产线',
+    id: 'aluminum-forging-heating-line',
+    description: '铝合金棒料、坯料在锻造前连续加热和均热，出炉测温后按锻机节拍送料。',
+  },
+  {
+    title: '缠绕气瓶连续固化生产线',
+    id: 'cylinder-curing-line',
+    description: '纤维缠绕复合气瓶缠绕后上线，按树脂规定的温度曲线分区热风固化，再受控冷却。',
+  },
+] as const;
+
+export const chineseHomeFurnaceDescriptions: Readonly<Partial<Record<string, string>>> = {
+  'shovel-furnace': '叉车炉又称铲齿炉，快速淬火配置也称叉车式快速淬火炉、叉车式淬火炉。铲齿取件，快速转运。',
+  'roller-hearth-furnace': '辊棒炉 · 连续输送',
+};
+
+export const chineseHomeFurnaceNotes: Readonly<Partial<Record<string, string>>> = {
+  'box-furnace': '箱式炉适合多品种、小批量的模具、试制件和机械零件。工件从炉门分批装卸，每一炉都可以按这批材料的要求做退火、正火或回火。',
+  'trolley-furnace': '大型铸锻件要退火、焊接结构件要做焊后去应力时，可选台车炉。重件在炉外吊装到台车上，随车整批进出炉膛，异形件可按支点布置垫块。',
+  'pit-furnace': '井式炉适合长轴、辊轴和拉杆竖直装炉，按工艺做退火或回火。工件从炉顶吊入，炉内能均匀加热的长度应覆盖整段需要处理的轴身。',
+  'bell-furnace': '线材盘卷、成卷带材要整卷退火时，可在罩式炉的固定炉台上装料，再落下加热罩。卷材有防氧化要求时，可按工艺选配密封内罩和保护气氛。',
+  'pusher-furnace': '机械零件需要装盘定位、按固定节拍出炉时，可用推杆炉。推杆将料盘一盘接一盘送过加热区和保温区，出料端可按工艺衔接淬火、清洗和回火设备。',
+  'mesh-belt-furnace': '紧固件等小件可铺在网带上连续进炉。苏能一款网带炉处理螺丝钉时，协议约定同一台炉做淬火每小时300公斤，做渗碳每小时150公斤。实际产量要看工件、装载量和渗层要求。',
+  'roller-hearth-furnace': '辊底炉即辊底式热处理炉，也称辊棒炉。板材、棒材或管材在炉辊上放稳后，由炉辊连续送过各温区。根据材料和冷却方式，可做退火、正火、回火或固溶。',
+  'rotary-hearth-furnace': '转底炉适合盘件、环件或锻件按工位加热。工件沿环形炉底摆放，随炉底转到出料位，装料和出料可以安排在炉体同一侧。',
+  'shovel-furnace': '长棒料整批淬火时，苏能叉车炉用叉料车把工件从炉内托出，送入水槽。以每炉5吨棒料的机型为例，协议约定炉门开到位后，从棒料开始移出到整批浸没不超过30秒。',
+  'walking-beam-furnace': '能横跨炉梁放稳的坯料和杆件，适合用步进炉按节拍连续加热。这款步进梁式炉用活动梁将工件抬起、向前移一步，再放回固定梁上。',
+  'elevator-hearth-furnace': '这款升降式炉适合需要在炉外装卸的整筐零件。装料时炉台停在低位，随后托着料筐从下方升入固定炉体，密封后分批加热，出料时再降回装卸位置。',
+  'gas-nitriding-furnace': '轴、齿轮或模具需要做表面氮化时，可按钢种选用井式气体氮化炉。工件在密封炉罐内处理，工艺要结合前道热处理、所需氮化层深度和表面硬度确定。',
+};
+
 export const homeSingleFurnaces = [
   {
     id: 'box-furnace',
