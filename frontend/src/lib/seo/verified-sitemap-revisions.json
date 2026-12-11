@@ -300,14 +300,16 @@
     "sourceCommit": "3c5838eef3ec4025b5e31937803a616d2d8890e8"
   },
   "/zh": {
-    "modifiedOn": "2026-12-02",
-    "sourceCommit": "75f7942d0fcf5ae54f05947e49224de2548ee19d",
-    "modifiedOnOffset": "+08:00"
+    "modifiedOn": "2026-12-10",
+    "sourceCommit": "b2557fa013eb732abac86837428aeb2becdc6fcc",
+    "modifiedOnOffset": "+08:00",
+    "releaseCommit": "0c4ce3ae0d91faaecc071e665d769f960f74aa90"
   },
   "/zh/about": {
-    "modifiedOn": "2026-12-03",
-    "sourceCommit": "b20dc423106ea31fdff3ff872e0d7d291ca7b00f",
-    "modifiedOnOffset": "+08:00"
+    "modifiedOn": "2026-12-10",
+    "sourceCommit": "b2557fa013eb732abac86837428aeb2becdc6fcc",
+    "modifiedOnOffset": "+08:00",
+    "releaseCommit": "0c4ce3ae0d91faaecc071e665d769f960f74aa90"
   },
   "/zh/inquiry": {
     "modifiedOn": "2026-10-15",
@@ -378,9 +380,10 @@
     "sourceCommit": "3c5838eef3ec4025b5e31937803a616d2d8890e8"
   },
   "/zh/products/detail/shovel-furnace": {
-    "modifiedOn": "2026-12-03",
-    "sourceCommit": "b20dc423106ea31fdff3ff872e0d7d291ca7b00f",
-    "modifiedOnOffset": "+08:00"
+    "modifiedOn": "2026-12-10",
+    "sourceCommit": "bfff8e75765d0fa63d788261f095d1a68d595499",
+    "modifiedOnOffset": "+08:00",
+    "releaseCommit": "0c4ce3ae0d91faaecc071e665d769f960f74aa90"
   },
   "/zh/products/detail/track-shoe-press-quench-line": {
     "modifiedOn": "2026-11-14",
@@ -746,6 +749,24 @@
   "/zh/news/shuju-news-21": {
     "modifiedOn": "2026-12-03",
     "sourceCommit": "b20dc423106ea31fdff3ff872e0d7d291ca7b00f",
+    "modifiedOnOffset": "+08:00"
+  },
+  "/zh/infographics/circlip-retaining-ring-mesh-belt-selection": {
+    "modifiedOn": "2026-12-10",
+    "sourceCommit": "8f3cf86060674c35fd868fca682e0f6f4ebb1392",
+    "releaseCommit": "0c4ce3ae0d91faaecc071e665d769f960f74aa90",
+    "modifiedOnOffset": "+08:00"
+  },
+  "/zh/infographics/forklift-quench-water-entry-timing": {
+    "modifiedOn": "2026-12-10",
+    "sourceCommit": "8f3cf86060674c35fd868fca682e0f6f4ebb1392",
+    "releaseCommit": "0c4ce3ae0d91faaecc071e665d769f960f74aa90",
+    "modifiedOnOffset": "+08:00"
+  },
+  "/zh/infographics/chain-plates-pins-mesh-belt-selection": {
+    "modifiedOn": "2026-12-10",
+    "sourceCommit": "8f3cf86060674c35fd868fca682e0f6f4ebb1392",
+    "releaseCommit": "0c4ce3ae0d91faaecc071e665d769f960f74aa90",
     "modifiedOnOffset": "+08:00"
   }
 }

@@ -1,5 +1,11 @@
 export const NEWS_ATTRIBUTION = '苏能工业炉工程技术团队&唐荔';
 
+export const COMPANY_NEWS_BYLINE = '江苏苏能工业炉有限公司&唐荔';
+
+// When this rule was adopted, the CMS held only published or retired records
+// through #167, with no older drafts. Editing a record never changes its ID.
+export const LAST_LEGACY_NEWS_ID = 167;
+
 const companySignedNews = new Set([
   'chain-plates-pins-quench-temper-mesh-belt-supplier',
   'circlips-retaining-rings-quench-temper-mesh-belt-supplier',
@@ -8,8 +14,50 @@ const companySignedNews = new Set([
 
 export function getReviewedChineseByline(locale?: string, slug?: string) {
   return locale === 'zh' && slug && companySignedNews.has(slug)
-    ? '江苏苏能工业炉有限公司&唐荔'
+    ? COMPANY_NEWS_BYLINE
     : undefined;
+}
+
+// Read a standalone editorial credit. Ignore quoted examples and preserve
+// inline emphasis and line breaks around the original contact information.
+export function resolveNewChineseNewsByline(root: HTMLElement): string {
+  let credit: { name: string; end: Text } | undefined;
+  let line = '';
+  let end: Text | undefined;
+  function finishLine() {
+    const match = /^(?:技术署名|资料署名|署名)\s*[:：]\s*(.*)$/u.exec(line.trim());
+    if (match && end) credit = { name: match[1].trim(), end };
+    line = '';
+    end = undefined;
+  }
+  function visit(node: Node) {
+    if (node.nodeType === 3) {
+      line += node.textContent ?? '';
+      end = node as Text;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const element = node as Element;
+    if (element.matches('blockquote, q, table, pre, code, figure, figcaption, h1, h2, h3, h4, h5, h6, [hidden]')) {
+      finishLine();
+      return;
+    }
+    const boundary = element.matches('br, p, div, section, article, li, footer');
+    if (boundary) finishLine();
+    for (const child of Array.from(element.childNodes)) visit(child);
+    if (boundary) finishLine();
+  }
+  visit(root);
+  finishLine();
+  if (credit?.name) return credit.name;
+  if (credit) {
+    credit.end.appendData(COMPANY_NEWS_BYLINE);
+  } else {
+    const footer = root.ownerDocument.createElement('p');
+    footer.textContent = '技术署名：' + COMPANY_NEWS_BYLINE;
+    root.appendChild(footer);
+  }
+  return COMPANY_NEWS_BYLINE;
 }
 
 /** Update bylines only; preserve surrounding prose, links and inline markup. */
