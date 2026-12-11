@@ -37,7 +37,7 @@ export function applyNewsDisplayRevisions(root: HTMLElement, slug?: string, loca
   }
   if (locale === 'zh' && slug === 'gas-cylinder-curing-batch-oven-continuous-line-selection') {
     const href = '/zh/products/detail/cylinder-curing-line#workpieces';
-    if (!root.querySelector(`a[href="${href}"]`)) {
+    if (!root.querySelector(`a[href="${href}"], a[href="https://www.jssngyl.cn${href}"]`)) {
       const paragraph = root.ownerDocument.createElement('p');
       const link = root.ownerDocument.createElement('a');
       link.setAttribute('href', href);
