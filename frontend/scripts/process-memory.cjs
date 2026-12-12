@@ -1,7 +1,7 @@
 'use strict';
 
-const v8 = require('node:v8');
-const { isMainThread } = require('node:worker_threads');
+const v8 = process.getBuiltinModule('v8');
+const { isMainThread } = process.getBuiltinModule('worker_threads');
 const MiB = 1024 * 1024;
 
 function readSample() {
