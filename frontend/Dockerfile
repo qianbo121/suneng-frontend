@@ -76,6 +76,8 @@ ENV HOSTNAME=0.0.0.0
 COPY --link --from=builder /app/frontend/.next/public-layer/ /
 COPY --from=builder /app/frontend/.next/standalone ./
 
+COPY frontend/scripts/process-memory.cjs ./frontend/process-memory.cjs
+
 EXPOSE 3000
 
-CMD ["node", "frontend/server.js"]
+CMD ["node", "--require", "/app/frontend/process-memory.cjs", "frontend/server.js"]
