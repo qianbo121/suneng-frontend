@@ -63,6 +63,8 @@ COPY . .
 RUN mkdir -p frontend/public && pnpm --dir frontend build \
     && node frontend/scripts/prepare-standalone.mjs --separate-public
 
+COPY frontend/scripts/process-memory.cjs /app/frontend/.next/standalone/frontend/process-memory.cjs
+
 FROM node:22.23.1-alpine AS runner
 
 WORKDIR /app
@@ -78,4 +80,4 @@ COPY --from=builder /app/frontend/.next/standalone ./
 
 EXPOSE 3000
 
-CMD ["node", "frontend/server.js"]
+CMD ["node", "--require", "/app/frontend/process-memory.cjs", "frontend/server.js"]
