@@ -63,6 +63,8 @@ COPY . .
 RUN mkdir -p frontend/public && pnpm --dir frontend build \
     && node frontend/scripts/prepare-standalone.mjs --separate-public
 
+COPY frontend/scripts/process-memory.cjs /app/frontend/.next/standalone/frontend/process-memory.cjs
+
 FROM node:22.23.1-alpine AS runner
 
 WORKDIR /app
@@ -75,8 +77,6 @@ ENV HOSTNAME=0.0.0.0
 # The preparation step removes traced public copies from standalone first.
 COPY --link --from=builder /app/frontend/.next/public-layer/ /
 COPY --from=builder /app/frontend/.next/standalone ./
-
-COPY frontend/scripts/process-memory.cjs ./frontend/process-memory.cjs
 
 EXPOSE 3000
 
