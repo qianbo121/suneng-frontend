@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import { useState } from 'react';
 
 import { NEWS_FALLBACK_IMAGE } from '@/constants/news';
@@ -24,23 +24,45 @@ export function NewsCardImage({ src, alt, priority, sizes, naturalRatio = false,
   const [currentSrc, setCurrentSrc] = useState(src || fallback);
   if (!currentSrc) return null;
 
+  function handleError() {
+    if (currentSrc !== fallback) setCurrentSrc(fallback);
+  }
+
+  if (naturalRatio) {
+    // List covers occupy at most 176 CSS pixels. Keep the normal width choices
+    // for high-density screens without advertising full-width hero images.
+    const { props } = getImageProps({ src: currentSrc, alt, width: 176, height: 99, sizes });
+    const choices = props.srcSet?.split(', ').filter(candidate => {
+      const width = / (\d+)w$/.exec(candidate);
+      return width && Number(width[1]) <= 640;
+    });
+    const largest = choices?.at(-1)?.split(' ')[0];
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- URLs come from the Next image optimizer.
+      <img
+        {...props}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        srcSet={largest ? choices?.join(', ') : props.srcSet}
+        src={largest || props.src}
+        style={{ display: 'block', width: '100%', height: 'auto' }}
+        onError={handleError}
+        ref={image => {
+          if (image?.complete && !image.naturalWidth) handleError();
+        }}
+      />
+    );
+  }
+
   return (
     <Image
       src={currentSrc}
       alt={alt}
-      fill={naturalRatio ? undefined : true}
-      width={naturalRatio ? 176 : undefined}
-      height={naturalRatio ? 99 : undefined}
+      fill
       priority={priority}
       sizes={sizes}
-      style={naturalRatio
-        ? { display: 'block', width: '100%', height: 'auto' }
-        : currentSrc === reviewedPressureCover ? { objectFit: 'contain' } : undefined}
-      onError={() => {
-        if (currentSrc !== fallback) {
-          setCurrentSrc(fallback);
-        }
-      }}
+      style={currentSrc === reviewedPressureCover ? { objectFit: 'contain' } : undefined}
+      onError={handleError}
     />
   );
 }

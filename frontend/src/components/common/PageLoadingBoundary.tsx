@@ -9,6 +9,22 @@ import { PUBLIC_CASE_SLUGS, PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public
 import { APPROVED_GUIDE_PATHS, APPROVED_PROCUREMENT_PATHS, ENGLISH_EQUIPMENT_PROCUREMENT_PATH } from '@/lib/publication-scope';
 import type { Locale } from '@/types/site';
 
+const publicEnglishTextPages = new Set([
+  '/en/inquiry',
+  '/en/service/industrial-furnace-parts-purchasing',
+  '/en/articles/gongye-lu-baojia-canshu',
+  '/en/articles/laojiu-rechuli-lu-daxiu-haishi-maixin',
+  '/en/solutions/rechuli-lu-wendu-bujun-zhenggai',
+  '/en/solutions/rechuli-lu-gaizao-fengxian-zhouqi',
+  '/en/solutions/rechuli-lu-luchen-fanxin',
+  '/en/solutions/rechuli-lu-dian-gai-ran-yure-huishou',
+  '/en/solutions/rechuli-lu-kongzhi-xitong-shengji',
+  '/en/solutions/rechuli-lu-tingchan-chongqi-banqian-fuchan',
+  '/en/solutions/rechuli-lu-changjia',
+  '/en/solutions/jiangsu-gongye-lu-changjia',
+  '/en/solutions/continuous-heat-treatment-line',
+]);
+
 const readableInfographics = new Set([
   ...chineseOnlyInfographicSlugs.map((slug) => '/zh/infographics/' + slug),
   ...bilingualInfographicSlugs.flatMap((slug) => ['/zh/infographics/' + slug, '/en/infographics/' + slug]),
@@ -46,14 +62,14 @@ export function PageLoadingBoundary({ children, locale }: { children: ReactNode;
   // Keep home pages, article bodies and ordinary list entry links readable.
   // Search/filter lists retain their own (list)/loading boundary; plain lists
   // may reach this layout through the internal news-prerendered rewrite.
-  // The Chinese inquiry entry exposes its existing copy without scripts.
-  // Unpublished English inquiry and all other routes retain the shared boundary.
+  // Published inquiry and the listed English pages expose their text on first response.
   if (pathname && (
     /^\/(?:zh|en)\/?$/.test(pathname)
     || productDetail
     || publicInquiryChecklist
     || cqi9EquipmentSupport
     || pagePath === '/zh/inquiry'
+    || publicEnglishTextPages.has(pagePath)
     || procurementOrService
     || informationPage
     || publishedCase

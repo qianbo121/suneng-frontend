@@ -10,7 +10,8 @@ vi.mock('next/link', () => ({
     return h('a', { href, ...attributes }, children);
   },
 }));
-vi.mock('next/image', () => ({
+vi.mock('next/image', async (importOriginal) => ({
+  ...await importOriginal<typeof import('next/image')>(),
   default: ({ src, alt }: { src: string; alt: string }) => h('img', { src, alt }),
 }));
 // The router's view of the address, as useSearchParams reports it.
@@ -100,6 +101,19 @@ afterEach(async () => {
 });
 
 describe('news list switching in the browser', () => {
+  it('bounds every cover URL including the fallback used without responsive images', () => {
+    const image = container.querySelector<HTMLImageElement>('[data-news-id] img')!;
+    const entries = image.srcset.split(', ').map(value => value.split(' '));
+    const fallback = Number(new URL(image.src).searchParams.get('w'));
+    expect(fallback).toBe(640);
+    expect(entries.length).toBeGreaterThan(1);
+    for (const [url, descriptor] of entries) {
+      const width = Number(new URL(url, location.href).searchParams.get('w'));
+      expect(descriptor).toBe(width + 'w');
+      expect(width).toBeLessThanOrEqual(fallback);
+    }
+  });
+
   it('filters in place and follows back navigation', async () => {
     expect(shown()).toEqual(['4', '3', '2', '1']);
     await click('/zh/news?topic=procurement');

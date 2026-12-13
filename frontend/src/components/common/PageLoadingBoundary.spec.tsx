@@ -112,6 +112,20 @@ describe('public page initial HTML with delayed data', () => {
     'service/selection-retrofit-guide',
   ];
   const readableRoutes = [
+    '/en/inquiry',
+    '/en/service/industrial-furnace-parts-purchasing',
+    '/en/articles/gongye-lu-baojia-canshu',
+    '/en/articles/laojiu-rechuli-lu-daxiu-haishi-maixin',
+    '/en/solutions/rechuli-lu-wendu-bujun-zhenggai',
+    '/en/solutions/rechuli-lu-gaizao-fengxian-zhouqi',
+    '/en/solutions/rechuli-lu-luchen-fanxin',
+    '/en/solutions/rechuli-lu-dian-gai-ran-yure-huishou',
+    '/en/solutions/rechuli-lu-kongzhi-xitong-shengji',
+    '/en/solutions/rechuli-lu-tingchan-chongqi-banqian-fuchan',
+    '/en/solutions/rechuli-lu-changjia',
+    '/en/solutions/jiangsu-gongye-lu-changjia',
+    '/en/solutions/continuous-heat-treatment-line',
+    '/en/inquiry/',
     ENGLISH_EQUIPMENT_PROCUREMENT_PATH,
     `${ENGLISH_EQUIPMENT_PROCUREMENT_PATH}/`,
     '/zh/inquiry',
@@ -140,7 +154,7 @@ describe('public page initial HTML with delayed data', () => {
     expect(html).not.toContain('Shared pending');
   });
 
-  it.each(['/en/inquiry', '/en/inquiry/', ...['zh', 'en'].flatMap((locale) => [
+  it.each(['/en/solutions/rechuli-lu-luchen-fanxin/unknown-page', ...['zh', 'en'].flatMap((locale) => [
     `/${locale}/articles/special-industrial-furnace-procurement-assessment/unknown-page`,
     `/${locale}/inquiry/unknown-page`,
     `/${locale}/products/detail/unknown-product/inquiry-checklist`,
@@ -149,7 +163,7 @@ describe('public page initial HTML with delayed data', () => {
     `/${locale}/service/unknown-service`,
     `/${locale}/about/unknown-page`,
     `/${locale}/strength/unknown-category`,
-  ])])('keeps unpublished inquiry and unlisted routes behind their existing boundary at %s', async (pathname) => {
+  ])])('keeps unlisted routes behind their existing boundary at %s', async (pathname) => {
     const html = await streamDelayedPage(pathname);
     expect(html).toContain('Shared pending');
     expect(html).toMatch(/<div hidden\b/);
