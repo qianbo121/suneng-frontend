@@ -1,10 +1,12 @@
 import type { NewsListCardItem } from '@/types/news';
 import { forkFurnaceInfographics } from './fork-furnace-infographics';
+import { supplierSelectionInfographics } from './supplier-selection-infographics';
 import type { Locale } from '@/types/site';
 import { newsUiText } from './news-ui';
 import { bucketTeethInfographicEn } from './bucket-teeth-infographic.en';
 import { bearingRingInfographic, bearingRingInfographicEn } from './bearing-ring-infographic';
 import { aluminumGraphic, aluminumGraphicEn, crankshaftGraphic, crankshaftGraphicEn } from './procurement-checklist-infographics';
+import { cylinderCuringEn, cylinderCuringZh, cylinderQuenchEn, cylinderQuenchZh } from './cylinder-infographics';
 import imageVariants from './infographic-image-variants.json';
 import {
   NEWS_DECISION_TOPICS,
@@ -29,6 +31,7 @@ export type InfographicResource = {
   paragraphs: string[];
   sourceNote: string;
   sourceUrl?: string;
+  references?: { label: string; href: string }[];
   tags?: string[];
   rows: { label: string; value: string; condition: string }[];
   flows: { title: string; text: string }[];
@@ -38,8 +41,9 @@ export type InfographicResource = {
 // Supplied ten-poster package. Keep explicit IDs and the first resource URL;
 // transcribe the supplied content without inventing dates or English editions.
 export const infographicResources: InfographicResource[] = [
-  crankshaftGraphic,
+  ...supplierSelectionInfographics,
   aluminumGraphic,
+  crankshaftGraphic,
   bearingRingInfographic,
   ...forkFurnaceInfographics,
   {
@@ -567,9 +571,11 @@ export const infographicResources: InfographicResource[] = [
     ],
     sourceNote: '本文根据江苏苏能工业炉技术资料整理',
   },
+  cylinderQuenchZh,
+  cylinderCuringZh,
 ];
 
-const englishInfographics = [crankshaftGraphicEn, aluminumGraphicEn, bearingRingInfographicEn, bucketTeethInfographicEn];
+const englishInfographics = [crankshaftGraphicEn, aluminumGraphicEn, bearingRingInfographicEn, bucketTeethInfographicEn, cylinderQuenchEn, cylinderCuringEn];
 
 export function getInfographic(slug: string, locale: Locale = 'zh') {
   const resources = locale === 'en' ? englishInfographics : infographicResources;
@@ -599,8 +605,9 @@ export function getInfographicTopicLabel(resource: InfographicResource, locale: 
 
 export function getInfographicCards(locale: Locale = 'zh'): NewsListCardItem[] {
   const resources = locale === 'en' ? englishInfographics : infographicResources;
-  return resources.map((item) => ({
+  return resources.map((item, position) => ({
     id: item.id,
+    ...(locale === 'zh' ? { infographicListOrder: position } : {}),
     slug: item.slug,
     href: `/${locale}/infographics/${item.slug}`,
     contentType: 'infographic',

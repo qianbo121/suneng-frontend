@@ -7,7 +7,15 @@ import type { HomeSingleFurnace } from '@/lib/home-product-types';
 
 import styles from './ProductTypesShowcase.module.css';
 
-export function HomeFurnaceCard({ item: sourceItem, locale = 'zh' }: { item: HomeSingleFurnace; locale?: 'zh' | 'en' }) {
+export function HomeFurnaceCard({
+  item: sourceItem,
+  locale = 'zh',
+  note,
+}: {
+  item: HomeSingleFurnace;
+  locale?: 'zh' | 'en';
+  note?: string;
+}) {
   const english = locale === 'en';
   const item = english
     ? {
@@ -26,12 +34,24 @@ export function HomeFurnaceCard({ item: sourceItem, locale = 'zh' }: { item: Hom
       data-furnace-item={item.id}
       data-furnace-addition={getAdditionalFurnace(item.id) ? true : undefined}
     >
-      <Link href={item.href} className={styles.furnaceTitleLink}>
-        <span className={styles.furnaceEnglishName} lang="en">
-          {item.englishName}
-        </span>
-        <h3>{item.name}</h3>
-      </Link>
+      {note ? (
+        <div className={styles.furnaceTitleLink}>
+          <span className={styles.furnaceEnglishName} lang="en">{item.englishName}</span>
+          <div className={styles.furnaceNameRow}>
+            <h3>
+              <Link href={item.href} className={styles.furnaceNameLink} aria-describedby={`home-note-${item.id}`}>
+                {item.name}
+              </Link>
+            </h3>
+            <p id={`home-note-${item.id}`} className={styles.furnaceNote} role="tooltip">{note}</p>
+          </div>
+        </div>
+      ) : (
+        <Link href={item.href} className={styles.furnaceTitleLink}>
+          <span className={styles.furnaceEnglishName} lang="en">{item.englishName}</span>
+          <h3>{item.name}</h3>
+        </Link>
+      )}
       <p className={styles.furnaceDescription}>{item.description}</p>
 
       <Link

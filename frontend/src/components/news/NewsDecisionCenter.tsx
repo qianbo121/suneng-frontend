@@ -21,6 +21,7 @@ import {
 import {
   buildNewsDecisionHref,
   NEWS_DECISION_TOPICS,
+  getNewsListHeading,
   type NewsDecisionTopicId,
   type NewsFurnaceFilterId,
   type NewsSort,
@@ -169,7 +170,12 @@ export function NewsDecisionCenter({
               aria-labelledby="news-list-title"
               aria-busy={loading}
             >
-              <NewsContentTabs locale={locale} {...filters} disabled={loading} />
+              <NewsContentTabs
+                locale={locale}
+                {...filters}
+                disabled={loading}
+                showProjectReports={sourceItems.some((item) => item.contentType === 'project-report') || format === 'project-report'}
+              />
               <div className={styles.listHeader}>
                 {live ? (
                   <NewsListHeading />
@@ -179,7 +185,7 @@ export function NewsDecisionCenter({
                       <h2 id="news-list-title" className={styles.listTitle}>
                         {loading
                           ? t('资料列表')
-                          : t(NEWS_DECISION_TOPICS.find((item) => item.id === topic)?.label || '')}
+                          : getNewsListHeading(locale, topic, format)}
                       </h2>
                       {!loading && !error ? (
                         <NewsResultsSummary

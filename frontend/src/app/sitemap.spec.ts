@@ -4,6 +4,8 @@ import verifiedRevisions from '@/lib/seo/verified-sitemap-revisions.json';
 import infographicBatch from '@/lib/seo/mesh-infographic-indexing.json';
 import { infographicResources } from '@/lib/infographics';
 import { bilingualInfographicSlugs } from '@/lib/news-content-type';
+import { supplierSelectionInfographics } from '@/lib/supplier-selection-infographics';
+import { generateMetadata as graphicMetadata } from '@/app/[locale]/infographics/[slug]/page';
 import { resolveSitemap } from 'next/dist/build/webpack/loaders/metadata/resolve-route-data';
 
 vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }));
@@ -132,7 +134,9 @@ describe('sitemap freshness signals', () => {
 
   it('publishes the 18 Chinese graphics and dates the four bilingual article URLs at the Beijing day boundary', async () => {
     const day = '2026-12-08';
-    const slugs = infographicResources.filter((item) => !bilingualInfographicSlugs.includes(item.slug)).map((item) => item.slug);
+    const slugs = infographicResources.filter((item) =>
+      !bilingualInfographicSlugs.includes(item.slug) && !infographicBatch.supplierSelectionSlugs.includes(item.slug)
+    ).map((item) => item.slug);
     const graphics = slugs.map((slug) => '/zh/infographics/' + slug);
     const articles = infographicBatch.articleSlugs.flatMap((slug) => ['zh', 'en'].map((locale) => '/' + locale + '/news/' + slug));
     const paths = [...graphics, ...articles];
@@ -156,17 +160,19 @@ describe('sitemap freshness signals', () => {
       expect(infographicBatch.slugs).toEqual(slugs);
       expect(slugs).toHaveLength(18);
       expect(articles).toHaveLength(4);
-      expect(sitemap.slice(0, baseline.length)).toEqual(baseline.map((entry) =>
+      expect(sitemap.filter((entry) => !graphics.includes(new URL(entry.url).pathname))).toEqual(baseline.map((entry) =>
         articles.includes(new URL(entry.url).pathname) ? { ...entry, lastModified: day } : entry));
       expect(sitemap.filter((entry) => articles.includes(new URL(entry.url).pathname))).toHaveLength(4);
-      const added = sitemap.slice(baseline.length);
+      const added = sitemap.filter((entry) => graphics.includes(new URL(entry.url).pathname));
       expect(added.map((entry) => entry.url)).toEqual(graphics.map((path) => site + path));
       for (const entry of added) {
         expect(entry.lastModified).toBe(day);
         expect(entry.alternates?.languages).toEqual({ 'zh-CN': entry.url, 'x-default': entry.url });
       }
       vi.setSystemTime(new Date('2026-12-11T05:00:00Z'));
-      expect(await read()).toEqual(sitemap);
+      // Later releases may update other pages between these two reads.
+      const batch = (entries: typeof sitemap) => entries.filter(entry => paths.includes(new URL(entry.url).pathname));
+      expect(batch(await read())).toEqual(batch(sitemap));
     } finally {
       for (const [path, row] of saved) {
         if (row) ledger[path] = row;
@@ -174,6 +180,42 @@ describe('sitemap freshness signals', () => {
       }
       vi.useRealTimers();
     }
+  });
+  it('lists each approved Chinese supplier guide on publication and uses only its own confirmed release day', async (context) => {
+    const slugs = supplierSelectionInfographics.map((guide) => guide.slug);
+    expect(infographicBatch.supplierSelectionSlugs).toEqual(slugs);
+    const paths = slugs.map((slug) => '/zh/infographics/' + slug);
+    const ledger: Record<string, { modifiedOn: string; sourceCommit: string; modifiedOnOffset?: string }> = verifiedRevisions;
+    const saved = paths.map((path) => ledger[path]);
+    context.onTestFinished(() => {
+      paths.forEach((path, i) => { if (saved[i]) ledger[path] = saved[i]; else delete ledger[path]; });
+      vi.unstubAllEnvs();
+      vi.useRealTimers();
+    });
+    vi.stubEnv('SITE_NOINDEX', 'false');
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-16T02:00:00+08:00'));
+    paths.forEach((path) => { delete ledger[path]; });
+    const undated = await buildSitemap();
+    for (const [i, slug] of slugs.entries()) {
+      const url = site + paths[i];
+      const matching = undated.filter((entry) => entry.url === url);
+      expect(matching).toHaveLength(1);
+      expect(matching[0]).not.toHaveProperty('lastModified');
+      expect(matching[0].alternates?.languages).toEqual({ 'zh-CN': url, 'x-default': url });
+      expect(undated.some((entry) => entry.url === site + '/en/infographics/' + slug)).toBe(false);
+      const metadata = await graphicMetadata({ params: Promise.resolve({ locale: 'zh', slug }) });
+      expect(metadata.robots).toMatchObject({ index: true, follow: true });
+      expect(metadata.alternates?.canonical).toBe(url);
+    }
+    for (const [i, path] of paths.entries()) {
+      ledger[path] = { modifiedOn: ['2026-12-13', '2026-12-14', '2026-12-15'][i], sourceCommit: 'a'.repeat(40), modifiedOnOffset: '+08:00' };
+    }
+    const dated = await buildSitemap();
+    expect(dated).toEqual(undated.map((entry) => {
+      const path = new URL(entry.url).pathname;
+      return paths.includes(path) ? { ...entry, lastModified: ledger[path].modifiedOn } : entry;
+    }));
   });
   it('keeps a verified Chinese product date out of the independently maintained English page', async () => {
     const productSeo = PRODUCT_DETAIL_SEO['pusher-furnace'];
@@ -223,8 +265,8 @@ describe('sitemap freshness signals', () => {
     const entries = await buildSitemap();
     const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
     for (const [path, day] of [
-      ['/zh', '2026-12-02'], ['/zh/products', '2026-11-21'],
-      ['/zh/products/detail/shovel-furnace', '2026-12-03'], ['/zh/about', '2026-12-03'],
+      ['/en', '2026-12-02'], ['/zh/products', '2026-11-21'],
+      ['/zh/products/detail/mesh-belt-furnace', '2026-12-03'], ['/en/about', '2026-12-03'],
       ['/zh/products/detail/pusher-furnace', '2026-11-09'],
       ['/zh/products/detail/copper-wire-annealing-line', '2026-11-14'],
     ]) {

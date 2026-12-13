@@ -78,6 +78,8 @@ export type NewsListCardItem = {
   // Standalone resources retain their existing public article URL.
   href?: string;
   listRecommendedPosition?: number;
+  // The graphic catalogue has its own order, independent of persistent card IDs.
+  infographicListOrder?: number;
   viewCount?: number;
   listTopic?: import('@/lib/news-decision-center').NewsDecisionTopicId;
   listFurnaces?: import('@/lib/news-decision-center').NewsFurnaceFilterId[];

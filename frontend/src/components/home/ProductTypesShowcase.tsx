@@ -13,9 +13,10 @@ import {
 } from 'react';
 import { HiArrowLeft, HiArrowRight, HiChevronDoubleRight } from 'react-icons/hi2';
 
+import { bindHomeFurnaceNotes } from './bindHomeFurnaceNotes';
 import { HomeFurnaceCard } from './HomeFurnaceCard';
 import { ProductionLineAnimationCard } from '@/components/products/ProductionLineAnimationCard';
-import { type HomeProductionLine, homeSingleFurnaces } from '@/lib/home-product-types';
+import { type HomeProductionLine, type HomeSingleFurnace, homeSingleFurnaces, chineseHomeFurnaceDescriptions, chineseHomeFurnaceNotes } from '@/lib/home-product-types';
 import { isProductionLineAnimationApproved } from '@/lib/production-line-animation-approval';
 
 import styles from './ProductTypesShowcase.module.css';
@@ -49,6 +50,12 @@ export function ProductTypesShowcase({ locale, lines }: { locale: 'zh' | 'en'; l
   const english = locale === 'en';
   const t = (zh: string, en: string) => english ? en : zh;
   const railRef = useRef<HTMLDivElement>(null);
+  const furnaceGridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const grid = furnaceGridRef.current;
+    if (grid && !english) return bindHomeFurnaceNotes(grid);
+  }, [english]);
+
   const dragStateRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
@@ -324,12 +331,25 @@ export function ProductTypesShowcase({ locale, lines }: { locale: 'zh' | 'en'; l
           {t('设备与典型流程图，具体工艺及配置按材料、产品要求和供货范围确认。', 'Equipment and process flow. Final configuration depends on the material, product requirements and agreed scope of supply.')}
         </p>
 
-        <div className={styles.furnaceGrid} role="group" aria-label={t('单炉产品类型', 'Individual furnace types')}>
+        <div ref={furnaceGridRef} className={styles.furnaceGrid} role="group" aria-label={t('单炉产品类型', 'Individual furnace types')}>
           {homeSingleFurnaces.map((item) => {
-            const homeItem = !english && item.id === 'shovel-furnace'
-              ? { ...item, description: '叉车炉又称铲齿炉，快速淬火配置也称叉车式快速淬火炉、叉车式淬火炉。铲齿取件，快速转运。' }
-              : item;
-            return <HomeFurnaceCard key={item.id} item={homeItem} locale={locale} />;
+            let homeItem: HomeSingleFurnace = item;
+            if (!english && item.id === 'shovel-furnace') {
+              homeItem = { ...item, description: '叉车炉又称铲齿炉，快速淬火配置也称叉车式快速淬火炉、叉车式淬火炉。铲齿取件，快速转运。' };
+            }
+            if (!english && item.id === 'mesh-belt-furnace') {
+              homeItem = { ...item, description: '多种零件的连续热处理，例如螺丝钉淬火或渗碳、曲轴淬火回火。' };
+            }
+            const description = !english && chineseHomeFurnaceDescriptions[item.id];
+            if (description) homeItem = { ...homeItem, description };
+            return (
+              <HomeFurnaceCard
+                key={item.id}
+                item={homeItem}
+                locale={locale}
+                note={english ? undefined : chineseHomeFurnaceNotes[item.id]}
+              />
+            );
           })}
         </div>
       </div>

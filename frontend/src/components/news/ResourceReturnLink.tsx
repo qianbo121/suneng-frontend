@@ -11,7 +11,7 @@ import {
   resourceDetailHref,
 } from '@/lib/news-list-navigation';
 import type { Locale } from '@/types/site';
-import type { NewsContentType } from '@/lib/news-content-type';
+import { newsFormatLabel, type NewsContentType } from '@/lib/news-content-type';
 import styles from './ResourceReturnLink.module.css';
 
 export function ResourceReturnLink({
@@ -76,13 +76,7 @@ export function ResourceDetailBreadcrumb({
       </ResourceReturnLink>
       <span aria-hidden="true">/</span>
       <span aria-current="page">
-        {contentType === 'infographic'
-          ? locale === 'en'
-            ? 'Infographics'
-            : '图文资料'
-          : locale === 'en'
-            ? 'Technical Articles'
-            : '技术文章'}
+        {newsFormatLabel(contentType, locale)}
       </span>
     </nav>
   );

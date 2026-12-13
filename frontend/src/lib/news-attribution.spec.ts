@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import DOMPurify from 'isomorphic-dompurify';
 import { NEWS_ATTRIBUTION } from './news-attribution';
-import { prepareNewsArticleHtml } from './sanitize';
+import { getEngineeringTeamAuthorName, getEngineeringTeamAuthorsJsonLd } from './seo/jsonld';
+import { prepareNewsArticleContent, prepareNewsArticleHtml } from './sanitize';
 import source from '../../tests/fixtures/news-source-references-41.json';
 
 const read = (html: string) => DOMPurify.sanitize(html, { RETURN_DOM: true }) as HTMLElement;
@@ -17,6 +18,55 @@ describe('public material bylines', () => {
     expect(root.querySelector('table')?.textContent).toBe('资料参数');
     expect(root.querySelector('img')?.getAttribute('src')).toBe('/test.png');
     expect(prepareNewsArticleHtml(output, { locale })).toBe(output);
+  });
+
+  it.each([
+    'chain-plates-pins-quench-temper-mesh-belt-supplier',
+    'circlips-retaining-rings-quench-temper-mesh-belt-supplier',
+    'forklift-quench-furnace-suppliers-water-entry-time',
+  ])('retains the signed Chinese header, footer paragraphs and coauthors for %s', (slug) => {
+    const signed = '江苏苏能工业炉有限公司&唐荔';
+    const sourceFooter = '<p>咨询电话：13052986814</p><p>邮箱：<a href="mailto:997518512@qq.com">997518512@qq.com</a></p><p>技术署名：江苏苏能工业炉有限公司&amp;唐荔</p>';
+    const root = read(prepareNewsArticleHtml(sourceFooter, { locale: 'zh', articleSlug: slug }));
+    expect(root.innerHTML).toBe(read(sourceFooter).innerHTML);
+    expect(getEngineeringTeamAuthorName('zh', slug)).toBe(signed);
+    expect(getEngineeringTeamAuthorsJsonLd('zh', slug).map((author) => author.name)).toEqual(['江苏苏能工业炉有限公司', '唐荔']);
+    expect(getEngineeringTeamAuthorName('en', slug)).toBe(NEWS_ATTRIBUTION);
+    expect(getEngineeringTeamAuthorName('zh', slug + '-other')).toBe(NEWS_ATTRIBUTION);
+    expect(read(prepareNewsArticleHtml(sourceFooter, { locale: 'zh', articleSlug: slug + '-other' })).textContent).toContain(NEWS_ATTRIBUTION);
+  });
+
+  it.each([
+    ['技术署名：江苏苏能工业炉有限公司&amp;唐荔', '江苏苏能工业炉有限公司&唐荔'],
+    ['邮箱：<a href="mailto:qa@example.com">qa@example.com</a><br>资料署名：<strong>陈工</strong>', '陈工'],
+    ['署名：苏能工业炉工程技术团队&amp;唐荔', NEWS_ATTRIBUTION],
+  ])('uses the saved credit on a new Chinese article with any URL', (line, author) => {
+    const html = '<p>正文</p><p>' + line + '</p><blockquote><p>技术署名：摘录</p></blockquote>';
+    const options = { articleSlug: 'new-arbitrary-path', articleId: 168, locale: 'zh' };
+    const result = prepareNewsArticleContent(html, options);
+    expect(result.byline).toBe(author);
+    expect(read(result.html).textContent).toContain(author);
+    expect(read(result.html).querySelector('blockquote')?.textContent).toBe('技术署名：摘录');
+    expect(prepareNewsArticleContent(result.html, options)).toEqual(result);
+    expect(getEngineeringTeamAuthorsJsonLd('zh', options.articleSlug, result.byline)
+      .map((entry) => entry.name).join('&')).toBe(author);
+  });
+
+  it.each(['<p>正文</p>', '<p>正文</p><p>技术署名：</p>'])('uses the default once for an unsigned new article', (html) => {
+    const options = { articleId: 168, locale: 'zh' };
+    const result = prepareNewsArticleContent(html, options);
+    expect(result.byline).toBe('江苏苏能工业炉有限公司&唐荔');
+    expect(read(result.html).textContent?.match(/技术署名：/g)).toHaveLength(1);
+    expect(prepareNewsArticleContent(result.html, options)).toEqual(result);
+  });
+
+  it('keeps an updated old Chinese article and a new English article on their existing rules', () => {
+    const body = '<p>技术署名：新存的署名</p>';
+    for (const [id, locale] of [[109, 'zh'], [168, 'en']] as const) {
+      const existing = prepareNewsArticleContent(body, { locale });
+      expect(prepareNewsArticleContent(body, { articleId: id, locale })).toEqual(existing);
+      expect(read(existing.html).textContent).toContain(NEWS_ATTRIBUTION);
+    }
   });
 
   it('handles old nested imported article footers', () => {

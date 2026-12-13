@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { PageLoadingBoundary } from './PageLoadingBoundary';
 import { APPROVED_GUIDE_PATHS, APPROVED_PROCUREMENT_PATHS, ENGLISH_EQUIPMENT_PROCUREMENT_PATH, isWithdrawnRequestPath } from '@/lib/publication-scope';
 import { PUBLIC_CASE_SLUGS, PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public-case-allowlist';
-import meshInfographics from '@/lib/seo/mesh-infographic-indexing.json';
+import { chineseOnlyInfographicSlugs } from '@/lib/news-content-type';
 
 const route = vi.hoisted(() => ({ pathname: '/zh/news' as string | null }));
 vi.mock('next/navigation', () => ({ usePathname: () => route.pathname }));
@@ -82,7 +82,7 @@ describe('plain news entry initial HTML', () => {
     expect(html).not.toContain('Shared pending');
   });
 
-  it.each([...meshInfographics.slugs.map((slug) => '/zh/infographics/' + slug),
+  it.each([...chineseOnlyInfographicSlugs.map((slug) => '/zh/infographics/' + slug),
     '/zh/infographics/bucket-teeth-liners-furnace-selection', '/en/infographics/bucket-teeth-liners-furnace-selection',
     '/zh/news-prerendered/infographics', '/en/news-prerendered/infographics'])(
     'makes the approved infographic content visible without executing scripts at %s', async (pathname) => {

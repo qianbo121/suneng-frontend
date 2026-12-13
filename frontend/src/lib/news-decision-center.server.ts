@@ -54,7 +54,7 @@ function prepareCards(locale: Locale): Promise<NewsListCardItem[]> {
 const getCachedCards = unstable_cache(
   prepareCards,
   [
-    'news-decision-center-cards-bilingual-v7-20261111',
+    'news-decision-center-cards-bilingual-v8-project-reports',
     process.env.API_BASE_URL_INTERNAL || process.env.NEXT_PUBLIC_API_URL || '',
   ],
   { revalidate: 300 },

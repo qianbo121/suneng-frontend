@@ -4,7 +4,7 @@ import { InfographicDetail } from '@/components/infographics/InfographicDetail';
 import { getInfographic } from '@/lib/infographics';
 import { bilingualInfographicSlugs } from '@/lib/news-content-type';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { isReleasedMeshInfographic } from '@/lib/seo/mesh-infographic-indexing';
+import { isIndexableChineseInfographic } from '@/lib/seo/mesh-infographic-indexing';
 import type { Locale } from '@/types/site';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -21,7 +21,7 @@ async function resolveResource(params: Props['params']) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { resource, locale } = await resolveResource(params);
   const bilingual = bilingualInfographicSlugs.includes(resource.slug);
-  if (bilingual || (locale === 'zh' && isReleasedMeshInfographic(resource.slug))) {
+  if (bilingual || (locale === 'zh' && isIndexableChineseInfographic(resource.slug))) {
     const path = '/infographics/' + resource.slug;
     return buildMetadata({
       title: resource.title,

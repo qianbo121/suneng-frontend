@@ -83,7 +83,7 @@ export function NewsSearchForm({
           placeholder={locale === 'en' ? 'Search resources' : '搜索设备、工艺或问题'}
         />
       </div>
-      {current.format === 'infographic' && (
+      {current.format && current.format !== 'article' && (
         <input type="hidden" name="format" value={current.format} />
       )}
       {current.topic !== 'all' && <input type="hidden" name="topic" value={current.topic} />}

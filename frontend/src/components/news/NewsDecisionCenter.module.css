@@ -575,3 +575,8 @@
 @media(max-width:1279px) { .scope { --news-sticky-top: 78px; } .listSidebar { top: 100px; max-height: calc(100dvh - 150px); } .contentGrid { grid-template-columns: 184px minmax(0,1fr); gap: 28px; } }
 @media(max-width:900px) { .contentGrid { grid-template-columns: 1fr; gap: 24px; } .listSidebar { position: static; max-height: none; overflow: visible; } .sidebarLabel,.sidebarHelp,.sidebarTools { display: none; } .topicNav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; } .topicLink { font-size: 14px; justify-content: center; text-align: center; padding: 6px; } }
 @media(max-width:700px) { .formatTabs { gap: 24px; margin-bottom: 20px; } .formatTab { font-size: 16px; } .listControls { flex-wrap: nowrap; } .filterSelect { min-width: 0; } }
+
+@media (max-width: 700px) {
+  .formatTabs:lang(en) { column-gap: clamp(8px, 2.4vw, 18px); flex-wrap: wrap; }
+  .formatTab:lang(en) { font-size: clamp(13px, 3.5vw, 16px); }
+}

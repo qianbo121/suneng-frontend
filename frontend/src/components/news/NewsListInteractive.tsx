@@ -22,6 +22,7 @@ import { NewsFilterSelect } from '@/components/news/NewsFilterSelect';
 import {
   buildNewsDecisionHref,
   NEWS_DECISION_TOPICS,
+  getNewsListHeading,
   NEWS_FURNACE_FILTERS,
 } from '@/lib/news-decision-center';
 import {
@@ -100,6 +101,7 @@ export function NewsListScope({
   className,
   children,
 }: NewsListScopeProps) {
+  const router = useRouter();
   const listPath = `/${locale}/news`;
   const [state, setState] = useState(initialState);
   const scrollAfterRender = useRef<'heading' | 'focus-heading' | null>(null);
@@ -126,6 +128,7 @@ export function NewsListScope({
       titleReady.current = true;
       return;
     }
+    if (state.format === 'project-report') return;
     document.title = hasNewsListFilters(state)
       ? filteredTitle
       : (pageTitles[view.page - 1] ?? filteredTitle);
@@ -146,6 +149,10 @@ export function NewsListScope({
 
   const navigate = (next: NewsListState) => {
     const href = buildNewsDecisionHref(listPath, next);
+    if (state.format === 'project-report' || next.format === 'project-report') {
+      router.push(href, { scroll: false });
+      return;
+    }
     if (`${window.location.pathname}${window.location.search}` !== href) {
       window.history.pushState(null, '', href);
     }
@@ -180,9 +187,10 @@ export function NewsListScope({
       return;
     }
 
-    // Stops next/link as well: it skips navigation for prevented clicks.
-    event.preventDefault();
     const next = parseNewsListState(url.searchParams, locale);
+    // Let Next update the canonical link and robots tag for the report section.
+    if (state.format === 'project-report' || next.format === 'project-report') return;
+    event.preventDefault();
     const href = buildNewsDecisionHref(listPath, next);
     if (`${window.location.pathname}${window.location.search}` !== href) {
       window.history.pushState(null, '', href);
@@ -271,13 +279,12 @@ export function NewsListFilterControls() {
 
 export function NewsListHeading() {
   const { locale, state, view, pageSize } = useNewsList();
-  const t = (text: string) => newsUiText(locale, text);
 
   return (
     <>
       <div className={styles.headingCopy}>
         <h2 id="news-list-title" className={styles.listTitle} tabIndex={-1}>
-          {t(NEWS_DECISION_TOPICS.find((item) => item.id === state.topic)?.label || '')}
+          {getNewsListHeading(locale, state.topic, state.format)}
         </h2>
         <NewsResultsSummary
           locale={locale}
@@ -372,6 +379,7 @@ export function NewsContentTabs({
   sort,
   format = 'article',
   disabled = false,
+  showProjectReports,
 }: {
   locale: Locale;
   query: string;
@@ -380,6 +388,7 @@ export function NewsContentTabs({
   sort: NewsListState['sort'];
   format?: NewsContentFormat;
   disabled?: boolean;
+  showProjectReports: boolean;
 }) {
   const live = useContext(NewsListContext);
   const current = live?.state ?? { topic, furnace, sort, format };
@@ -389,7 +398,7 @@ export function NewsContentTabs({
       aria-label={locale === 'en' ? 'Content type' : '内容类型'}
       inert={disabled || undefined}
     >
-      {NEWS_CONTENT_FORMATS.map((item) => (
+      {NEWS_CONTENT_FORMATS.filter((item) => item.id !== 'project-report' || showProjectReports).map((item) => (
         <Link
           key={item.id}
           prefetch={false}

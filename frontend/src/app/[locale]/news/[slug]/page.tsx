@@ -1,3 +1,4 @@
+import { newsTypeFromCategory } from '@/lib/news-content-type';
 import { Fragment } from 'react';
 import { getNewsSummary } from '@/lib/news-summary';
 import { getNewsSeoTitle } from '@/lib/news-seo-title';
@@ -23,7 +24,7 @@ import {
   formatNewsDisplayDate,
   mapNewsCard,
   getNewsDetailPageData,
-  normalizeNewsHtml,
+  getNewsArticleContent,
   resolveNewsImage,
 } from '@/lib/news';
 import { getNewsContentModifiedTime } from '@/lib/news-dates';
@@ -152,11 +153,13 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const image = resolveNewsImage(article, {
     locale: currentLocale,
   });
-  const html = normalizeNewsHtml(currentLocale, article, { coverImage: image });
+  const { html, byline } = getNewsArticleContent(currentLocale, article, { coverImage: image });
   const newsLabel = NEWS_LABEL[currentLocale];
   const contentId = `news-body-${article.id}`;
   const modifiedTime = getNewsContentModifiedTime(article, currentLocale);
-  const relatedLinks = getNewsRelatedLinks(article, currentLocale, html);
+  const contentType = newsTypeFromCategory(article.category?.slug);
+  // Reports link to the product or case chosen for this specific project in their body.
+  const relatedLinks = contentType === 'project-report' ? [] : getNewsRelatedLinks(article, currentLocale, html);
   // Read the complete published collection so relevant older articles are eligible.
   const newsListResult = await getNewsDecisionCenterData(currentLocale);
   const recommendationCandidates =
@@ -207,6 +210,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               datePublished: article.publishDate,
               dateModified: modifiedTime || article.publishDate,
               author: 'engineering-team',
+              byline,
             },
             currentLocale,
           ),
@@ -219,7 +223,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
       />
 
       <div className={styles.breadcrumb}>
-        <ResourceDetailBreadcrumb locale={currentLocale} contentType="article" />
+        <ResourceDetailBreadcrumb locale={currentLocale} contentType={contentType} />
       </div>
 
       <div className={styles.main}>
@@ -231,15 +235,17 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               <h1 id="news-detail-title" className={styles.title}>
                 {title}
               </h1>
-              <div className={styles.meta}>
-                <span className={styles.metaDate}>
-                  {currentLocale === 'en' ? 'Published' : '发布于'}
-                  <time dateTime={article.publishDate}>
-                    {formatNewsDisplayDate(article.publishDate)}
-                  </time>
-                </span>
-                <span translate="no">{getEngineeringTeamAuthorName()}</span>
-              </div>
+              {article.publishDate && (
+                <div className={styles.meta}>
+                  <span className={styles.metaDate}>
+                    {currentLocale === 'en' ? 'Published' : '发布于'}
+                    <time dateTime={article.publishDate}>
+                      {formatNewsDisplayDate(article.publishDate)}
+                    </time>
+                  </span>
+                  <span translate="no">{byline ?? getEngineeringTeamAuthorName(currentLocale, slug)}</span>
+                </div>
+              )}
             </header>
 
             <NewsArticleToc

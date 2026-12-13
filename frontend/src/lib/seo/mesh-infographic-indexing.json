@@ -19,6 +19,11 @@
     "steering-arm-normalizing-quenching-shared-furnace",
     "aluminum-liner-solution-furnace-basket-load"
   ],
+  "supplierSelectionSlugs": [
+    "circlip-retaining-ring-mesh-belt-selection",
+    "forklift-quench-water-entry-timing",
+    "chain-plates-pins-mesh-belt-selection"
+  ],
   "articleSlugs": [
     "long-bar-fork-furnace-quench-transfer-time",
     "copper-wire-annealing-four-chambers-one-charging-car"

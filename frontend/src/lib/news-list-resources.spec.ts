@@ -42,12 +42,13 @@ describe('standalone procurement resource in the normal news list', () => {
     expect(cards).toHaveLength(news.length + 1 + infographicResources.length);
     expect(includeInfographicNewsResources(cards, 'zh')).toHaveLength(cards.length);
     const english = includeInfographicNewsResources(includeStandaloneNewsResources(news, 'en'), 'en');
-    expect(english).toHaveLength(news.length + 5);
+    expect(english).toHaveLength(news.length + 7);
     expect(english.find((item) => item.slug === PROCUREMENT_RESOURCE_SLUG)!.title.en).toContain('furnace procurement');
     expect(getNewsListCardHref(english.find((item) => item.slug === PROCUREMENT_RESOURCE_SLUG)!, 'en')).toBe(PROCUREMENT_RESOURCE_HREF.replace('/zh/', '/en/'));
     expect(english.filter((item) => item.contentType === 'infographic').map((item) => item.slug)).toEqual([
       'crankshaft-mesh-belt-purchasing-checklist', 'aluminum-solution-quench-transfer-checklist',
       'bearing-ring-mesh-belt-supplier-checklist', 'bucket-teeth-liners-furnace-selection',
+      'aluminum-cylinder-drop-bottom-quench-water-entry', 'wound-cylinder-curing-batch-or-continuous',
     ]);
     expect(resource.date).toBe('');
     expect(resource.updatedAt).toBeUndefined();

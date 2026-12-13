@@ -47,6 +47,11 @@ export function BeltAgreementTable({ fasteners = false }: { fasteners?: boolean 
         </table>
       </div>
       <p className={styles.note}>{data.note}{!fasteners && ' “—”表示该配置的处理对象未在此列明。'}</p>
+      {!fasteners && (
+        <a className={styles.projectEntry} href="/downloads/mesh-belt-model-workpieces-20261206.csv" download>
+          下载网带炉型号与工件对照表（CSV，2026 年 12 月 6 日版）
+        </a>
+      )}
       {fasteners && showCase && <Link href={FASTENER_CASE_PATH} prefetch={false} className={styles.projectEntry}>
         <span>{FASTENER_CASE_TITLE}</span><FiArrowRight aria-hidden="true" />
       </Link>}

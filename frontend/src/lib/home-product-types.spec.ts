@@ -2,7 +2,12 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { homeProductionLines, homeSingleFurnaces } from './home-product-types';
+import {
+  chineseHomeFurnaceDescriptions,
+  homeProductionLines,
+  chineseHomeFurnaceNotes,
+  homeSingleFurnaces,
+} from './home-product-types';
 import { productCenterProductionLines } from './products-landing-data';
 
 describe('homepage product types data', () => {
@@ -36,6 +41,14 @@ describe('homepage product types data', () => {
       expect(item.typicalTemperature).toBeGreaterThan(item.minimumTemperature);
       expect(item.typicalTemperature).toBeLessThanOrEqual(item.maximumTemperature);
     }
+  });
+
+  it('keeps the short roller card and full explanation on the Chinese homepage', () => {
+    expect(chineseHomeFurnaceDescriptions['roller-hearth-furnace']).toBe('辊棒炉 · 连续输送');
+    expect(Object.keys(chineseHomeFurnaceNotes).sort()).toEqual(homeSingleFurnaces.map(item => item.id).sort());
+    expect(chineseHomeFurnaceNotes['roller-hearth-furnace']).toBe(
+      '辊底炉即辊底式热处理炉，也称辊棒炉。板材、棒材或管材在炉辊上放稳后，由炉辊连续送过各温区。根据材料和冷却方式，可做退火、正火、回火或固溶。',
+    );
   });
 
   it('keeps the approved single-furnace order and wording', () => {

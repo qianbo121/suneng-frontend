@@ -1,3 +1,4 @@
+import { isTechnicalArticleCard } from '@/lib/news-content-type';
 import { isWithdrawnRequestPath, routablePathname, withdrawnPageLocale } from '@/lib/publication-scope';
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
@@ -171,7 +172,7 @@ export default async function middleware(request: NextRequest) {
   const listStatus = await getNewsListStatus(request.nextUrl, async (locale) => {
     const { getNewsDecisionCenterCards } = await import('@/lib/news-decision-center.server');
     const cards = await getNewsDecisionCenterCards(locale);
-    return Math.max(1, Math.ceil(cards.filter((item) => item.contentType !== 'infographic').length / NEWS_PAGE_SIZE));
+    return Math.max(1, Math.ceil(cards.filter(isTechnicalArticleCard).length / NEWS_PAGE_SIZE));
   });
   if (listStatus) {
     return new NextResponse(newsListStatusHtml(pathname.startsWith('/en/') ? 'en' : 'zh', listStatus), {

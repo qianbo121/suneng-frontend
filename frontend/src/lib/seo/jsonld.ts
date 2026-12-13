@@ -1,5 +1,5 @@
 import { translateLineValue } from '@/lib/production-line-content-en';
-import { NEWS_ATTRIBUTION } from '@/lib/news-attribution';
+import { COMPANY_NEWS_BYLINE, getReviewedChineseByline, NEWS_ATTRIBUTION } from '@/lib/news-attribution';
 import { homeSingleFurnaces } from '@/lib/home-product-types';
 import { continuousFurnaceCards, periodicFurnaceCards, getProductListProductionLines } from '@/lib/products-landing-data';
 import {
@@ -43,6 +43,7 @@ export type ArticleJsonLdInput = {
   datePublished: string;
   dateModified?: string;
   author?: 'engineering-team';
+  byline?: string;
   reviewedByTechnicalEngineer?: boolean;
   reviewerName?: TechnicalReviewerName;
 };
@@ -89,12 +90,21 @@ function schemaLanguage(locale: Locale) {
   return isEnglishLocale(locale) ? 'en-US' : 'zh-CN';
 }
 
-export function getEngineeringTeamAuthorName() {
-  return NEWS_ATTRIBUTION;
+export function getEngineeringTeamAuthorName(locale?: Locale, slug?: string) {
+  return getReviewedChineseByline(locale, slug) ?? NEWS_ATTRIBUTION;
 }
 
 /** Keep approved case and news coauthors aligned without changing source records. */
-export function getEngineeringTeamAuthorsJsonLd(locale: Locale = 'zh') {
+export function getEngineeringTeamAuthorsJsonLd(locale: Locale = 'zh', slug?: string, savedByline?: string) {
+  const byline = locale === 'zh' ? savedByline ?? getReviewedChineseByline(locale, slug) : undefined;
+  if (byline === COMPANY_NEWS_BYLINE) {
+    return [
+      { '@type': 'Organization', '@id': LOCAL_BUSINESS_ID, name: COMPANY_NAME },
+      { '@type': 'Person', name: '唐荔' },
+    ];
+  }
+  // Preserve other credits as written; their affiliation may differ.
+  if (byline && byline !== NEWS_ATTRIBUTION) return [{ name: byline }];
   return [{
     '@type': 'Organization',
     '@id': `${LOCAL_BUSINESS_URL}#engineering-team`,
@@ -477,7 +487,7 @@ export function getArticleJsonLd(article: ArticleJsonLdInput, locale: Locale = '
     datePublished: article.datePublished,
     dateModified,
     author: article.author === 'engineering-team'
-      ? getEngineeringTeamAuthorsJsonLd(locale)
+      ? getEngineeringTeamAuthorsJsonLd(locale, article.slug, article.byline)
       : { '@id': LOCAL_BUSINESS_ID },
     reviewedBy: article.reviewerName
       ? getTechnicalReviewerJsonLd(article.reviewerName)

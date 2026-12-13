@@ -26,6 +26,18 @@ describe('Chinese cylinder article and equipment links', () => {
     },
   );
 
+  it('keeps the existing absolute product link in the published Chinese article', () => {
+    const href = `https://www.jssngyl.cn${productHref}`;
+    const body = `<p><a href="${href}">查看固化线适用瓶型</a></p>`;
+    const options = { articleSlug: slug, articleId: 109, locale: 'zh' as const };
+    const html = prepareNewsArticleHtml(body, options);
+    const links = parse(html).querySelectorAll(`a[href="${href}"], a[href="${productHref}"]`);
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toBe(href);
+    expect(links[0].textContent).toBe('查看固化线适用瓶型');
+    expect(prepareNewsArticleHtml(html, options)).toBe(html);
+  });
+
   it('leaves English content and other Chinese articles alone', () => {
     const body = '<p>Article copy.</p>';
     expect(prepareNewsArticleHtml(body, { articleSlug: slug, locale: 'en' })).toBe(body);

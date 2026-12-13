@@ -19,6 +19,11 @@ export const newsListPrerenderRewrites = [
   },
   {
     source: '/:locale(zh|en)/news',
+    has: [{ type: 'query', key: 'format', value: 'project-report' }],
+    destination: '/:locale/news-prerendered/project-reports',
+  },
+  {
+    source: '/:locale(zh|en)/news',
     has: [{ type: 'query', key: 'page', value: '(?<page>[1-9]\\d?|1\\d\\d|200)' }],
     missing: newsListFilterParams,
     destination: '/:locale/news-prerendered/:page',

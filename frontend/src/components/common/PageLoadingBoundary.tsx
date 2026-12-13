@@ -4,14 +4,13 @@ import { Suspense, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
 import { LoadingFeedback } from '@/components/common/LoadingFeedback';
-import { bilingualInfographicSlugs } from '@/lib/news-content-type';
-import meshInfographics from '@/lib/seo/mesh-infographic-indexing.json';
+import { bilingualInfographicSlugs, chineseOnlyInfographicSlugs } from '@/lib/news-content-type';
 import { PUBLIC_CASE_SLUGS, PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public-case-allowlist';
 import { APPROVED_GUIDE_PATHS, APPROVED_PROCUREMENT_PATHS, ENGLISH_EQUIPMENT_PROCUREMENT_PATH } from '@/lib/publication-scope';
 import type { Locale } from '@/types/site';
 
 const readableInfographics = new Set([
-  ...meshInfographics.slugs.map((slug) => '/zh/infographics/' + slug),
+  ...chineseOnlyInfographicSlugs.map((slug) => '/zh/infographics/' + slug),
   ...bilingualInfographicSlugs.flatMap((slug) => ['/zh/infographics/' + slug, '/en/infographics/' + slug]),
 ]);
 

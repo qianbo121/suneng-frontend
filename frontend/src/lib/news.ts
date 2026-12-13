@@ -1,3 +1,4 @@
+import { newsTypeFromCategory } from './news-content-type';
 import { cache } from 'react';
 import { reviewedNewsImage } from './news-display-revisions';
 import {
@@ -13,7 +14,7 @@ import { toAssetUrl } from '@/lib/api/client';
 import { compactText } from '@/lib/seo';
 import { absoluteUrl, buildMetadata } from '@/lib/seo/metadata';
 import { filterCanonicalNewsItems, hasPublishableEnglishNews } from '@/lib/news-routing';
-import { prepareNewsArticleHtml } from '@/lib/sanitize';
+import { prepareNewsArticleContent } from '@/lib/sanitize';
 import { newsSearchText } from '@/lib/news-search-text';
 import { getNewsSummary } from '@/lib/news-summary';
 import { localizeText } from '@/lib/utils';
@@ -42,18 +43,17 @@ function normalizeNewsImageSource(src?: string | null) {
 
 export function resolveNewsImage(
   item?:
-    | (Pick<NewsApiItem, 'coverImage' | 'ogImage' | 'englishCoverImage'> & Partial<Pick<NewsApiItem, 'slug'>>)
+    | (Pick<NewsApiItem, 'coverImage' | 'ogImage' | 'englishCoverImage'> & Partial<Pick<NewsApiItem, 'slug' | 'category'>>)
     | null,
   options?: { preferFallback?: boolean; locale?: Locale },
 ) {
-  const image = normalizeNewsImageSource(
-    (options?.locale === 'en' && (item?.englishCoverImage || getReviewedEnglishNewsCover(item?.slug, item?.coverImage))) ||
-      item?.coverImage ||
-      item?.ogImage,
-  );
+  const isReport = newsTypeFromCategory(item?.category?.slug) === 'project-report';
+  const englishImage = options?.locale === 'en' &&
+    (item?.englishCoverImage || (!isReport && getReviewedEnglishNewsCover(item?.slug, item?.coverImage)));
+  const image = normalizeNewsImageSource(englishImage || item?.coverImage || (!isReport ? item?.ogImage : undefined));
 
-  if (options?.preferFallback || !image || isPlaceholderImage(image)) {
-    return NEWS_FALLBACK_IMAGE;
+  if (options?.preferFallback || !image || isPlaceholderImage(image) || image === NEWS_FALLBACK_IMAGE) {
+    return isReport ? '' : NEWS_FALLBACK_IMAGE;
   }
 
   return reviewedNewsImage(image);
@@ -84,6 +84,7 @@ export function mapNewsCard(locale: Locale, item: NewsApiItem): NewsListCardItem
 
   return {
     id: item.id,
+    ...(item.category?.slug === 'project-report' ? { contentType: 'project-report' as const } : {}),
     slug: item.slug,
     image: resolveNewsImage(item, { locale }),
     title: {
@@ -111,12 +112,21 @@ export function normalizeNewsHtml(
   item: NewsApiItem,
   options?: { coverImage?: string | null },
 ) {
+  return getNewsArticleContent(locale, item, options).html;
+}
+
+export function getNewsArticleContent(
+  locale: Locale,
+  item: NewsApiItem,
+  options?: { coverImage?: string | null },
+) {
   const content = localizeText(locale, item.contentZh, item.contentEn);
   const localized = locale === 'en' ? localizeEnglishNewsPresentation(content, item.slug) : content;
-  return prepareNewsArticleHtml(applyReviewedNewsSourcePresentation(locale, item.slug, localized), {
+  return prepareNewsArticleContent(applyReviewedNewsSourcePresentation(locale, item.slug, localized), {
     coverImage: options?.coverImage,
     stackSimpleTables: locale === 'en',
     articleSlug: item.slug,
+    articleId: item.id,
     locale,
   });
 }

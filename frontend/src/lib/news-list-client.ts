@@ -49,7 +49,7 @@ export function isSameNewsListState(left: NewsListState, right: NewsListState) {
 }
 
 export function hasNewsListFilters(state: NewsListState) {
-  return state.format === 'infographic' || state.topic !== 'all' || state.furnace !== 'all' || state.sort !== DEFAULT_NEWS_SORT;
+  return (state.format ?? 'article') !== 'article' || state.topic !== 'all' || state.furnace !== 'all' || state.sort !== DEFAULT_NEWS_SORT;
 }
 
 // Mirrors the server page: an out-of-range page shows the last page.
@@ -75,6 +75,7 @@ export function toNewsListLiteCards(items: NewsListCardItem[], locale: Locale): 
       ...(item.listRecommendedPosition !== undefined
         ? { listRecommendedPosition: item.listRecommendedPosition }
         : {}),
+      ...(item.infographicListOrder !== undefined ? { infographicListOrder: item.infographicListOrder } : {}),
       image: item.image,
       title: { zh: locale === 'zh' ? item.title.zh : '', en: locale === 'en' ? item.title.en : '' },
       summary: {
