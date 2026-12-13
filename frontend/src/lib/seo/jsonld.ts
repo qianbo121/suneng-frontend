@@ -90,12 +90,27 @@ function schemaLanguage(locale: Locale) {
   return isEnglishLocale(locale) ? 'en-US' : 'zh-CN';
 }
 
+function getReviewedEnglishNewsCompany(locale?: Locale, slug?: string) {
+  if (locale === 'en' && slug === 'kfm-phase-ii-bogie-hearth-furnace-installation') {
+    return 'Jiangsu Suneng Industrial Furnace Co., Ltd.';
+  }
+}
+
 export function getEngineeringTeamAuthorName(locale?: Locale, slug?: string) {
+  const company = getReviewedEnglishNewsCompany(locale, slug);
+  if (company) return `${company} & Tang Li`;
   return getReviewedChineseByline(locale, slug) ?? NEWS_ATTRIBUTION;
 }
 
 /** Keep approved case and news coauthors aligned without changing source records. */
 export function getEngineeringTeamAuthorsJsonLd(locale: Locale = 'zh', slug?: string, savedByline?: string) {
+  const company = getReviewedEnglishNewsCompany(locale, slug);
+  if (company) {
+    return [
+      { '@type': 'Organization', '@id': LOCAL_BUSINESS_ID, name: company },
+      { '@type': 'Person', name: 'Tang Li' },
+    ];
+  }
   const byline = locale === 'zh' ? savedByline ?? getReviewedChineseByline(locale, slug) : undefined;
   if (byline === COMPANY_NEWS_BYLINE) {
     return [

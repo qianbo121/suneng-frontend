@@ -20,6 +20,18 @@ describe('public material bylines', () => {
     expect(prepareNewsArticleHtml(output, { locale })).toBe(output);
   });
 
+  it('uses the reviewed company and Tang Li for the public English KFM report', () => {
+    const slug = 'kfm-phase-ii-bogie-hearth-furnace-installation';
+    const company = 'Jiangsu Suneng Industrial Furnace Co., Ltd.';
+    expect(getEngineeringTeamAuthorName('en', slug)).toBe(company + ' & Tang Li');
+    expect(getEngineeringTeamAuthorsJsonLd('en', slug)).toEqual([
+      expect.objectContaining({ '@type': 'Organization', name: company }),
+      { '@type': 'Person', name: 'Tang Li' },
+    ]);
+    expect(getEngineeringTeamAuthorName('en', slug + '-other')).toBe(NEWS_ATTRIBUTION);
+    expect(getEngineeringTeamAuthorName('zh', slug)).toBe(NEWS_ATTRIBUTION);
+  });
+
   it.each([
     'chain-plates-pins-quench-temper-mesh-belt-supplier',
     'circlips-retaining-rings-quench-temper-mesh-belt-supplier',
