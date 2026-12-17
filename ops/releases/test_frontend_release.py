@@ -1478,6 +1478,97 @@ class BackendOnlyReleaseTest(unittest.TestCase):
                 else:
                     self.assertEqual(after, receipt)
 
+    def test_news_dates_require_explicit_current_image_and_verified_backup(self):
+        with patch.dict(RECEIPT['images'], backend=r.PRE_DATES_IMAGE):
+            manifest = {**self.manifest(), 'backendMigration': r.NEWS_DATES}
+            self.assertEqual(r.validate_manifest(manifest), manifest)
+            for change in [{'backendMigration': True}, {'backendOnly': False},
+                           {'backend': {**manifest['backend'], 'expectedCurrentImage': OLD}},
+                           {'backend': {**manifest['backend'], 'image': r.PRE_DATES_IMAGE}}]:
+                with self.assertRaises(ValueError):
+                    r.validate_manifest({**manifest, **change})
+            with tempfile.TemporaryDirectory() as tmp:
+                release = self.fixture(tmp)
+                release.manifest = manifest
+                with self.assertRaises(RuntimeError):
+                    release.execute(True, 'rollback')
+                with self.assertRaises(RuntimeError):
+                    release.backend_check(migrate=True)
+                pre = dict(passed=True, newsDates='pending', pendingMigrationCount=2, aggregateAvailable=None)
+                with patch.object(r, 'run', return_value=json.dumps(pre)) as run:
+                    release.backend_check()
+                    cmd = run.call_args.args[0]
+                    self.assertIn('RELEASE_NEWS_DATES=1', cmd)
+                    self.assertIn('RELEASE_APPLY_INDEX=0', cmd)
+                    release.migration_backup_verified = True
+                    with self.assertRaises(RuntimeError):
+                        release.backend_check(migrate=True)
+                    run.return_value = json.dumps(dict(pre, newsDates='verified', aggregateAvailable=True))
+                    release.backend_check(migrate=True)
+                    cmd = run.call_args.args[0]
+                    self.assertIn('RELEASE_BACKUP_VERIFIED=1', cmd)
+                    self.assertIn('RELEASE_APPLY_INDEX=1', cmd)
+                    with self.assertRaises(RuntimeError):
+                        release.backend_check(recovery=True)
+
+    def test_news_dates_apply_checks_old_process_and_recovers_only_the_backend(self):
+        for fail in ['backup', 'public', None]:
+            with self.subTest(fail=fail), tempfile.TemporaryDirectory() as tmp, \
+                    patch.dict(RECEIPT['images'], backend=r.PRE_DATES_IMAGE):
+                release = self.fixture(tmp)
+                release.manifest['backendMigration'] = r.NEWS_DATES
+                events = []
+                state = dict(RECEIPT['images'])
+
+                def current(names):
+                    result = rows()
+                    for item in result:
+                        name = item['Name'].removeprefix('/corp-site-')
+                        if name in state:
+                            item.update(Image=state[name], Id=name + state[name])
+                    return [row for row in result if row['Name'].removeprefix('/corp-site-') in names]
+
+                def replace(override=None):
+                    self.assertEqual(release.components, ['backend'])
+                    events.append('restore' if override else 'switch')
+                    state['backend'] = r.PRE_DATES_IMAGE if override else OTHER
+
+                def check(migrate=False, running=False):
+                    if migrate:
+                        self.assertTrue(release.migration_backup_verified)
+                    events.append(('old' if state['backend'] == r.PRE_DATES_IMAGE else 'new') if running
+                                  else 'apply' if migrate else 'preflight')
+                    return dict(passed=True, pendingMigrationCount=0 if running else 2,
+                                aggregateAvailable=running or migrate)
+
+                def backup():
+                    events.append('backup')
+                    return {'verified': fail != 'backup'}
+
+                def public(*args):
+                    if fail == 'public' and state['backend'] == OTHER:
+                        raise RuntimeError('public route failed')
+                    return []
+
+                with patch.object(r, 'inspect', side_effect=current), patch.object(r, 'run', side_effect=self.image), \
+                     patch.object(r, 'probe', return_value=GOOD), patch.object(r, 'public_probe', side_effect=public), \
+                     patch.object(release, 'backend_check', side_effect=check), \
+                     patch.object(release, 'replace_frontend', side_effect=replace), \
+                     patch.object(release, 'verify_backup', side_effect=backup):
+                    if fail:
+                        with self.assertRaises(RuntimeError):
+                            release.execute(True)
+                    else:
+                        release.execute(True)
+                expected = ['preflight', 'backup']
+                if fail != 'backup':
+                    expected.extend(['apply', 'old', 'switch', 'new'])
+                if fail == 'public':
+                    expected.extend(['restore', 'old'])
+                self.assertEqual(events, expected)
+                self.assertEqual(state['backend'], r.PRE_DATES_IMAGE if fail else OTHER)
+                self.assertFalse(release.pending_path.exists())
+
     def test_pending_or_deferred_preflight_never_enters_migration_or_switch(self):
         for report in [{'passed': True, 'pendingMigrationCount': 1, 'aggregateAvailable': None},
                        {'passed': True, 'aggregateAvailable': True},

@@ -127,6 +127,10 @@ def atomic_json(path, data):
     temporary.replace(path)
 
 
+NEWS_DATES = '20261213063000_preserve_english_news_dates'
+PRE_DATES_IMAGE = 'sha256:1249a3718fcf129c8344f6c25aba74eec120e2821e15cfe223c4fc80bb6e584b'
+
+
 def validate_manifest(value):
     if 'htmlCachePolicy' in value and value['htmlCachePolicy'] != 'no-store':
         raise ValueError('Unknown public HTML cache policy')
@@ -177,6 +181,11 @@ def validate_manifest(value):
             raise ValueError('Backend release requires exact image, previous image and archive hash')
         if value.get('sourceIdentity') != 'git-commit' or not all(IMAGE.fullmatch(backend[k]) for k in ['image', 'expectedCurrentImage']) or not DIGEST.fullmatch(backend['archiveSha256']):
             raise ValueError('Backend must share the reviewed Git source and use immutable images')
+    if 'backendMigration' in value:
+        if (not backend_only or value['backendMigration'] != NEWS_DATES or
+                value['backend']['expectedCurrentImage'] != PRE_DATES_IMAGE or
+                value['backend']['image'] == PRE_DATES_IMAGE):
+            raise ValueError('News dates require the reviewed backend-only upgrade')
     if 'admin' in value:
         admin = value['admin']
         if not isinstance(admin, dict) or set(admin) != {'image', 'expectedCurrentImage', 'archiveSha256'}:
@@ -622,7 +631,10 @@ class Release:
             retained.finish()
 
     def backend_check(self, migrate=False, running=False, recovery=False):
-        readonly = self.backend_only or recovery
+        dates = self.manifest.get('backendMigration') == NEWS_DATES and not (running or recovery)
+        readonly = (self.backend_only and not dates) or recovery
+        if dates and migrate and not self.migration_backup_verified:
+            raise RuntimeError('Verified backup required for news dates')
         if readonly and migrate:
             raise RuntimeError('Backend-only releases cannot apply migrations')
         script = Path(__file__).with_name('check-backend.cjs').read_text()
@@ -639,12 +651,16 @@ class Release:
         else:
             # Run only a bounded read/check command. Never start the inquiry notification worker twice.
             command = self.compose() + ['run', '--rm', '--no-deps', '--pull', 'never',
+                       '-e', 'RELEASE_NEWS_DATES=' + ('1' if dates else '0'),
                        '-e', 'RELEASE_APPLY_INDEX=' + ('1' if migrate else '0'),
                        '-e', 'RELEASE_NO_MIGRATIONS=' + ('1' if readonly else '0'),
                        '-e', 'RELEASE_BACKUP_VERIFIED=' + ('1' if migrate and self.migration_backup_verified else '0'),
                        '-e', 'RELEASE_VERIFIED_BACKEND_IMAGE=' + self.target['backend'],
                        '--entrypoint', 'node', 'backend', '-e', script]
         report = json.loads(run(command, env=self.env, timeout=180))
+        if dates and (report.get('pendingMigrationCount') != 2 or
+                      report.get('newsDates') != ('verified' if migrate else 'pending')):
+            raise RuntimeError('Unverified news migration pair')
         if readonly and report.get('pendingMigrationCount') != 0:
             raise RuntimeError('Backend-only releases require zero pending migrations')
         if report.get('passed') is not True or ((migrate or running or readonly) and report.get('aggregateAvailable') is not True):
@@ -695,6 +711,9 @@ class Release:
             guard.check(stage, receipt, pending)
 
     def execute(self, apply=False, kind='deploy'):
+        dates = self.manifest.get('backendMigration') == NEWS_DATES
+        if dates and kind != 'deploy':
+            raise RuntimeError('Rollback never migrates news dates')
         if self.manifest.get('legacyEncodedPaths') and kind != 'rollback':
             raise RuntimeError('Encoded-path probes may be skipped only for an owner-approved rollback')
         if self.pending_path.exists() or self.pending_path.is_symlink():
@@ -722,7 +741,7 @@ class Release:
             if backend_image['Id'] != self.target['backend'] or (backend_image.get('Config', {}).get('Labels') or {}).get('org.opencontainers.image.revision') != self.manifest['sourceCommit']:
                 raise RuntimeError('Backend image was not built from the same reviewed source')
             backend_preflight = self.backend_check()
-            if self.backend_only and (backend_preflight.get('pendingMigrationCount') != 0 or
+            if self.backend_only and not dates and (backend_preflight.get('pendingMigrationCount') != 0 or
                                       backend_preflight.get('aggregateAvailable') is not True):
                 raise RuntimeError('Backend-only releases require a verified unchanged schema')
         admin_candidate = None
@@ -819,8 +838,12 @@ class Release:
         atomic_json(self.pending_path, pending)
         try:
             self.check_phase_protection('switch-start', pending=pending)
-            if self.backend_only:
-                # Recheck immediately before the switch; no migration command is ever permitted.
+            if dates:
+                result['backendMigration'] = self.backend_check(migrate=True)
+                # The original process must still read the extended schema before traffic moves.
+                result['backendBeforeSwitch'] = self.backend_check(running=True)
+            elif self.backend_only:
+                # Ordinary backend-only deployments remain strictly read-only.
                 result['backendBeforeSwitch'] = self.backend_check()
             elif 'backend' in self.manifest:
                 result['backendMigration'] = self.backend_check(migrate=True)
