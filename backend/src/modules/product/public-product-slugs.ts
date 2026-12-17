@@ -1,0 +1,27 @@
+// Only dedicated site pages are public. The two deployments are independent;
+// public-product-slugs.spec.ts checks the corresponding frontend catalogue.
+export const PUBLIC_PRODUCT_SLUGS: ReadonlySet<string> = new Set([
+  'annealing-solution-line',
+  'bell-furnace',
+  'box-furnace',
+  'copper-wire-annealing-line',
+  'elevator-hearth-furnace',
+  'gas-nitriding-furnace',
+  'mesh-belt-furnace',
+  'pit-furnace',
+  'pusher-furnace',
+  'roller-hearth-furnace',
+  'roller-mesh-belt-line',
+  'rotary-hearth-furnace',
+  'shovel-furnace',
+  'trolley-furnace',
+  'walking-beam-furnace',
+  'aluminum-forging-heating-line',
+  'aluminum-solution-aging-line',
+  'cylinder-curing-line',
+  'fastener-quench-temper-line',
+  'forging-waste-heat-qt-line',
+  'mesh-belt-carbonitriding-line',
+  'multi-furnace-quench-cell',
+  'track-shoe-press-quench-line',
+]);

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, PublishStatus } from '@prisma/client';
 
 import { buildAdminListQuery } from '@/common/utils/admin-query';
@@ -8,6 +8,12 @@ import { CreateProductDto } from '@/modules/product/dto/create-product.dto';
 import { ProductListQueryDto } from '@/modules/product/dto/product-list-query.dto';
 import { UpdateProductDto } from '@/modules/product/dto/update-product.dto';
 import { PrismaService } from '@/prisma/prisma.service';
+import { PUBLIC_PRODUCT_SLUGS } from './public-product-slugs';
+
+const publicProductFilter = {
+  status: PublishStatus.published,
+  slug: { in: [...PUBLIC_PRODUCT_SLUGS] },
+} satisfies Prisma.ProductWhereInput;
 
 @Injectable()
 export class ProductService {
@@ -16,7 +22,7 @@ export class ProductService {
   async getPublicList(query: ProductListQueryDto) {
     const { page, pageSize, skip, take } = buildPagination(query);
     const where: Prisma.ProductWhereInput = {
-      status: PublishStatus.published,
+      ...publicProductFilter,
       ...(query.categoryId ? { categoryId: query.categoryId } : {}),
     };
     const [items, total] = await this.prisma.$transaction([
@@ -34,13 +40,14 @@ export class ProductService {
 
   getHotList() {
     return this.prisma.product.findMany({
-      where: { status: PublishStatus.published, isHot: true },
+      where: { ...publicProductFilter, isHot: true },
       orderBy: [{ sortOrder: 'asc' }, { id: 'desc' }],
       include: { category: true },
     });
   }
 
   async getPublicDetail(slug: string) {
+    if (!PUBLIC_PRODUCT_SLUGS.has(slug)) throw new NotFoundException('Product not found');
     const record = await this.prisma.product.findFirst({
       where: { slug, status: PublishStatus.published },
       include: { category: true },
@@ -91,6 +98,7 @@ export class ProductService {
   async create(dto: CreateProductDto) {
     const slug = await this.ensureUniqueSlug(dto.slug || dto.nameEn || dto.nameZh, 'product');
     const data: Prisma.ProductUncheckedCreateInput = {
+      status: PublishStatus.draft,
       categoryId: dto.categoryId,
       nameZh: dto.nameZh,
       nameEn: dto.nameEn,
@@ -121,14 +129,8 @@ export class ProductService {
 
   async update(id: number, dto: UpdateProductDto) {
     const record = await this.findOne(id);
-    const slug =
-      dto.slug || dto.nameEn || dto.nameZh
-        ? await this.ensureUniqueSlug(
-            dto.slug || dto.nameEn || dto.nameZh || record.slug,
-            'product',
-            id,
-          )
-        : undefined;
+    // Editing a display name must not change an approved public URL.
+    const slug = dto.slug ? await this.ensureUniqueSlug(dto.slug, 'product', id) : undefined;
     const data: Prisma.ProductUncheckedUpdateInput = {
       ...(dto.categoryId !== undefined ? { categoryId: dto.categoryId } : {}),
       ...(dto.nameZh !== undefined ? { nameZh: dto.nameZh } : {}),
@@ -154,7 +156,8 @@ export class ProductService {
       ...(dto.seoKeywordsEn !== undefined ? { seoKeywordsEn: dto.seoKeywordsEn } : {}),
       ...(dto.ogImage !== undefined ? { ogImage: dto.ogImage } : {}),
       ...(dto.sortOrder !== undefined ? { sortOrder: dto.sortOrder } : {}),
-      ...(slug ? { slug } : {}),
+      // If a URL changes, require an explicit publication decision for the new page.
+      ...(slug && slug !== record.slug ? { slug, status: PublishStatus.draft } : {}),
     };
 
     return this.prisma.product.update({
@@ -164,8 +167,15 @@ export class ProductService {
   }
 
   async updateStatus(id: number, status: PublishStatus) {
-    await this.findOne(id);
-    return this.prisma.product.update({ where: { id }, data: { status } });
+    const product = await this.findOne(id);
+    if (status === PublishStatus.published && !PUBLIC_PRODUCT_SLUGS.has(product.slug)) {
+      throw new BadRequestException('请先完成并核准产品专页');
+    }
+    // A concurrent rename must not publish a different product address.
+    return this.prisma.product.update({
+      where: { id, slug: product.slug },
+      data: { status },
+    });
   }
 
   async remove(id: number) {

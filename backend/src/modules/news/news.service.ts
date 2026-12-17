@@ -10,7 +10,7 @@ import { CreateNewsDto } from '@/modules/news/dto/create-news.dto';
 import { NewsListQueryDto } from '@/modules/news/dto/news-list-query.dto';
 import { UpdateNewsDto } from '@/modules/news/dto/update-news.dto';
 import { NewsCategoryService } from '@/modules/news-category/news-category.service';
-import { changesNewsContent } from '@/modules/news/news-content-date';
+import { changesNewsContent, newsWithEnglishDates } from '@/modules/news/news-content-date';
 import {
   buildPublicNewsIdentifier,
   getCanonicalLegacyNewsSlug,
@@ -185,7 +185,7 @@ export class NewsService {
     return this.persistWithUniqueSlug(slugSource, 'news', undefined, (slug) =>
       this.prisma.news.create({
         data: {
-          ...dto,
+          ...newsWithEnglishDates(dto),
           // Defense in depth: sanitize admin-authored HTML on write so a
           // stored payload cannot rely solely on the frontend sanitizer.
           ...(typeof dto.contentZh === 'string'
@@ -226,7 +226,7 @@ export class NewsService {
         ? {}
         : { status: nextStatus, isPublished: nextStatus === PublishStatus.published };
     const baseData = {
-      ...newsData,
+      ...newsWithEnglishDates(newsData),
       ...(typeof newsData.contentZh === 'string'
         ? { contentZh: DOMPurify.sanitize(newsData.contentZh) }
         : {}),
@@ -235,7 +235,9 @@ export class NewsService {
         : {}),
       ...(categoryId !== undefined ? { categoryId } : {}),
       ...(dto.publishDate ? { publishDate: new Date(dto.publishDate) } : {}),
-      ...(changesNewsContent(dto) ? { contentUpdatedAt: new Date() } : {}),
+      ...(changesNewsContent(dto, record.englishContentUpdatedAt)
+        ? { contentUpdatedAt: new Date() }
+        : {}),
       ...publicationFields,
     };
 

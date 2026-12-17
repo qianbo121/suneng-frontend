@@ -11,6 +11,7 @@ import { AppModule } from '@/app.module';
 import { HttpExceptionFilter } from '@/common/filters/http-exception.filter';
 import { TransformResponseInterceptor } from '@/common/interceptors/transform-response.interceptor';
 import { ADMIN_SESSION_COOKIE, readCookie } from '@/modules/auth/auth.cookies';
+import { requireLeadEventPost } from '@/modules/lead-event/lead-event-method';
 
 function originFromReferer(referer: string | undefined) {
   if (!referer) return undefined;
@@ -48,6 +49,7 @@ async function bootstrap() {
   ].filter(Boolean);
 
   app.setGlobalPrefix('api');
+  app.use(requireLeadEventPost(allowedOrigins));
   app.use((request: Request, response: Response, next: NextFunction) => {
     const method = request.method.toUpperCase();
     const isAdminWrite =
