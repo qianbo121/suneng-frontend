@@ -12,6 +12,11 @@ const prisma = new PrismaClient();
 const coverMigration = '20261124160000_news_english_cover';
 const coverChecksum = '1eb9663d88ed920115e3ddbdaf06d4c6b66fcabfc7c3e77edc78460bed4b113c';
 const previousCoverImage = 'sha256:d084c98b4dc2cdb0e883e1c26d80fc95c3f4d90404b3282c5f0760e4625f842d';
+const previousDatesImage = 'sha256:1249a3718fcf129c8344f6c25aba74eec120e2821e15cfe223c4fc80bb6e584b';
+const dateChanges = new Map([
+  ['20261209000000_project_report_category', 'eceaf7196c64bb644982252215226d14e11f16889039de3d9252c89641589c4f'],
+  ['20261213063000_preserve_english_news_dates', 'f9394eaeade8e7461a9bd83fe2fe1dc30a4cf4754c7ef9a130e36975d39f754d'],
+]);
 const ALLOWED_PENDING = new Map([
   [coverMigration, coverChecksum],
   ['20260929160000_align_minimal_inquiry_contact_limits', '4d75527f320fd6fff0baffdb07a2fd7e5815c8bf027e43254ce5f82523d4f9ff'],
@@ -23,6 +28,10 @@ const ALLOWED_PENDING = new Map([
   const migrations = fs.readdirSync(root).filter(n => fs.existsSync(path.join(root, n, 'migration.sql')));
   const applied = await prisma.$queryRawUnsafe('SELECT migration_name, checksum, finished_at, rolled_back_at FROM "_prisma_migrations"');
   const noMigrations = process.env.RELEASE_NO_MIGRATIONS === '1';
+  const dates = process.env.RELEASE_NEWS_DATES === '1';
+  const previousDates = noMigrations && process.env.RELEASE_APPLY_INDEX === '0' &&
+    process.env.RELEASE_VERIFIED_BACKEND_IMAGE === previousDatesImage;
+  const rollbackRows = new Set();
   // This exact rollback image predates the reviewed, data-only article update.
   const stripHistory = '20261115032000_anonymize_strip_case_news';
   const oldStripImage = 'sha256:b0f6e603202af4c948607bffca2dd14fb4bdfe79fa55cd0e570158864a475eb7';
@@ -32,6 +41,11 @@ const ALLOWED_PENDING = new Map([
     if (row.rolled_back_at) continue;
     if (!row.finished_at) throw new Error('Migration history requires reconciliation');
     if (!migrations.includes(row.migration_name)) {
+      if (previousDates && dateChanges.has(row.migration_name) &&
+          row.checksum === dateChanges.get(row.migration_name) && !rollbackRows.has(row.migration_name)) {
+        rollbackRows.add(row.migration_name);
+        continue;
+      }
       if (noMigrations && process.env.RELEASE_APPLY_INDEX === '0' &&
           process.env.RELEASE_VERIFIED_BACKEND_IMAGE === previousCoverImage &&
           row.migration_name === coverMigration && row.checksum === coverChecksum && !verifiedPreviousCoverSchema) {
@@ -53,23 +67,57 @@ const ALLOWED_PENDING = new Map([
   const done = new Set(applied.filter(x => x.finished_at && !x.rolled_back_at).map(x => x.migration_name));
   const pending = migrations.filter(x => !done.has(x));
   if (noMigrations && pending.length) throw new Error('Backend-only release requires zero pending migrations');
+  if (rollbackRows.size && rollbackRows.size !== dateChanges.size) throw new Error('Partial news history');
+  if (dates && (noMigrations || pending.length !== dateChanges.size ||
+      !pending.every(name => dateChanges.has(name)))) throw new Error('Expected exact news migration pair');
   for (const name of pending) {
-    const reviewed = ALLOWED_PENDING.get(name);
+    const reviewed = (dates ? dateChanges : ALLOWED_PENDING).get(name);
     if (!reviewed) throw new Error('Unexpected pending migration');
     const digest = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, name, 'migration.sql'))).digest('hex');
     if (digest !== reviewed) throw new Error('Pending migration differs from reviewed source');
   }
   const applying = process.env.RELEASE_APPLY_INDEX === '1';
+  const verifyCategory = async () => {
+    const categories = await prisma.$queryRawUnsafe(`SELECT "nameZh","nameEn","sortOrder" FROM "NewsCategory"
+      WHERE "slug"='project-report'`);
+    if (categories.length !== 1 || categories[0].nameZh !== '项目报道' ||
+        categories[0].nameEn !== 'Project Reports' || categories[0].sortOrder !== 30) {
+      throw new Error('Project category differs from the existing approved category');
+    }
+  };
+  const dateColumns = () => prisma.$queryRawUnsafe(`SELECT column_name, data_type, character_maximum_length,
+    is_nullable, column_default FROM information_schema.columns WHERE table_schema = current_schema()
+    AND table_name='News' AND column_name IN ('englishContentUpdatedAt','englishSourceDate')`);
+  if (dates) {
+    await verifyCategory();
+    if ((await dateColumns()).length) throw new Error('Unexpected pre-existing news storage');
+  }
   if (pending.length && !applying) {
     // New queries cannot run on the old schema. History/hash checks above are
     // still mandatory; defer the aggregate until the reviewed migration exists.
     console.log(JSON.stringify({passed:true,pendingMigrationCount:pending.length,
-      aggregateAvailable:null,aggregateDeferred:true,dataRestored:false,notificationsSent:false}));
+      ...(dates ? {newsDates:'pending'} : {}), aggregateAvailable:null,aggregateDeferred:true,dataRestored:false,notificationsSent:false}));
     return;
   }
   if (pending.length) {
     if (process.env.RELEASE_BACKUP_VERIFIED !== '1') throw new Error('Verified backup required before migration');
     cp.execFileSync(process.execPath, ['backend/node_modules/prisma/build/index.js','migrate','deploy','--schema','backend/prisma/schema.prisma'], {timeout:60000, stdio:'pipe'});
+  }
+  if (dates || rollbackRows.size || migrations.includes('20261213063000_preserve_english_news_dates')) {
+    const history = dates ? await prisma.$queryRawUnsafe(
+      'SELECT migration_name, checksum, finished_at, rolled_back_at FROM "_prisma_migrations"') : applied;
+    for (const [name, checksum] of dateChanges) {
+      const rows = history.filter(row => row.migration_name === name && !row.rolled_back_at);
+      if (rows.length !== 1 || rows[0].checksum !== checksum || !rows[0].finished_at) throw new Error('Invalid news registration');
+    }
+    await verifyCategory();
+    const columns = await dateColumns();
+    if (columns.length !== 2 || columns.some(c => c.is_nullable !== 'YES' || c.column_default !== null) ||
+        !columns.some(c => c.column_name === 'englishContentUpdatedAt' &&
+          c.data_type === 'character varying' && c.character_maximum_length === 40) ||
+        !columns.some(c => c.column_name === 'englishSourceDate' && c.data_type === 'jsonb')) {
+      throw new Error('News date storage differs from reviewed schema');
+    }
   }
   if (migrations.includes(coverMigration) || verifiedPreviousCoverSchema) {
     const columns = await prisma.$queryRawUnsafe(`SELECT data_type, character_maximum_length, is_nullable, column_default
@@ -99,5 +147,5 @@ const ALLOWED_PENDING = new Map([
   const contactLimitsMatch = ['name', 'phone'].every(name => contactColumns.some(column =>
     column.column_name === name && column.character_maximum_length === (name === 'name' ? 180 : 254)));
   if (!contactLimitsMatch) throw new Error('Inquiry storage does not match the accepted form limits');
-  console.log(JSON.stringify({passed:true,contactLimitsMatch,verifiedHistoricalDataChange,verifiedPreviousCoverSchema,pendingMigrationCount:pending.length,indexPresent:index.some(x=>x.indisvalid),botColumnStored,aggregateAvailable:true,aggregateCheckMs:Date.now()-began,dataRestored:false,notificationsSent:false}));
+  console.log(JSON.stringify({passed:true,...(dates ? {newsDates:'verified'} : {}),contactLimitsMatch,verifiedHistoricalDataChange,verifiedPreviousCoverSchema,pendingMigrationCount:pending.length,indexPresent:index.some(x=>x.indisvalid),botColumnStored,aggregateAvailable:true,aggregateCheckMs:Date.now()-began,dataRestored:false,notificationsSent:false}));
 })().catch(() => { console.error('Backend release check failed; no customer data is printed.');process.exitCode=1; }).finally(()=>prisma.$disconnect());

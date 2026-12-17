@@ -170,6 +170,9 @@ model News {
   contentEn        String?               @db.Text
   coverImage       String?               @db.VarChar(500)
   englishCoverImage String?              @db.VarChar(500)
+  /// Keep the original ISO spelling, including date-only sources and microseconds.
+  englishContentUpdatedAt String?        @db.VarChar(40)
+  englishSourceDate Json?                @db.JsonB
   publishDate      DateTime              @default(now())
   viewCount        Int                   @default(0)
   slug             String                @unique @db.VarChar(180)
