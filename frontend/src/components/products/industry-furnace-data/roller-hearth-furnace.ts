@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
   slug: 'roller-hearth-furnace',
@@ -15,18 +15,18 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
       caption: '辊底炉全景',
     },
     {
-      src: detailImage('roller-hearth-furnace', 'loading'),
-      alt: '辊底炉工件进入炉膛的辊道装料场景',
+      src: '/images/products/roller-hearth-furnace/gallery-20261204/roller-hearth-furnace-infeed.webp',
+      alt: '钢坯横跨炉口前的多根炉辊，辊道通向辊底炉内。',
       caption: '辊道装料',
     },
     {
-      src: detailImage('roller-hearth-furnace', 'lining'),
-      alt: '辊底炉炉衬、加热元件与炉辊制造检查场景',
+      src: '/images/products/roller-hearth-furnace/gallery-20261204/roller-hearth-furnace-lining.webp',
+      alt: '辊底炉炉口内的横向炉辊沿炉膛排列，两侧可见耐火炉衬。',
       caption: '炉衬与炉辊',
     },
     {
-      src: detailImage('roller-hearth-furnace', 'control'),
-      alt: '辊底炉电控柜与温度记录操作场景',
+      src: '/images/products/roller-hearth-furnace/gallery-20261204/roller-hearth-furnace-controls.webp',
+      alt: '辊底炉控制柜上的温度曲线，旁边可见升降炉门和进料辊道。',
       caption: '电控与记录',
     },
   ],
@@ -90,8 +90,8 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '电加热辊底炉',
-      image: detailImage('roller-hearth-furnace', 'main'),
-      alt: '辊底式连续热处理炉与进料辊道主场景',
+      image: workshopOverview.rollerHearth,
+      alt: '钢坯横跨炉口前的多根炉辊，辊道通向辊底炉内。',
       eyebrow: '分区电阻加热',
       text: '按工件热负荷、有效时间和辊道输送分区配置。',
       suitable: '规整工件的连续退火、回火与加热方向',
@@ -101,7 +101,7 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '燃气辊底炉',
-      image: detailImage('roller-hearth-furnace', 'gas'),
+      image: '/images/products/roller-hearth-furnace/body-20261216/gas-header.webp',
       alt: '燃气辊底炉、燃烧管路与连续辊道',
       eyebrow: '燃烧、炉压与排烟',
       text: '供气、燃烧、排烟和炉压控制需与辊道密封整体确认。',
@@ -112,8 +112,8 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '保护气氛辊底炉',
-      image: detailImage('roller-hearth-furnace', 'lining'),
-      alt: '辊底炉炉衬、加热元件与炉辊结构',
+      image: '/images/products/roller-hearth-furnace/body-20261216/inlet-vestibule.webp',
+      alt: '保护气氛辊底炉的进料辊道、升降炉门和侧面配气仪表。',
       eyebrow: '连续炉口与气氛分区',
       text: '进出料炉口、辊轴密封、置换和排放共同形成气氛边界。',
       suitable: '对氧化、脱碳或表面状态有控制要求的长件',
@@ -123,8 +123,8 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '辊底炉＋快速冷却段',
-      image: detailImage('roller-hearth-furnace', 'processLine'),
-      alt: '辊底炉完整机组与进出料配套工位',
+      image: '/images/products/roller-hearth-furnace/body-20261216/cooling-section.webp',
+      alt: '辊底炉出口衔接封闭式冷却段和出料辊道。',
       eyebrow: '加热＋转移＋冷却',
       text: '加热、出炉、冷却、对中和输送按统一节拍匹配。',
       suitable: '需要正火后受控冷却或固溶处理后快速冷却的规整工件',
@@ -138,8 +138,8 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
     ['工件总质量', '≠', '单根炉辊设计载荷'],
   ],
   boundaryImage: {
-    src: detailImage('roller-hearth-furnace', 'lining'),
-    alt: '辊底炉炉衬、加热元件、炉辊排列和炉口结构',
+    src: '/images/products/roller-hearth-furnace/gallery-20261204/roller-hearth-furnace-lining.webp',
+    alt: '辊底炉炉口内的横向炉辊沿炉膛排列，两侧可见耐火炉衬。',
     caption: '工件长度、支承点数、炉辊中心距和线载荷应在同一工况下校核。',
   },
   boundaryFacts: [
@@ -236,21 +236,21 @@ export const rollerHearthFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '网带炉',
-      image: detailImage('mesh-belt-furnace', 'main'),
+      image: workshopOverview.meshBelt,
       alt: '小件连续输送用网带炉',
       text: '小件平铺或散装可比较网带输送。',
       href: '/zh/products/detail/mesh-belt-furnace',
     },
     {
       title: '推杆炉',
-      image: detailImage('pusher-furnace', 'main'),
+      image: workshopOverview.pusher,
       alt: '料盘节拍推进的推杆炉',
       text: '需料盘定位的工件可比较推杆输送。',
       href: '/zh/products/detail/pusher-furnace',
     },
     {
       title: '台车炉',
-      image: detailImage('trolley-furnace', 'main'),
+      image: workshopOverview.trolley,
       alt: '大型重件周期式处理台车炉',
       text: '多品种大型重件可比较周期式装炉。',
       href: '/zh/products/detail/trolley-furnace',

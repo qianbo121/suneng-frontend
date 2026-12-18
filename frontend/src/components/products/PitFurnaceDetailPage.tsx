@@ -1,7 +1,6 @@
 import { corePageText, localizeCoreValue } from '@/lib/core-page-localization';
 import type { Locale } from '@/types/site';
 import { isWithdrawnTechnicalPath } from '@/lib/publication-scope';
-import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { HiArrowRight } from 'react-icons/hi2';
@@ -9,7 +8,7 @@ import { HiArrowRight } from 'react-icons/hi2';
 import { JsonLd } from '@/components/JsonLd';
 import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
-import { ProductQuoteScrollButton } from '@/components/products/ProductLeadForm';
+import { FurnaceDataTable, FurnaceQuoteAction, Panel, SectionHeader } from './FurnaceDetailSections';
 import { getFaqJsonLd, getProductDetailJsonLd } from '@/lib/seo/jsonld';
 import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
 
@@ -36,19 +35,6 @@ import {
   relatedArticles as sourceRelatedArticles,
 } from './pit-furnace-detail-data';
 
-
-function SectionHeader({ title, description }: { title: string; description?: string }) {
-  return (
-    <header className={styles.sectionHeader}>
-      <h2>{title}</h2>
-      {description ? <p>{description}</p> : null}
-    </header>
-  );
-}
-
-function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`${styles.panel} ${className}`}>{children}</div>;
-}
 
 function PitCutawayDiagram({ locale }: { locale: Locale }) {
   const t = (text: string) => corePageText(text, locale);
@@ -146,14 +132,7 @@ export function PitFurnaceDetailPage({ locale = 'zh' }: { locale?: Locale }) {
             <p className={styles.heroEyebrow}>PIT TYPE HEAT TREATMENT FURNACE</p>
             <h1>{t("井式炉｜长轴类工件立式热处理")}</h1>
             <div className={styles.mobileHeroAction}>
-              <ProductQuoteScrollButton
-                locale={locale}
-                label={t("提交工况，获取选型建议")}
-                className={styles.primaryButton}
-                updateHash
-                variant="hero"
-                anchorId="inquiry"
-              />
+              <FurnaceQuoteAction locale={locale} />
             </div>
             <p className={styles.heroDescription}>
               {t("面向长轴、辊轴、拉杆、套筒及吊篮装料工件，先根据工件长径比、装炉包络、热处理工艺、起吊路径和厂房条件判断井式炉是否适用，再确定有效加热区与结构方案。")}</p>
@@ -187,14 +166,7 @@ export function PitFurnaceDetailPage({ locale = 'zh' }: { locale?: Locale }) {
 
 
             <div className={`${styles.heroActions} ${styles.heroActionsWithMobileAction}`}>
-              <ProductQuoteScrollButton
-                locale={locale}
-                label={t("提交工况，获取选型建议")}
-                className={styles.primaryButton}
-                updateHash
-                variant="hero"
-                anchorId="inquiry"
-              />
+              <FurnaceQuoteAction locale={locale} />
               <a href="#selection" className={styles.secondaryButton}>
                 {t("查看典型配置")}</a>
             </div>
@@ -356,14 +328,14 @@ export function PitFurnaceDetailPage({ locale = 'zh' }: { locale?: Locale }) {
               <figure>
                 <div className={styles.boundaryImageFrame}>
                   <Image
-                    src="/images/products/pit-furnace/pit-furnace-interior.png"
-                    alt={t("井式炉圆形炉口、耐火炉衬与竖向电热元件制造检查场景")}
+                    src="/images/products/pit-furnace/gallery-20261204/pit-furnace-refractory.webp"
+                    alt={t("从圆形炉口俯看井式炉的耐火炉衬和沿炉壁布置的竖向加热元件。")}
                     fill
                     sizes="(min-width: 1024px) 430px, 100vw"
                   />
                 </div>
                 <figcaption>
-                  {t("炉膛内部制造检查场景。有效加热区、元件排布、炉衬厚度与炉口结构均需按温度等级、装载和测温要求计算。")}</figcaption>
+                  {t("炉膛内部。有效加热区、元件排布、炉衬厚度与炉口结构均需按温度等级、装载和测温要求计算。")}</figcaption>
               </figure>
               <div>
                 <h3>{t("有效加热区统一写为 ΦDe × He（mm）")}</h3>
@@ -389,23 +361,7 @@ export function PitFurnaceDetailPage({ locale = 'zh' }: { locale?: Locale }) {
             </div>
 
             <div className={styles.tableScroll}>
-              <table className={styles.dataTable}>
-                <caption>{t("形成有效方案前必须拿到的数据")}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{t("数据分组")}</th>
-                    <th scope="col">{t("需要确认的内容")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {boundaryData.map(([group, content]) => (
-                    <tr key={group}>
-                      <th scope="row">{group}</th>
-                      <td>{content}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <FurnaceDataTable locale={locale} rows={boundaryData} />
             </div>
 
             <div className={styles.standardGrid}>

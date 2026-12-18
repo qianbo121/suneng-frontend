@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 const heroInfo: FurnacePageConfig['heroInfo'] = [
   ['协议配置宽度', '400–1,200 mm'],
@@ -21,18 +21,18 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
       caption: '网带炉全景',
     },
     {
-      src: detailImage('mesh-belt-furnace', 'loading'),
-      alt: '网带炉工件铺料与进料网带场景',
+      src: '/images/products/mesh-belt-furnace/gallery-20261204/mesh-belt-furnace-infeed.webp',
+      alt: '小型钢件平铺在金属网带上，网带通向网带炉的低矮进料口。',
       caption: '铺料与进料',
     },
     {
-      src: detailImage('mesh-belt-furnace', 'lining'),
-      alt: '网带炉炉衬、加热元件与网带制造检查场景',
+      src: '/images/products/mesh-belt-furnace/gallery-20261204/mesh-belt-furnace-lining.webp',
+      alt: '从网带炉入口近看金属编织网带、耐火炉衬和侧墙元件。',
       caption: '炉衬与元件',
     },
     {
-      src: detailImage('mesh-belt-furnace', 'control'),
-      alt: '网带炉电控柜与温度记录操作场景',
+      src: '/images/products/mesh-belt-furnace/gallery-20261204/mesh-belt-furnace-controls.webp',
+      alt: '网带炉电控柜上的温度曲线，后方可见进料网带和连续炉体。',
       caption: '电控与记录',
     },
   ],
@@ -83,8 +83,8 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '连续退火 / 回火网带炉',
-      image: detailImage('mesh-belt-furnace', 'main'),
-      alt: '连续退火回火用网带式热处理炉主场景',
+      image: workshopOverview.meshBelt,
+      alt: '网带炉进料端的金属编织网带、驱动装置和连续加热炉体。',
       eyebrow: '连续加热与保温',
       text: '围绕铺料、工艺时间和各温区热负荷配置。',
       suitable: '批量稳定的小件退火、回火与去应力方向',
@@ -94,8 +94,8 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '网带式淬火回火机组',
-      image: detailImage('mesh-belt-furnace', 'processLine'),
-      alt: '多段网带式连续热处理完整机组',
+      image: '/images/products/mesh-belt-furnace/body-20261216/quench-temper.webp',
+      alt: '网带炉加热段与回火段之间的封闭式淬火槽、循环泵和提升段。',
       eyebrow: '加热＋转移＋冷却',
       text: '加热、淬火、清洗、回火和冷却需按整线节拍联动。',
       suitable: '工艺路线稳定、需要连续淬火回火的小型零件',
@@ -105,8 +105,8 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '保护气氛网带炉',
-      image: detailImage('mesh-belt-furnace', 'lining'),
-      alt: '网带炉炉衬、加热元件与连续网带结构',
+      image: '/images/products/mesh-belt-furnace/body-20261216/inlet-atmosphere.webp',
+      alt: '保护气氛网带炉的低矮进料口、金属网带和配气仪表。',
       eyebrow: '密封、置换与连续传动',
       text: '炉口、网带回程、置换和排放共同决定气氛边界。',
       suitable: '对氧化、脱碳或表面状态有控制要求的连续工况',
@@ -116,8 +116,8 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '紧凑型网带炉',
-      image: detailImage('mesh-belt-furnace', 'loading'),
-      alt: '网带炉进料网带与工件铺料场景',
+      image: '/images/products/mesh-belt-furnace/gallery-20261204/mesh-belt-furnace-infeed.webp',
+      alt: '小型钢件平铺在金属网带上，网带通向网带炉的低矮进料口。',
       eyebrow: '单机连续处理',
       text: '适合先从单一工序与明确节拍建立连续处理能力。',
       suitable: '产线接口简单、工艺段较少的小型零件任务',
@@ -131,8 +131,8 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
     ['理论通过量', '≠', '稳定合格产能'],
   ],
   boundaryImage: {
-    src: detailImage('mesh-belt-furnace', 'lining'),
-    alt: '网带炉炉衬、加热元件、网带和炉口结构',
+    src: '/images/products/mesh-belt-furnace/gallery-20261204/mesh-belt-furnace-lining.webp',
+    alt: '从网带炉入口近看金属编织网带、耐火炉衬和侧墙元件。',
     caption: '有效宽度、铺料状态、网带支承与炉口结构共同形成连续输送边界。',
   },
   boundaryFacts: [
@@ -227,21 +227,21 @@ export const meshBeltFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '推杆炉',
-      image: detailImage('pusher-furnace', 'main'),
+      image: workshopOverview.pusher,
       alt: '料盘节拍推进的推杆炉',
       text: '不宜直接上网带的工件可比较料盘输送。',
       href: '/zh/products/detail/pusher-furnace',
     },
     {
       title: '辊底炉',
-      image: detailImage('roller-hearth-furnace', 'main'),
+      image: workshopOverview.rollerHearth,
       alt: '辊道连续输送的辊底炉',
       text: '板材、条材和规整长件可比较辊道输送。',
       href: '/zh/products/detail/roller-hearth-furnace',
     },
     {
       title: '箱式炉',
-      image: detailImage('box-furnace', 'main'),
+      image: workshopOverview.box,
       alt: '中小型工件周期式处理箱式炉',
       text: '多品种小批量可比较周期式装炉。',
       href: '/zh/products/detail/box-furnace',

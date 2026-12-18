@@ -14,6 +14,7 @@ type StructurePart = {
 
 type FurnaceStructure = {
   sceneImage?: string;
+  sceneCopy?: { caption: Copy; alt: Copy };
   image?: string;
   caption?: Copy;
   alt: Copy;
@@ -71,7 +72,14 @@ export const additionalFurnaceStructures: Record<string, FurnaceStructure> = {
     ],
   },
   'walking-beam-furnace': {
-    sceneImage: '/images/products/walking-beam-furnace/detail-pit-style-v2-20260910/01-scene.webp',
+    sceneImage: '/images/products/walking-beam-furnace/gallery-20261216/walking-beam-supports.webp',
+    sceneCopy: {
+      caption: c('固定梁与活动梁', 'Fixed and moving beams'),
+      alt: c(
+        '步进炉炉口近景，深色固定梁与浅色活动梁交错排列，活动梁的圆形支柱穿过炉底开槽。',
+        'Inside the walking-beam furnace, light moving beams alternate with dark fixed beams. Round posts pass through slots in the hearth.',
+      ),
+    },
     image: '/images/products/walking-beam-furnace/detail-pit-style-20260910/02-cutaway.webp',
     caption: c('内部结构剖视图 · 浅灰活动梁通过穿槽支柱连接下方移动架，与深灰固定支承分开；图示电加热配置。', 'Internal cutaway · Light moving beams connect through hearth slots to the carriage below, separately from the dark fixed supports. Electric heating shown.'),
     alt: c(
@@ -95,7 +103,14 @@ export const additionalFurnaceStructures: Record<string, FurnaceStructure> = {
     ],
   },
   'elevator-hearth-furnace': {
-    sceneImage: '/images/products/elevator-hearth-furnace/detail-pit-style-20260910/01-scene.webp',
+    sceneImage: '/images/products/elevator-hearth-furnace/gallery-20261216/lowered-hearth-and-basket.webp',
+    sceneCopy: {
+      caption: c('炉台与料框', 'Hearth and basket'),
+      alt: c(
+        '透孔料框放在降下的耐火炉台中央，上方是炉膛底部开口，两侧可见升降丝杆。',
+        'A perforated basket rests on the lowered refractory hearth beneath the chamber opening, with lifting screws on either side.',
+      ),
+    },
     image: '/images/products/elevator-hearth-furnace/detail-pit-style-20260910/02-cutaway.webp',
     caption: c('内部结构剖视图 · 前侧剖开以展示底部开口，承料炉台由下方升入并闭合；图示电加热配置。', 'Internal cutaway · The front is sectioned to expose the bottom opening; the hearth rises from below to close it. Electric heating shown.'),
     alt: c(
@@ -119,7 +134,14 @@ export const additionalFurnaceStructures: Record<string, FurnaceStructure> = {
     ],
   },
   'gas-nitriding-furnace': {
-    sceneImage: '/images/products/gas-nitriding-furnace/detail-pit-style-20260910/01-scene.webp',
+    sceneImage: '/images/products/gas-nitriding-furnace/gallery-20261216/retort-lid-and-clamps.webp',
+    sceneCopy: {
+      caption: c('炉盖与压紧件', 'Lid and clamps'),
+      alt: c(
+        '气体氮化炉炉盖近景，中央为循环风机电机，盖沿可见压紧件，右侧是弯管。',
+        'The circulation fan motor sits at the center of the gas nitriding furnace lid, with clamps around the rim and a pipe elbow on the right.',
+      ),
+    },
     image: '/images/products/gas-nitriding-furnace/detail-pit-style-20260910/02-cutaway.webp',
     caption: c('内部结构剖视图 · 导流筒下端留出回流空间，外层炉罐底部保持封闭；电热元件位于罐外。', 'Internal cutaway · Clearance below the guide cylinder provides a return path; the outer retort bottom stays closed and the heaters are outside.'),
     alt: c(

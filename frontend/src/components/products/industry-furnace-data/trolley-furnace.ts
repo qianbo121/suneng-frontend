@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 export const trolleyFurnacePageConfig: FurnacePageConfig = {
   slug: 'trolley-furnace',
@@ -15,18 +15,18 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
       caption: '台车式电阻炉全景',
     },
     {
-      src: detailImage('trolley-furnace', 'loading'),
-      alt: '环形工件放置在台车耐火垫块上的装载状态',
+      src: '/images/products/trolley-furnace/gallery-20261204/bogie-hearth-loading.webp',
+      alt: '环形锻件放在台车上，台车沿炉前两条轨道进出炉口。',
       caption: '台车装载状态',
     },
     {
-      src: detailImage('trolley-furnace', 'lining'),
-      alt: '台车炉炉衬、侧墙加热元件与承载台面',
+      src: '/images/products/trolley-furnace/gallery-20261204/bogie-hearth-lining-v2.webp',
+      alt: '台车上的深色承载板伸至炉口，炉膛两侧可见耐火炉衬和加热元件。',
       caption: '炉衬与元件',
     },
     {
-      src: detailImage('trolley-furnace', 'control'),
-      alt: '台车炉控制柜与记录界面，屏幕不代表实际温度记录',
+      src: '/images/products/trolley-furnace/gallery-20261204/bogie-hearth-controls.webp',
+      alt: '台车炉旁的电控柜和温度曲线屏，后方可见升降炉门和台车。',
       caption: '台车炉控制柜',
     },
   ],
@@ -87,8 +87,8 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '台车式电阻炉',
-      image: detailImage('trolley-furnace', 'main'),
-      alt: '台车式电阻炉与承载台车',
+      image: workshopOverview.trolley,
+      alt: '环形锻件放在台车深色承载板上的垫块上，车轮沿两条轨道与炉口对齐。',
       eyebrow: '分区电阻加热',
       text: '适合供电条件明确、需要分区控温和记录的周期式任务。',
       suitable: '大型重件退火、回火、正火或去应力方向评估',
@@ -98,7 +98,7 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '台车式燃气炉',
-      image: detailImage('trolley-furnace', 'gas'),
+      image: '/images/products/trolley-furnace/body-20261216/gas-burners.webp',
       alt: '燃气台车炉及其燃烧管路与排烟系统',
       eyebrow: '燃烧与排烟系统',
       text: '需把供气、燃烧、排烟、换热和安全联锁整体确认。',
@@ -109,8 +109,8 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '强制循环台车炉',
-      image: '/images/products/trolley-furnace/detail/10-circulation-workshop-20260915.webp',
-      alt: '强制循环台车炉，带顶部驱动装置、炉顶回风口与轨道台车',
+      image: '/images/products/trolley-furnace/body-20261216/roof-circulation.webp',
+      alt: '台车炉顶部的两台循环风机驱动装置、炉顶回风口与轨道台车。',
       eyebrow: '循环与导流',
       text: '循环风机、导流和装炉间隙需按工艺温度与阻力校核。',
       suitable: '需要加强对流换热的中低温大型装载',
@@ -120,8 +120,8 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '台车炉更新与改造评估',
-      image: detailImage('trolley-furnace', 'processLine'),
-      alt: '冷态台车炉、退出炉膛的台车与轨道',
+      image: '/images/products/trolley-furnace/body-20261216/bogie-rails.webp',
+      alt: '空载台车伸出炉口，前方可见深色承载板、车轮和两条轨道。',
       eyebrow: '新炉 / 大修 / 改造',
       text: '需先核对旧炉壳体、轨道、基础、控制与停产窗口。',
       suitable: '旧炉性能下降、能源或控制系统需要升级的现场',
@@ -135,8 +135,8 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
     ['热负荷核算质量', '≠', '台车驱动与轨道设计载荷'],
   ],
   boundaryImage: {
-    src: detailImage('trolley-furnace', 'lining'),
-    alt: '台车炉炉膛、耐火炉衬与加热元件制造检查场景',
+    src: '/images/products/trolley-furnace/gallery-20261204/bogie-hearth-lining-v2.webp',
+    alt: '台车上的深色承载板伸至炉口，炉膛两侧可见耐火炉衬和加热元件。',
     caption: '有效区、台面支承、轨道和炉门净空应分别定义、分别校核。',
   },
   boundaryFacts: [
@@ -234,21 +234,21 @@ export const trolleyFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '箱式炉',
-      image: detailImage('box-furnace', 'main'),
+      image: workshopOverview.box,
       alt: '中小型工件用箱式炉',
       text: '中小型工件可比较炉门装卸方案。',
       href: '/zh/products/detail/box-furnace',
     },
     {
       title: '井式炉',
-      image: '/images/products/pit-furnace/pit-furnace-hero.png',
+      image: workshopOverview.pit,
       alt: '长轴工件立式装炉的井式炉',
       text: '长轴与杆件可比较竖直装炉。',
       href: '/zh/products/detail/pit-furnace',
     },
     {
       title: '辊底炉',
-      image: detailImage('roller-hearth-furnace', 'main'),
+      image: workshopOverview.rollerHearth,
       alt: '规整工件连续输送用辊底炉',
       text: '稳定批量可比较连续辊道输送。',
       href: '/zh/products/detail/roller-hearth-furnace',

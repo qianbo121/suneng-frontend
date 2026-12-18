@@ -22,6 +22,7 @@ import { getVerifiedSitemapLastModified } from '@/lib/seo/verified-sitemap-revis
 import { additionalFurnaceStructures, shovelQuenchCutaway } from '@/lib/additional-furnace-structure';
 import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
 import type { Locale } from '@/types/site';
+import { workshopOverview } from './industry-furnace-data/shared';
 import { FurnaceCutawayDiagram } from './FurnaceCutawayDiagram';
 import { PitFurnaceFaq, PitFurnaceGallery } from './PitFurnaceDetailClient';
 import { RestoreInquiryFragment } from './RestoreInquiryFragment';
@@ -123,6 +124,13 @@ export function AdditionalFurnaceDetailPage({
         caption: name,
         unoptimized: true,
       },
+      ...(structure.sceneImage && structure.sceneCopy
+        ? [{
+            src: structure.sceneImage,
+            alt: structure.sceneCopy.alt[locale],
+            caption: structure.sceneCopy.caption[locale],
+          }]
+        : []),
       cutaway,
     ];
   const sectionNav = [
@@ -531,7 +539,7 @@ export function AdditionalFurnaceDetailPage({
               {related.map((product) => (
                 <Link href={`/${locale}/products/detail/${product.slug}`} key={product.slug}>
                   <Image
-                    src={product.image}
+                    src={product.slug === 'trolley-furnace' ? workshopOverview.trolley : product.image}
                     alt={product.name[locale]}
                     width={240}
                     height={180}

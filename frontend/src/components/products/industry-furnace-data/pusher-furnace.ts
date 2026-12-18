@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 export const pusherFurnacePageConfig: FurnacePageConfig = {
   slug: 'pusher-furnace',
@@ -15,18 +15,18 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
       caption: '推杆炉全景',
     },
     {
-      src: detailImage('pusher-furnace', 'loading'),
-      alt: '推杆炉料盘与推进机构装料场景',
+      src: '/images/products/pusher-furnace/gallery-20261204/pusher-furnace-loading.webp',
+      alt: '装有工件的料盘位于炉口导轨上，与前方推杆对齐。',
       caption: '料盘与推料',
     },
     {
-      src: detailImage('pusher-furnace', 'lining'),
-      alt: '推杆炉炉衬、加热元件与料盘通道制造检查场景',
+      src: '/images/products/pusher-furnace/gallery-20261204/pusher-furnace-charge-channel-v2.webp',
+      alt: '架高的钢制推料台与炉口衔接，炉内可见两条料盘导轨和侧墙加热元件。',
       caption: '炉衬与元件',
     },
     {
-      src: detailImage('pusher-furnace', 'control'),
-      alt: '推杆炉电控柜与温度记录操作场景',
+      src: '/images/products/pusher-furnace/gallery-20261204/pusher-furnace-controls.webp',
+      alt: '推杆炉进料端旁的电控柜和温度显示屏，可见炉门与推进机构。',
       caption: '电控与记录',
     },
   ],
@@ -87,8 +87,8 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '推送式电阻加热机组',
-      image: detailImage('pusher-furnace', 'main'),
-      alt: '推送式热处理炉与料盘入口主场景',
+      image: workshopOverview.pusher,
+      alt: '推杆炉炉口前的钢制推料台、料盘和居中的推杆。',
       eyebrow: '分区电阻加热',
       text: '按料盘、在炉盘数、工艺时间和热负荷分区配置。',
       suitable: '批量稳定、需要料盘定位的连续热处理',
@@ -98,8 +98,8 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '保护气氛推杆炉',
-      image: detailImage('pusher-furnace', 'lining'),
-      alt: '推杆炉炉衬、加热元件与料盘通道',
+      image: '/images/products/pusher-furnace/body-20261216/inlet-vestibule.webp',
+      alt: '保护气氛推杆炉的升降炉门、推料台上的料盘和侧面配气仪表。',
       eyebrow: '密封与连续推进',
       text: '炉门、推料口、出料口和气氛分区需系统设计。',
       suitable: '对表面状态和气氛有控制要求的料盘工件',
@@ -109,8 +109,8 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '推杆炉＋淬火冷却机组',
-      image: detailImage('pusher-furnace', 'processLine'),
-      alt: '推杆炉、转移设备与冷却工位组成的完整机组',
+      image: '/images/products/pusher-furnace/body-20261216/discharge-quench.webp',
+      alt: '推杆炉出料口通过短辊道连接淬火槽上方的升降平台。',
       eyebrow: '加热＋转移＋冷却',
       text: '出料、转移、淬火、清洗与回火按统一节拍联动。',
       suitable: '工艺路线稳定且需要介质冷却的批量工件',
@@ -120,8 +120,8 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '生产型推杆炉',
-      image: detailImage('pusher-furnace', 'control'),
-      alt: '推杆炉电控柜与温度记录操作场景',
+      image: '/images/products/pusher-furnace/body-20261216/temperature-panel.webp',
+      alt: '推杆炉旁的电控柜显示温度曲线，炉前可见料盘与推杆。',
       eyebrow: '整线节拍组织',
       text: '围绕在炉盘数、回盘、上下料与维护窗口配置。',
       suitable: '长期稳定批量与标准化料盘生产',
@@ -135,8 +135,8 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
     ['单次推进时间', '≠', '整线生产节拍'],
   ],
   boundaryImage: {
-    src: detailImage('pusher-furnace', 'lining'),
-    alt: '推杆炉炉衬、加热元件、料盘与推进通道',
+    src: '/images/products/pusher-furnace/gallery-20261204/pusher-furnace-charge-channel-v2.webp',
+    alt: '架高的钢制推料台与炉口衔接，炉内可见两条料盘导轨和侧墙加热元件。',
     caption: '料盘、推力链、热胀间隙和出料转移共同决定稳定推进边界。',
   },
   boundaryFacts: [
@@ -233,21 +233,21 @@ export const pusherFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '网带炉',
-      image: detailImage('mesh-belt-furnace', 'main'),
+      image: workshopOverview.meshBelt,
       alt: '小件直接连续输送的网带炉',
       text: '可直接铺料的小件可比较网带输送。',
       href: '/zh/products/detail/mesh-belt-furnace',
     },
     {
       title: '辊底炉',
-      image: detailImage('roller-hearth-furnace', 'main'),
+      image: workshopOverview.rollerHearth,
       alt: '辊道连续输送的辊底炉',
       text: '板材与规整长件可比较辊道输送。',
       href: '/zh/products/detail/roller-hearth-furnace',
     },
     {
       title: '转底炉',
-      image: detailImage('rotary-hearth-furnace', 'main'),
+      image: workshopOverview.rotaryHearth,
       alt: '环形炉底旋转的转底炉',
       text: '同一区域装出料可比较环形炉底。',
       href: '/zh/products/detail/rotary-hearth-furnace',
