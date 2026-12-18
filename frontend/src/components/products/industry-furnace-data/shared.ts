@@ -20,6 +20,17 @@ const relatedArticles = [
 
 export { relatedArticles };
 
+// Configuration cards and related equipment use the same workshop views.
+export const workshopOverview = {
+  box: '/images/products/box-furnace/body-20261216/electric-open.webp',
+  trolley: '/images/products/trolley-furnace/body-20261216/electric-bogie.webp',
+  pit: '/images/products/pit-furnace/body-20261216/recessed-electric.webp',
+  pusher: '/images/products/pusher-furnace/body-20261216/electric-pusher.webp',
+  meshBelt: '/images/products/mesh-belt-furnace/body-20261216/continuous-belt.webp',
+  rollerHearth: '/images/products/roller-hearth-furnace/body-20261216/electric-rollers.webp',
+  rotaryHearth: '/images/products/rotary-hearth-furnace/body-20261216/annular-hearth.webp',
+} as const;
+
 type DetailImageRole =
   | 'main'
   | 'loading'

@@ -23,7 +23,7 @@ const readSource = (relativePath: string) =>
     return [source, ...bodies].join('\n');
   };
 
-const trolleySource = readSource('../../app/[locale]/products/detail/[slug]/page.tsx');
+const trolleySource = readSource('../../components/products/IndustryFurnaceDetailPage.tsx');
 const quoteSource = readSource('../../app/[locale]/articles/gongye-lu-baojia-canshu/page.tsx');
 const decisionSource = readSource(
   '../../app/[locale]/articles/laojiu-rechuli-lu-daxiu-haishi-maixin/page.tsx',
@@ -97,11 +97,13 @@ describe('P3 five-page publication gate', () => {
     expect(quoteSource).toContain('不能用一个固定总价掩盖未知工程量');
   });
 
-  it('states explicit fit boundaries on the trolley page and retains evidence on the hub and case', () => {
-    expect(trolleySource).toContain('台车炉的适用与不适用条件');
-    expect(trolleySource).toContain('不宜直接选用的条件');
-    expect(trolleySource).toContain('SN-CASE-P1-013');
-    expect(trolleySource).toContain('SN-CASE-P1-014');
+  it('checks the published trolley selection and load limits, and evidence on the hub and case', async () => {
+    const page = await ProductPage({ params: Promise.resolve({ locale: 'zh', slug: 'trolley-furnace' }) });
+    const html = renderToStaticMarkup(page).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    expect(html).toContain('工件能够在台车上稳定支承，装卸与吊装路径明确。');
+    expect(html).toContain('轨道标高、基础承载、台车行程、吊装能力和公用条件。');
+    expect(html).toContain('台车承载能力不只取决于总重量');
+    expect(html).toContain('能力边界：有效区、装载与现场条件');
 
     expect(solutionSource).toContain('SN-CASE-P0-008');
     expect(solutionSource).toContain('SN-CASE-P0-006');

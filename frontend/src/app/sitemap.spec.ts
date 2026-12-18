@@ -429,9 +429,9 @@ it('lists all four fork furnace gallery images in display order for both languag
     entry.url.endsWith(`/${locale}/products/detail/shovel-furnace`))?.images?.map((url) => new URL(url).pathname);
   const expected = [
     '/images/products/shovel-furnace/fork-quench-series/01-overview-white-six-forks-v2.webp',
-    '/images/products/shovel-furnace/fork-quench-series/02-loading-clean-v2.webp',
-    '/images/products/shovel-furnace/fork-quench-series/03-front-quench-clean-v2.webp',
-    '/images/products/shovel-furnace/fork-quench-series/04-workshop-side-six-forks.webp',
+    '/images/products/shovel-furnace/gallery-20261204/fork-quench-fork-loading.webp',
+    '/images/products/shovel-furnace/gallery-20261204/fork-quench-front.webp',
+    '/images/products/shovel-furnace/gallery-20261204/fork-quench-tank-rails.webp',
   ];
   expect(images('zh')).toEqual(expected);
   expect(images('en')).toEqual(expected);

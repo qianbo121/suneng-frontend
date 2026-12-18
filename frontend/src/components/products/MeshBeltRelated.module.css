@@ -4,7 +4,7 @@
 .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 12px; }
 .card { height: 100%; display: grid; grid-template-columns: clamp(88px, 8.5vw, 126px) minmax(0, 1fr) 15px; gap: 12px; align-items: center; border: 1px solid var(--pit-border); border-radius: 5px; overflow: hidden; padding-right: 12px; }
 .photo { position: relative; align-self: stretch; min-height: 88px; }
-.photo img { object-fit: cover; }
+.photo img { object-fit: contain; }
 .copy { padding-block: 8px; min-width: 0; }
 .copy strong { font-size: 16px; color: #213b53; }
 .copy > span { display: block; margin-top: 3px; font-size: 14px; color: #536779; line-height: 1.5; }

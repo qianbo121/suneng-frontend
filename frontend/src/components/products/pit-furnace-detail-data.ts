@@ -1,3 +1,4 @@
+import { workshopOverview } from './industry-furnace-data/shared';
 import type { FurnaceCutawayCallout } from './FurnaceCutawayDiagram';
 import type { PitFurnaceFaqItem, PitFurnaceGalleryImage } from './PitFurnaceDetailClient';
 
@@ -8,18 +9,18 @@ export const galleryImages: PitFurnaceGalleryImage[] = [
     caption: '井式炉全景',
   },
   {
-    src: '/images/products/pit-furnace/pit-furnace-lifting.png',
-    alt: '长轴类工件通过吊具垂直装入井式炉场景',
-    caption: '长轴吊装',
+    src: '/images/products/pit-furnace/gallery-20261204/pit-furnace-shaft-lifting.webp',
+    alt: '吊起的长轴位于井式炉炉口旁，可见圆形炉盖及其升降架。',
+    caption: '长轴入炉准备',
   },
   {
-    src: '/images/products/pit-furnace/pit-furnace-interior.png',
-    alt: '井式炉圆形炉口、耐火炉衬与竖向电热元件',
+    src: '/images/products/pit-furnace/gallery-20261204/pit-furnace-refractory.webp',
+    alt: '从圆形炉口俯看井式炉的耐火炉衬和沿炉壁布置的竖向加热元件。',
     caption: '炉衬与元件',
   },
   {
-    src: '/images/products/pit-furnace/pit-furnace-control.png',
-    alt: '井式炉电控柜与温度曲线记录操作',
+    src: '/images/products/pit-furnace/gallery-20261204/pit-furnace-controls.webp',
+    alt: '井式炉电控柜上的温度曲线，旁边是圆形炉体和炉盖升降架。',
     caption: '电控与记录',
   },
 ];
@@ -72,32 +73,35 @@ export const selectionDimensions = [
   },
 ] as const;
 
+const pitQuenchImage = '/images/products/pit-furnace/body-20261216/quench-transfer.webp';
+const pitGasImage = '/images/products/pit-furnace/body-20261216/gas-flue.webp';
+
 export const solutionCards = [
   {
     title: '井式电阻炉',
-    image: '/images/products/pit-furnace/pit-furnace-hero.png',
+    image: workshopOverview.pit,
     alt: '空气气氛井式电阻炉地坑安装场景',
     temperature: '按工艺温度配置',
     text: '适合按工件长度、装炉方式和工艺曲线核算的周期式热处理。',
   },
   {
     title: '高温井式炉',
-    image: '/images/products/pit-furnace/pit-furnace-interior.png',
-    alt: '高温井式炉耐火炉衬与竖向电热元件',
+    image: '/images/products/pit-furnace/body-20261216/element-supports.webp',
+    alt: '井式炉炉口耐火砖、竖向电热元件及上端固定处近景。',
     temperature: '按温度与材料兼容性评估',
     text: '按长期工作温度、最高使用温度及炉衬与加热元件适用条件配置。',
   },
   {
     title: '井式炉＋淬火槽机组',
-    image: '/images/products/pit-furnace/pit-furnace-quench-line.png',
-    alt: '井式炉与淬火槽及转移机构组合',
+    image: pitQuenchImage,
+    alt: '井式炉旁的淬火槽、循环泵与上方的转移吊具。',
     temperature: '加热＋转移＋冷却',
     text: '需同时校核最大起吊总质量、转移路径、安全联锁与冷却介质。',
   },
   {
     title: '井式燃气炉',
-    image: '/images/products/pit-furnace/pit-furnace-gas.png',
-    alt: '燃气井式炉、炉盖与燃烧排烟系统',
+    image: pitGasImage,
+    alt: '井式燃气炉的圆形炉盖升起，炉侧可见燃气管路和排烟管。',
     temperature: '按能源与排烟条件评估',
     text: '燃烧系统、排烟、安全联锁与厂房公用条件需逐项确认。',
   },
@@ -240,20 +244,20 @@ export const faqItems: PitFurnaceFaqItem[] = [
 export const relatedEquipment = [
   [
     '井式电阻炉',
-    '/images/products/pit-furnace/pit-furnace-hero.png',
+    workshopOverview.pit,
     '空气气氛井式电阻炉地坑安装场景',
     '按有效区、装炉方式和控温分区评估。',
   ],
   [
     '井式炉＋淬火槽机组',
-    '/images/products/pit-furnace/pit-furnace-quench-line.png',
-    '井式炉与淬火槽及转移机构组合',
+    pitQuenchImage,
+    '井式炉旁的淬火槽、循环泵与上方的转移吊具。',
     '同时校核起吊、转移、冷却与安全联锁。',
   ],
   [
     '井式燃气炉',
-    '/images/products/pit-furnace/pit-furnace-gas.png',
-    '燃气井式炉、炉盖与燃烧排烟系统',
+    pitGasImage,
+    '井式燃气炉的圆形炉盖升起，炉侧可见燃气管路和排烟管。',
     '按燃气、排烟和厂房公用条件评估。',
   ],
 ] as const;

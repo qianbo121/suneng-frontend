@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 export const boxFurnacePageConfig: FurnacePageConfig = {
   slug: 'box-furnace',
@@ -15,18 +15,18 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
       caption: '箱式炉全景',
     },
     {
-      src: detailImage('box-furnace', 'loading'),
-      alt: '箱式炉装料托盘进入炉膛的场景',
+      src: '/images/products/box-furnace/gallery-20261204/box-furnace-loading-v2.webp',
+      alt: '箱式炉侧开炉门前，六件齿轮放在料车的窄托盘上。',
       caption: '装料场景',
     },
     {
-      src: detailImage('box-furnace', 'lining'),
-      alt: '箱式炉耐火炉衬与加热元件制造检查场景',
+      src: '/images/products/box-furnace/gallery-20261204/box-furnace-lining-v1.webp',
+      alt: '箱式炉耐火炉衬与侧壁加热元件。',
       caption: '炉衬与元件',
     },
     {
-      src: detailImage('box-furnace', 'control'),
-      alt: '箱式炉电控柜与温度记录操作场景',
+      src: '/images/products/box-furnace/gallery-20261204/box-furnace-controls-v2.webp',
+      alt: '箱式炉电控柜与温度曲线显示屏，旁边是关闭的炉门。',
       caption: '电控与记录',
     },
   ],
@@ -82,8 +82,8 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '自然对流箱式电阻炉',
-      image: detailImage('box-furnace', 'main'),
-      alt: '箱式电阻炉、升降炉门与炉膛主场景',
+      image: workshopOverview.box,
+      alt: '箱式电阻炉的炉门向右打开，炉膛侧壁可见七排加热元件。',
       eyebrow: '周期式电阻加热',
       text: '适合工艺和装炉状态明确的中小型工件批次热处理。',
       suitable: '中小型工件、小批量、多品种周期式生产',
@@ -93,7 +93,7 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '强制循环箱式炉',
-      image: '/images/products/box-furnace/detail/10-circulation-workshop-20260915.webp',
+      image: '/images/products/box-furnace/body-20261216/fan-and-baffles.webp',
       alt: '强制循环箱式炉，带侧壁风机入口、外置驱动与炉内导流板',
       eyebrow: '循环与导流',
       text: '是否配置循环风机和导流结构，应由温度、装炉和工艺目标共同决定。',
@@ -104,8 +104,8 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '保护气氛箱式炉',
-      image: detailImage('box-furnace', 'loading'),
-      alt: '箱式炉炉门、装料托盘与炉膛场景',
+      image: '/images/products/box-furnace/body-20261216/sealed-door.webp',
+      alt: '箱式炉的炉门已关闭，左侧可见锁扣、手轮和配气仪表。',
       eyebrow: '密封与置换',
       text: '需把炉门密封、置换、排放、监测与安全联锁作为完整系统确认。',
       suitable: '对氧化、脱碳或表面状态有控制要求的工况',
@@ -115,8 +115,8 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '生产型箱式炉',
-      image: detailImage('box-furnace', 'processLine'),
-      alt: '箱式炉与淬火槽及转移机构组成的完整机组',
+      image: '/images/products/box-furnace/body-20261216/quench-transfer.webp',
+      alt: '箱式炉前的装料车、淬火槽和上方的转移吊具。',
       eyebrow: '按批次稳定生产',
       text: '围绕装炉频率、炉门动作、记录追溯与维护需求配置。',
       suitable: '批次稳定、需要工艺记录和设备联锁的生产任务',
@@ -130,8 +130,8 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
     ['工件净装载＋随炉料具', '≠', '炉底结构允许载荷'],
   ],
   boundaryImage: {
-    src: detailImage('box-furnace', 'lining'),
-    alt: '箱式炉耐火炉衬、加热元件和炉底承载结构',
+    src: '/images/products/box-furnace/gallery-20261204/box-furnace-lining-v1.webp',
+    alt: '箱式炉耐火炉衬与侧壁加热元件。',
     caption: '炉膛、炉口、承载和加热布置均需围绕有效加热区与装炉状态计算。',
   },
   boundaryFacts: [
@@ -228,21 +228,21 @@ export const boxFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '台车炉',
-      image: detailImage('trolley-furnace', 'main'),
+      image: workshopOverview.trolley,
       alt: '大型工件用台车式热处理炉',
       text: '大型重件由台车整体进出炉膛。',
       href: '/zh/products/detail/trolley-furnace',
     },
     {
       title: '井式炉',
-      image: '/images/products/pit-furnace/pit-furnace-hero.png',
+      image: workshopOverview.pit,
       alt: '长轴工件立式装炉的井式炉',
       text: '长轴与杆件优先比较竖直装炉。',
       href: '/zh/products/detail/pit-furnace',
     },
     {
       title: '网带炉',
-      image: detailImage('mesh-belt-furnace', 'main'),
+      image: workshopOverview.meshBelt,
       alt: '小型工件连续输送用网带炉',
       text: '批量稳定小件可比较连续输送。',
       href: '/zh/products/detail/mesh-belt-furnace',

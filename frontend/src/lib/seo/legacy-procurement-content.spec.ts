@@ -1,11 +1,20 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { approvedProcurementPages } from '../approved-procurement-pages';
 import { PRODUCT_DETAIL_SLUGS } from '../products/detail-slugs';
 import { industryFurnacePageConfigs } from '@/components/products/industry-furnace-detail-data';
+
+import ProductPage from '@/app/[locale]/products/detail/[slug]/page';
+import { IndustryFurnaceDetailPage } from '@/components/products/IndustryFurnaceDetailPage';
+
+vi.mock('server-only', () => ({}));
+vi.mock('react', async (original) => ({
+  ...(await original<typeof import('react')>()),
+  cache: (fn: unknown) => fn,
+}));
 
 type CategoryRoute = { category: string; target: string };
 type DetailRoute = { id: string; target: string };
@@ -48,12 +57,10 @@ describe('procurement topic additions preserve the approved bodies and truthful 
     for (const anchor of originalAnchors) expect(doc.querySelectorAll(`[id="${anchor}"]`), anchor).toHaveLength(1);
   });
 
-  it('resolves every reviewed category and detail target to an existing public page and real section', () => {
+  it('resolves every reviewed category and detail target to an existing public page and real section', async () => {
     expect(categories.routes).toHaveLength(8);
     expect(details.routes).toHaveLength(32);
     const pages = new Map(Object.values(approvedProcurementPages).map((page) => [page.path, documentOf(page.html)]));
-    const industryPageSource = readFileSync(new URL('../../components/products/IndustryFurnaceDetailPage.tsx', import.meta.url), 'utf8');
-    const productRouteSource = readFileSync(new URL('../../app/[locale]/products/detail/[slug]/page.tsx', import.meta.url), 'utf8');
     for (const { target } of [...categories.routes, ...details.routes]) {
       const url = new URL(target, 'https://www.jssngyl.cn');
       expect(url.origin, target).toBe('https://www.jssngyl.cn');
@@ -68,8 +75,10 @@ describe('procurement topic additions preserve the approved bodies and truthful 
         if (url.hash) {
           expect(url.hash, target).toBe('#selection');
           expect(Object.hasOwn(industryFurnacePageConfigs, slug), target).toBe(true);
-          expect(industryPageSource).toMatch(/<section id="selection"/);
-          expect(productRouteSource).toMatch(/if \(isIndustryFurnaceSlug\(product\.slug\)\)/);
+          // The dedicated route suite also renders this section in both languages.
+          const page = await ProductPage({ params: Promise.resolve({ locale: 'zh', slug }) });
+          expect(page.type).toBe(IndustryFurnaceDetailPage);
+          expect(page.props).toMatchObject({ slug, locale: 'zh' });
         }
       }
     }

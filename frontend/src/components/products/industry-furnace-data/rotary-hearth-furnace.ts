@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
   slug: 'rotary-hearth-furnace',
@@ -15,18 +15,18 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
       caption: '转底炉全景',
     },
     {
-      src: detailImage('rotary-hearth-furnace', 'loading'),
-      alt: '转底炉工件装料与回转炉底进料场景',
+      src: '/images/products/rotary-hearth-furnace/gallery-20261204/rotary-hearth-furnace-loading-v2.webp',
+      alt: '环形钢件放在炉内右侧的回转炉底上，与炉口门槛和中心炉墙之间都留有空隙。',
       caption: '装料与转运',
     },
     {
-      src: detailImage('rotary-hearth-furnace', 'lining'),
-      alt: '转底炉炉衬、加热元件与环形炉底制造检查场景',
+      src: '/images/products/rotary-hearth-furnace/gallery-20261204/rotary-hearth-furnace-lining-v2.webp',
+      alt: '环形耐火炉底在固定门槛后方转过中心炉墙，炉口前沿可见弧形间隙。',
       caption: '炉衬与炉底',
     },
     {
-      src: detailImage('rotary-hearth-furnace', 'control'),
-      alt: '转底炉电控柜与温度记录操作场景',
+      src: '/images/products/rotary-hearth-furnace/gallery-20261204/rotary-hearth-furnace-controls.webp',
+      alt: '转底炉电控柜与温度曲线屏，旁边可见圆形炉体和升降炉门。',
       caption: '电控与记录',
     },
   ],
@@ -83,7 +83,7 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '电加热转底炉',
-      image: detailImage('rotary-hearth-furnace', 'main'),
+      image: workshopOverview.rotaryHearth,
       alt: '转底式热处理炉与回转炉底驱动主场景',
       eyebrow: '分区电阻加热',
       text: '按环形有效区、工位停留和热负荷配置加热分区。',
@@ -94,7 +94,7 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '燃气转底炉',
-      image: detailImage('rotary-hearth-furnace', 'gas'),
+      image: '/images/products/rotary-hearth-furnace/body-20261216/gas-manifold.webp',
       alt: '燃气转底炉、圆形炉体与燃烧排烟系统',
       eyebrow: '燃烧、炉压与排烟',
       text: '燃烧器、排烟、炉压和旋转密封需整体设计。',
@@ -105,8 +105,8 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '步进分度转底炉',
-      image: detailImage('rotary-hearth-furnace', 'lining'),
-      alt: '转底炉炉衬、加热元件与环形炉底结构',
+      image: '/images/products/rotary-hearth-furnace/gallery-20261204/rotary-hearth-furnace-loading-v2.webp',
+      alt: '环形钢件放在炉内右侧的回转炉底上，与炉口门槛和中心炉墙之间都留有空隙。',
       eyebrow: '工位停留与分度',
       text: '按工位角度、停留时间、加减速和上下料窗口组织节拍。',
       suitable: '需要固定工位停留和机械上下料的工件',
@@ -116,8 +116,8 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '大型自动化转底炉',
-      image: detailImage('rotary-hearth-furnace', 'processLine'),
-      alt: '转底炉完整机组与自动化上下料配套工位',
+      image: '/images/products/rotary-hearth-furnace/body-20261216/loading-cell.webp',
+      alt: '转底炉炉口前的环件料台和机械臂。',
       eyebrow: '炉体＋上下料自动化',
       text: '炉底、机械手、输送、检测与冷却按统一工位节拍联动。',
       suitable: '批量稳定、工位清晰的自动化热处理任务',
@@ -131,8 +131,8 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
     ['单件质量 × 工位数', '≠', '炉底驱动设计载荷'],
   ],
   boundaryImage: {
-    src: detailImage('rotary-hearth-furnace', 'lining'),
-    alt: '转底炉炉衬、加热元件、回转炉底与密封结构',
+    src: '/images/products/rotary-hearth-furnace/gallery-20261204/rotary-hearth-furnace-lining-v2.webp',
+    alt: '环形耐火炉底在固定门槛后方转过中心炉墙，炉口前沿可见弧形间隙。',
     caption: '有效环带、工位布置、炉底支承、驱动扭矩与旋转密封应分别校核。',
   },
   boundaryFacts: [
@@ -225,21 +225,21 @@ export const rotaryHearthFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '推杆炉',
-      image: detailImage('pusher-furnace', 'main'),
+      image: workshopOverview.pusher,
       alt: '料盘直线推进的推杆炉',
       text: '料盘直线节拍推进可比较推杆炉。',
       href: '/zh/products/detail/pusher-furnace',
     },
     {
       title: '辊底炉',
-      image: detailImage('roller-hearth-furnace', 'main'),
+      image: workshopOverview.rollerHearth,
       alt: '辊道直线连续输送的辊底炉',
       text: '规整长件可比较辊道输送。',
       href: '/zh/products/detail/roller-hearth-furnace',
     },
     {
       title: '台车炉',
-      image: detailImage('trolley-furnace', 'main'),
+      image: workshopOverview.trolley,
       alt: '大型重件周期式处理台车炉',
       text: '多品种大型重件可比较周期式台车装炉。',
       href: '/zh/products/detail/trolley-furnace',

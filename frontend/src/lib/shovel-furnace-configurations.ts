@@ -21,27 +21,27 @@ export const shovelGalleryImages = [
     },
   },
   {
-    src: `${shovelGalleryDirectory}/02-loading-clean-v2.webp`,
+    src: '/images/products/shovel-furnace/gallery-20261204/fork-quench-fork-loading.webp',
     caption: { zh: '铲齿托料', en: 'Fork-supported long bars' },
     alt: {
-      zh: '铲齿在炉前水槽上方托住成束长棒料，后方可见炉口与炉内垫块。',
-      en: 'Forks support a bundle of long bars above the front quench tank, with the furnace opening and hearth supports behind.',
+      zh: '铲齿在炉前水槽上方托住一束长棒料，棒料横放在铲齿上。',
+      en: 'Forks support a bundle of long bars laid crosswise above the quench tank at the furnace opening.',
     },
   },
   {
-    src: `${shovelGalleryDirectory}/03-front-quench-clean-v2.webp`,
+    src: '/images/products/shovel-furnace/gallery-20261204/fork-quench-front.webp',
     caption: { zh: '车间正面全景', en: 'Front view in the workshop' },
     alt: {
-      zh: '从正面可见炉门、双立柱叉料车和炉前水槽，六根铲齿在水面上方托着长棒料。',
-      en: 'Front view of the open furnace, twin-mast carriage and quench tank, with six forks supporting long bars above the water.',
+      zh: '从正面可见炉口、双立柱叉料车和炉前水槽，六根铲齿托着一束长棒料。',
+      en: 'Front view of the furnace opening, twin-mast carriage and quench tank, with six forks supporting a bundle of long bars.',
     },
   },
   {
-    src: `${shovelGalleryDirectory}/04-workshop-side-six-forks.webp`,
+    src: '/images/products/shovel-furnace/gallery-20261204/fork-quench-tank-rails.webp',
     caption: { zh: '炉前水槽与轨道', en: 'Quench tank and carriage rails' },
     alt: {
-      zh: '从侧前方可见水槽两侧的轨道和叉料车，成束长棒料横放在铲齿上。',
-      en: 'Three-quarter view of the quench tank and the rails on either side, with the carriage supporting a bundle of long bars on its forks.',
+      zh: '从侧前方可见炉前水槽、两侧行走轨道和装有长棒料的叉料车。',
+      en: 'Three-quarter view of the quench tank, side rails and fork carriage carrying long bars.',
     },
   },
 ];

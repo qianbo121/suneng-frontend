@@ -1,5 +1,5 @@
 import type { FurnacePageConfig } from './types';
-import { commonStandards, cutawayCallout, detailImage } from './shared';
+import { commonStandards, cutawayCallout, detailImage, workshopOverview } from './shared';
 
 export const bellFurnacePageConfig: FurnacePageConfig = {
   slug: 'bell-furnace',
@@ -16,19 +16,19 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
       caption: '罩式炉与固定炉台',
     },
     {
-      src: detailImage('bell-furnace', 'loading'),
-      alt: '罩式炉炉罩吊装与固定炉台装料场景',
+      src: '/images/products/bell-furnace/gallery-20261204/bell-furnace-loading-v2.webp',
+      alt: '钢卷居中放在固定炉台的深色承载板上，外圈耐火材料和上方升起的炉罩清晰可见。',
       caption: '吊装与装料',
     },
     {
-      src: '/images/products/bell-furnace/detail/03-lining-heating-v2.webp',
+      src: '/images/products/bell-furnace/gallery-20261204/bell-furnace-lining.webp',
       unoptimized: true,
-      alt: '加热罩卧放在维护支架上，展示深筒炉衬与轴向布置的加热元件',
+      alt: '炉罩卧放在检修支架上，从罩口可见圆筒形耐火炉衬和加热元件。',
       caption: '炉衬与元件（维护支承）',
     },
     {
-      src: detailImage('bell-furnace', 'control'),
-      alt: '罩式炉电控柜与温度记录操作场景',
+      src: '/images/products/bell-furnace/gallery-20261204/bell-furnace-controls.webp',
+      alt: '罩式炉旁的电控柜与温度曲线屏，后方可见升起的炉罩和固定炉台。',
       caption: '电控与记录',
     },
   ],
@@ -89,8 +89,8 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
   solutions: [
     {
       title: '空气气氛罩式炉',
-      image: '/images/products/bell-furnace/detail/08-air-atmosphere-20260915.webp',
-      alt: '空气气氛罩式炉，加热罩直接覆盖固定炉台上的环件',
+      image: '/images/products/bell-furnace/body-20261216/open-hood.webp',
+      alt: '罩式炉加热罩升起，环件放在固定炉台中央，四周露出承载板和耐火圈。',
       eyebrow: '常规批次热处理',
       text: '适合不需要专用保护气氛的堆垛或料框装载任务。',
       suitable: '盘卷、环件或料框装载的常规热处理',
@@ -100,7 +100,7 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '保护气氛罩式炉',
-      image: '/images/products/bell-furnace/detail/01-main-scene-v3.webp',
+      image: '/images/products/bell-furnace/body-20261216/inner-cover.webp',
       alt: '保护气氛罩式炉，金属内罩位于固定炉台与提起的加热罩之间',
       eyebrow: '内罩、密封与置换',
       text: '需按气氛成分、表面质量和安全要求配置完整系统。',
@@ -111,8 +111,8 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '强制循环罩式炉',
-      image: '/images/products/bell-furnace/detail/11-circulation-workshop-20260915.webp',
-      alt: '罩式炉循环装置，炉台风机和下置电机旁放置内罩与加热罩',
+      image: '/images/products/bell-furnace/body-20261216/circulation-base.webp',
+      alt: '罩式炉炉台的循环风机和下置电机，旁边放有导流盘。',
       eyebrow: '循环与导流',
       text: '风机、导流和堆垛通道需按工况与温度等级校核。',
       suitable: '需要加强堆垛间对流换热的工况',
@@ -122,7 +122,7 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
     },
     {
       title: '多炉台生产组织',
-      image: detailImage('bell-furnace', 'processLine'),
+      image: '/images/products/bell-furnace/body-20261216/multiple-bases.webp',
       alt: '罩式炉多炉台退火生产组织场景',
       eyebrow: '加热罩与炉台匹配',
       text: '多炉台、加热罩和冷却罩数量按生产节拍与物流核算。',
@@ -137,9 +137,9 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
     ['工件净装载＋料具', '≠', '炉台与吊装系统校核载荷'],
   ],
   boundaryImage: {
-    src: '/images/products/bell-furnace/detail/03-lining-heating-v2.webp',
+    src: '/images/products/bell-furnace/gallery-20261204/bell-furnace-lining.webp',
     unoptimized: true,
-    alt: '罩式炉炉罩耐火炉衬与加热元件制造检查场景',
+    alt: '炉罩卧放在检修支架上，从罩口可见圆筒形耐火炉衬和加热元件。',
     caption: '装料包络、有效区、炉台承载和炉罩开启净空应分别定义。',
   },
   boundaryFacts: [
@@ -244,21 +244,21 @@ export const bellFurnacePageConfig: FurnacePageConfig = {
   related: [
     {
       title: '箱式炉',
-      image: detailImage('box-furnace', 'main'),
+      image: workshopOverview.box,
       alt: '中小型工件用箱式炉',
       text: '炉门装卸任务可比较箱式结构。',
       href: '/zh/products/detail/box-furnace',
     },
     {
       title: '井式炉',
-      image: '/images/products/pit-furnace/pit-furnace-hero.png',
+      image: workshopOverview.pit,
       alt: '长轴工件立式装炉的井式炉',
       text: '长轴与杆件可比较竖直装炉。',
       href: '/zh/products/detail/pit-furnace',
     },
     {
       title: '台车炉',
-      image: detailImage('trolley-furnace', 'main'),
+      image: workshopOverview.trolley,
       alt: '大型重件用台车炉',
       text: '大型重件可比较台车整体进出。',
       href: '/zh/products/detail/trolley-furnace',

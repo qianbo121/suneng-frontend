@@ -1,7 +1,6 @@
 import { corePageText, localizeCoreValue } from '@/lib/core-page-localization';
 import type { Locale } from '@/types/site';
 import { isWithdrawnTechnicalPath, isHiddenCaseEntry } from '@/lib/publication-scope';
-import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { HiArrowRight } from 'react-icons/hi2';
@@ -18,7 +17,7 @@ import { getTrolleyProcurementResources } from '@/lib/trolley-procurement-resour
 import { getCaseArticle } from '@/lib/cases/server';
 import { HomepageLeadForm } from '@/components/home/HomepageLeadForm';
 import { Breadcrumb } from '@/components/layout/Breadcrumb';
-import { ProductQuoteScrollButton } from '@/components/products/ProductLeadForm';
+import { FurnaceDataTable, FurnaceQuoteAction, Panel, SectionHeader } from './FurnaceDetailSections';
 import { getFaqJsonLd, getProductDetailJsonLd } from '@/lib/seo/jsonld';
 import { homeSingleFurnaces } from '@/lib/home-product-types';
 import { getHomepageFurnaceImage } from '@/lib/home-furnace-images';
@@ -45,19 +44,6 @@ const sectionNav = [
   ['related', '相关资料'],
   ['inquiry', '提交工况'],
 ] as const;
-
-function SectionHeader({ title, description }: { title: string; description?: string }) {
-  return (
-    <header className={styles.sectionHeader}>
-      <h2>{title}</h2>
-      {description ? <p>{description}</p> : null}
-    </header>
-  );
-}
-
-function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`${styles.panel} ${className}`}>{children}</div>;
-}
 
 export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: IndustryFurnaceSlug; locale?: Locale }) {
   const t = (text: string) => corePageText(text, locale);
@@ -162,14 +148,7 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
             <h1>{config.title}</h1>
             {['box-furnace', 'rotary-hearth-furnace'].includes(slug) && (
               <div className={styles.mobileHeroAction}>
-                <ProductQuoteScrollButton
-                  locale={locale}
-                  label={t("提交工况，获取选型建议")}
-                  className={styles.primaryButton}
-                  updateHash
-                  variant="hero"
-                  anchorId="inquiry"
-                />
+                <FurnaceQuoteAction locale={locale} />
               </div>
             )}
             <p className={styles.heroDescription}>{config.description}</p>
@@ -194,14 +173,7 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
             </ProductHeroDetails>
 
             <div className={`${styles.heroActions} ${['box-furnace', 'rotary-hearth-furnace'].includes(slug) ? styles.heroActionsWithMobileAction : ''}`}>
-              <ProductQuoteScrollButton
-                locale={locale}
-                label={t("提交工况，获取选型建议")}
-                className={styles.primaryButton}
-                updateHash
-                variant="hero"
-                anchorId="inquiry"
-              />
+              <FurnaceQuoteAction locale={locale} />
               <a href="#selection" className={styles.secondaryButton}>
                 {t("查看典型配置")}</a>
             </div>
@@ -426,23 +398,7 @@ export function IndustryFurnaceDetailPage({ slug, locale = 'zh' }: { slug: Indus
             </div>
 
             <div className={`${styles.tableScroll} ${styles.dataListScroll}`}>
-              <table className={styles.dataTable}>
-                <caption>{t("形成有效方案前必须拿到的数据")}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{t("数据分组")}</th>
-                    <th scope="col">{t("需要确认的内容")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {config.requiredData.map(([group, content]) => (
-                    <tr key={group}>
-                      <th scope="row">{group}</th>
-                      <td>{content}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <FurnaceDataTable locale={locale} rows={config.requiredData} />
             </div>
 
             <div className={styles.standardGrid}>
