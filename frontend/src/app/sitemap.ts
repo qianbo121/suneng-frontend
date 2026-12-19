@@ -2,7 +2,7 @@ import { bilingualInfographicSlugs, chineseOnlyInfographicSlugs } from '@/lib/ne
 import { reviewedNewsImage } from '@/lib/news-display-revisions';
 import { isWithdrawnTechnicalPath } from '@/lib/publication-scope';
 import { getEnglishCases } from '@/lib/cases/english';
-import { englishSolutions } from '@/lib/english-solutions';
+import { fixedPageLocales } from '@/lib/fixed-page-publication';
 import { unstable_cache } from 'next/cache';
 import { getPublicCases } from '@/lib/cases/server';
 import type { MetadataRoute } from 'next';
@@ -41,21 +41,8 @@ const beijingCalendarDay = new Intl.DateTimeFormat('en-CA', {
 const sitemapLocales: Locale[] = ['zh', 'en'];
 const zhOnlyLocales: Locale[] = ['zh'];
 const bilingualInfographicPaths = bilingualInfographicSlugs.map((slug) => `/infographics/${slug}`);
-const englishStaticPaths = new Set([
-  ...bilingualInfographicPaths,
-  '/inquiry',
-  '/case',
-  '/',
-  '/solutions',
-  '/products',
-  '/products/detail/fastener-quench-temper-line/cqi-9',
-  '/service',
-  '/service/installation-after-sales',
-  '/service/furnace-relocation-restart',
-  '/service/selection-retrofit-guide',
-  '/news',
-  '/about',
-]);
+// These indexes have separate route and publication guards below.
+const separateIndexes = new Set(['/', '/case', '/solutions', '/news']);
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -174,7 +161,7 @@ function collectStaticRoutes(): MetadataRoute.Sitemap {
   ];
 
   for (const item of staticPaths) {
-    const locales = englishStaticPaths.has(item.path) ? sitemapLocales : zhOnlyLocales;
+    const locales = separateIndexes.has(item.path) ? sitemapLocales : fixedPageLocales(item.path);
     for (const locale of locales) {
       routes.push(
         route(localizedPath(locale, item.path), {
@@ -189,7 +176,7 @@ function collectStaticRoutes(): MetadataRoute.Sitemap {
     }
   }
 
-  const guideAndZhOnlyStaticPaths: Array<{
+  const guidePaths: Array<{
     path: string;
     changeFrequency: SitemapEntry['changeFrequency'];
     priority: number;
@@ -274,17 +261,8 @@ function collectStaticRoutes(): MetadataRoute.Sitemap {
     },
   ];
 
-  const englishGuidePaths = new Set([
-    '/articles/gongye-lu-baojia-canshu',
-    '/articles/laojiu-rechuli-lu-daxiu-haishi-maixin',
-    '/service/industrial-furnace-parts-purchasing',
-    '/articles/special-industrial-furnace-procurement-assessment',
-    '/products/detail/copper-wire-annealing-line/inquiry-checklist',
-    '/service/furnace-renovation-overhaul',
-    ...englishSolutions.map((item) => `/solutions/${item.slug}`),
-  ]);
-  for (const item of guideAndZhOnlyStaticPaths) {
-    const locales = englishGuidePaths.has(item.path) ? sitemapLocales : zhOnlyLocales;
+  for (const item of guidePaths) {
+    const locales = fixedPageLocales(item.path);
     for (const locale of locales) {
       // English pages are new local content; do not invent a deployed revision date.
       const modified = locale === 'en' ? undefined : item.lastModified;
