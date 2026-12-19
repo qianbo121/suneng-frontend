@@ -338,6 +338,14 @@ describe('verified original-PHP product redirects', () => {
       expect(config.split(stripIllustrationRedirect)).toHaveLength(2);
     }
     baseline = baseline.replace(stripIllustrationRedirect, '');
+    // Pin the exact public logging additions and their location before comparing the original template.
+    const logAnchor = '  map $request_uri $site_log_request_uri {\n    default "$uri?[redacted]";\n    "~^[^?]*$" $request_uri;\n';
+    const parts = baseline.split(logAnchor);
+    expect(parts).toHaveLength(2);
+    const publicLogRows = parts[1].split('\n', 3).join('\n') + '\n';
+    expect(createHash('sha256').update(publicLogRows).digest('hex'))
+      .toBe('8ffaca79ee53c4af907a4d43e9f8bf86d6efd58064e157ec89e7c60d77bac13f');
+    baseline = parts[0] + logAnchor + parts[1].slice(publicLogRows.length);
     // Same redirect baseline, with the owner-approved legacy admin retirement
     // and factory dynamic upstream recovery applied; redirect rules are unchanged.
     // The snapshot includes Baidu logging and the Shuju Excel upload size limit;
