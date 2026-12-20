@@ -4,6 +4,7 @@ import { PUBLIC_CASE_SLUGS, PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public
 
 /** The default remains closed; the owner approved the listed Chinese guides. */
 export const TECHNICAL_CONTENT_PUBLISHED = false;
+// An English translation requires explicit approval, even when the Chinese guide is public.
 export const APPROVED_GUIDE_PATHS: ReadonlySet<string> = new Set(approvedGuidePaths);
 /** Additional exact Chinese procurement pages approved separately from the eleven guides. */
 export const APPROVED_PROCUREMENT_PATHS: ReadonlySet<string> = new Set([
@@ -25,23 +26,21 @@ const englishGuidePaths = new Set<string>([
   '/zh/solutions/jiangsu-gongye-lu-changjia',
   '/zh/solutions/rechuli-lu-changjia',
 ]);
-const englishProcurementPaths = new Set([
-  '/zh/articles/special-industrial-furnace-procurement-assessment',
-  '/zh/service/industrial-furnace-parts-purchasing',
-]);
+
+export function isPublishedGuide(locale: string, chinesePath: string): boolean {
+  if (!APPROVED_GUIDE_PATHS.has(chinesePath)) return false;
+  return locale === 'zh' || (locale === 'en' && englishGuidePaths.has(chinesePath));
+}
 
 export function isPublishedProcurementPage(locale: string, chinesePath: string): boolean {
-  if (locale === 'en') return englishProcurementPaths.has(chinesePath);
-  return locale === 'zh' && APPROVED_PROCUREMENT_PATHS.has(chinesePath);
+  return (locale === 'zh' || locale === 'en') && APPROVED_PROCUREMENT_PATHS.has(chinesePath);
 }
+
 function isApprovedChinesePath(path: string): boolean {
   return APPROVED_GUIDE_PATHS.has(path) || APPROVED_PROCUREMENT_PATHS.has(path);
 }
-export function isPublishedGuide(locale: string, chinesePath: string): boolean {
-  return locale === 'en' ? englishGuidePaths.has(chinesePath) : locale === 'zh' && APPROVED_GUIDE_PATHS.has(chinesePath);
-}
 export function hasPublishedGuides(locale: string, section: 'articles' | 'solutions'): boolean {
-  return approvedGuidePaths.some((path) => path.startsWith(`/zh/${section}/`) && isPublishedGuide(locale, path));
+  return Array.from(APPROVED_GUIDE_PATHS).some((path) => path.startsWith(`/zh/${section}/`) && isPublishedGuide(locale, path));
 }
 
 const SITE_HOSTS = ['www.jssngyl.cn', 'jssngyl.cn', 'localhost', '127.0.0.1'];
@@ -129,7 +128,7 @@ export function isWithdrawnRequestPath(pathname: string): boolean {
   const canonical = routablePathname(pathname).replace(/\/+$/, '');
   if (canonical.startsWith('/en/')) {
     const zhPath = '/zh/' + canonical.slice(4);
-    if (englishGuidePaths.has(zhPath) || englishProcurementPaths.has(zhPath)) {
+    if (isPublishedGuide('en', zhPath) || isPublishedProcurementPage('en', zhPath)) {
       return pathname.replace(/\/+$/, '') !== canonical;
     }
   }

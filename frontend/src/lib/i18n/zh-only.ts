@@ -1,15 +1,9 @@
-import { isWithdrawnTechnicalPath, isPublishedGuide } from '@/lib/publication-scope';
+import { isWithdrawnTechnicalPath } from '@/lib/publication-scope';
 import { PUBLIC_ENGLISH_CASE_SLUGS } from '@/lib/cases/public-case-allowlist';
-import { chineseOnlyInfographicSlugs } from '@/lib/news-content-type';
+import { fixedPageLocales } from '@/lib/fixed-page-publication';
 import type { Locale } from '@/types/site';
 
-/**
- * Pages that exist only in Chinese — their /en/* routes 404 by design (either
- * an app/en/<path>/route.ts stub or a notFound() in the [locale] page). Paths
- * are locale-agnostic (no /zh or /en prefix). Keep in sync with the zh-only
- * entries in app/sitemap.ts.
- */
-export const ZH_ONLY_PATHS = new Set(chineseOnlyInfographicSlugs.map((slug) => '/infographics/' + slug));
+export { ZH_ONLY_PATHS } from '@/lib/fixed-page-publication';
 
 function stripLocale(path: string): string {
   const stripped = path.replace(/^\/(zh|en)(?=\/|$)/, '');
@@ -22,7 +16,9 @@ export function isZhOnlyPath(path: string): boolean {
   // English case pages exist only for owner-approved English copies; the server
   // also checks source publication and fingerprints before serving any body.
   if (pathname === '/case') return PUBLIC_ENGLISH_CASE_SLUGS.size === 0;
-  return (isPublishedGuide('zh', `/zh${pathname}`) && !isPublishedGuide('en', `/zh${pathname}`)) || ZH_ONLY_PATHS.has(pathname) || (pathname.startsWith('/case/') && !PUBLIC_ENGLISH_CASE_SLUGS.has(pathname.slice('/case/'.length)));
+  if (pathname.startsWith('/case/')) return !PUBLIC_ENGLISH_CASE_SLUGS.has(pathname.slice('/case/'.length));
+  const locales = fixedPageLocales(pathname);
+  return locales.includes('zh') && !locales.includes('en');
 }
 
 /**
