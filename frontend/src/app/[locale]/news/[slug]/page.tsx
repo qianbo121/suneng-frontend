@@ -153,7 +153,9 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const image = resolveNewsImage(article, {
     locale: currentLocale,
   });
-  const { html, byline } = getNewsArticleContent(currentLocale, article, { coverImage: image });
+  // Neither locale renders a separate cover above the body. Keep inline images
+  // in their original positions, even when a card uses the same image.
+  const { html, byline } = getNewsArticleContent(currentLocale, article);
   const newsLabel = NEWS_LABEL[currentLocale];
   const contentId = `news-body-${article.id}`;
   const modifiedTime = getNewsContentModifiedTime(article, currentLocale);
