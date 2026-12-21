@@ -5,7 +5,8 @@ import { expect, it, vi } from 'vitest';
 import type { NewsApiItem } from '@/types/news';
 import NewsDetailPage from './page';
 import styles from './NewsDetailPage.module.css';
-import { getNewsDetailPageData } from '@/lib/news';
+import { getNewsDetailPageData, mapNewsCard } from '@/lib/news';
+import { NewsArticleContent } from '@/components/news/NewsArticleContent';
 
 vi.mock('server-only', () => ({}));
 vi.mock('react', async (original) => ({ ...(await original<typeof import('react')>()), cache: (fn: unknown) => fn }));
@@ -36,6 +37,61 @@ function findMain(node: ReactNode): Element | undefined {
   if (node.type === 'div' && node.props.className === styles.main) return node;
   return findMain(node.props.children);
 }
+
+function findBody(node: ReactNode): string | undefined {
+  if (Array.isArray(node)) return node.map(findBody).find((value) => value !== undefined);
+  if (!isValidElement<{ children?: ReactNode; html?: string }>(node)) return;
+  return node.type === NewsArticleContent ? node.props.html : findBody(node.props.children);
+}
+
+it.each([
+  ['shared image only', ['/images/cover.webp']],
+  ['shared image and diagram', ['/images/cover.webp', '/images/detail.webp']],
+  ['different image', ['/images/detail.webp']],
+  ['text only', []],
+] as const)('preserves English body image order and the separate card cover for %s', async (_, images) => {
+  const item = {
+    ...article,
+    englishCoverImage: '/images/cover.webp',
+    contentEn: '<p>Before</p>' + images.map((src) => `<figure><img src="${src}" alt="Illustration"></figure>`).join('') + '<p>After</p>',
+  };
+  vi.mocked(getNewsDetailPageData).mockResolvedValue({ article: item, error: null });
+  const page = await NewsDetailPage({ params: Promise.resolve({ locale: 'en', slug: item.slug }) });
+  const body = findBody(findMain(page));
+  expect(body).toBeDefined();
+  const container = document.createElement('div');
+  container.innerHTML = body!;
+  expect(Array.from(container.querySelectorAll('img'), (image) => image.getAttribute('src'))).toEqual(images);
+  expect(container.textContent).toContain('Before');
+  expect(container.textContent).toContain('After');
+  expect(mapNewsCard('en', item).image).toBe(item.englishCoverImage);
+});
+
+it.each(['zh', 'en'] as const)('preserves a shared cover in the %s body without adding another copy', async (locale) => {
+  const coverImage = '/images/original.webp';
+  const content = `<p>Body</p><figure><img src="${coverImage}" alt="Cover"></figure><img src="/images/detail.webp" alt="Detail">`;
+  const item = { ...article, coverImage, contentZh: content, contentEn: content };
+  vi.mocked(getNewsDetailPageData).mockResolvedValue({ article: item, error: null });
+  const page = await NewsDetailPage({ params: Promise.resolve({ locale, slug: item.slug }) });
+  const body = findBody(findMain(page));
+  const container = document.createElement('div');
+  container.innerHTML = body!;
+  expect(Array.from(container.querySelectorAll('img'), (image) => image.getAttribute('src'))).toEqual([
+    coverImage,
+    '/images/detail.webp',
+  ]);
+  expect(mapNewsCard(locale, item).image).toBe(coverImage);
+});
+
+it.each(['zh', 'en'] as const)('does not insert the card cover into a text-only %s article', async (locale) => {
+  const item = { ...article, coverImage: '/images/original.webp' };
+  vi.mocked(getNewsDetailPageData).mockResolvedValue({ article: item, error: null });
+  const page = await NewsDetailPage({ params: Promise.resolve({ locale, slug: item.slug }) });
+  const body = findBody(findMain(page));
+  expect(body).toBeDefined();
+  expect(body).not.toContain('<img');
+  expect(mapNewsCard(locale, item).image).toBe(item.coverImage);
+});
 
 it.each(['zh', 'en'])('preserves the %s article DOM when its sidebar resolves during hydration replay', async (locale) => {
   vi.mocked(getNewsDetailPageData).mockResolvedValue({ article, error: null });
