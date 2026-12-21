@@ -28,10 +28,27 @@ function regexRule(code: string, pattern: RegExp): NewsPublicationRule {
   return { code, test: (text) => pattern.test(text) };
 }
 
-function affirmativeClaimRule(code: string, pattern: RegExp): NewsPublicationRule {
+// Match only a complete definition or a labelled reference. Do not skip a
+// paragraph, an article, or an arbitrary link containing an accreditation claim.
+const NADCAP_DEFINITION =
+  /(?:^|<p>|[.!?] +)Nadcap is an accreditation program for critical processes(?:, including heat treatment)?\.(?=\s|<\/p>|$)/gim;
+const PRI_REFERENCE =
+  /(<p>Related public sources: (?:<a href="[^"<>\n]+"[^<>\n]*>[^<>\n]+<\/a>, )*)<a href="https:\/\/www\.p-r-i\.org\/nadcap\/accreditation\?lang=en"(?: target="_blank")?(?: rel="noopener noreferrer")?>PRI Nadcap accreditation<\/a>(?=, <a href="|\.|<\/p>)/g;
+
+// Both verbs share "does not". Require a complete sentence, a second verb
+// governed by "or" and no change of subject. Leave other claims in place.
+const COORDINATED_SCOPE_DENIAL =
+  /(?:^|<p>|[.!?] +)Suneng does not (?:provide|offer) per-piece subcontract (?:heat )?treatment or (?:present itself|offer projects|commit to projects) as an engineering, procurement and construction general contractor\.(?=\s|<\/p>|$)/gim;
+
+function affirmativeClaimRule(
+  code: string,
+  pattern: RegExp,
+  claims: (text: string) => string = (text) => text,
+): NewsPublicationRule {
   return {
     code,
-    test: (text) => {
+    test: (raw) => {
+      const text = claims(raw);
       const flags = pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`;
       const matcher = new RegExp(pattern.source, flags);
 
@@ -78,6 +95,7 @@ export const NEWS_PUBLICATION_REDLINE_RULES: readonly NewsPublicationRule[] = [
       `(?:(?:通过|获得|取得|持有|具备|是|为|系|拥有|属于)${CLAUSE_BREAK}{0,12}(?:AMS\\s*2750|Nadcap|CQI\\s*[-－]?\\s*9|军工(?:产品)?(?:资质|认证)|军品资质|航空航天特殊工艺认证)|(?:AMS\\s*2750|Nadcap|CQI\\s*[-－]?\\s*9|军工(?:产品)?资质|军品资质)${CLAUSE_BREAK}{0,12}(?:认证企业|认证供应商|资质单位|认证单位|持证企业)|(?:holds?|has|possesses?|certified(?:\\s+to)?|accredited(?:\\s+for)?)${CLAUSE_BREAK}{0,20}(?:AMS\\s*2750|Nadcap|CQI\\s*[-－]?\\s*9|military(?:-product)?\\s+(?:qualification|certification)|aerospace\\s+special-process\\s+certification)|(?:AMS\\s*2750|Nadcap|CQI\\s*[-－]?\\s*9)${CLAUSE_BREAK}{0,12}(?:certified|accredited|certification|accreditation|qualification))`,
       'i',
     ),
+    (text) => text.replace(NADCAP_DEFINITION, '\n').replace(PRI_REFERENCE, '$1\n'),
   ),
   affirmativeClaimRule(
     'unverified_epc_scope',
@@ -85,6 +103,7 @@ export const NEWS_PUBLICATION_REDLINE_RULES: readonly NewsPublicationRule[] = [
       `(?:(?:承接|提供|开展|具备|作为|担任|是|为|系|拥有|属于)${CLAUSE_BREAK}{0,12}(?:EPC|工程总承包)|(?:EPC|工程总承包)${CLAUSE_BREAK}{0,12}(?:总承包单位|总承包商|承包单位|资质单位|服务商)|(?:undertakes?|provides?|offers?|acts?\\s+as|serves?\\s+as)${CLAUSE_BREAK}{0,20}(?:EPC|engineering,?\\s+procurement\\s+and\\s+construction)|(?:EPC|engineering,?\\s+procurement\\s+and\\s+construction)${CLAUSE_BREAK}{0,12}(?:contractor|services?|capability))`,
       'i',
     ),
+    (text) => text.replace(COORDINATED_SCOPE_DENIAL, '\n'),
   ),
   affirmativeClaimRule(
     'unverified_heat_treatment_processing_scope',

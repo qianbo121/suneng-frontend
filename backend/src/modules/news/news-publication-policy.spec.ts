@@ -76,3 +76,63 @@ describe('news publication fact policy', () => {
     expect(() => assertNewsPublicationPolicy({ contentZh: claim })).toThrow(ConflictException);
   });
 });
+
+describe('neutral explanations and coordinated denials', () => {
+  const definition =
+    'Nadcap is an accreditation program for critical processes, including heat treatment.';
+  const source =
+    '<a href="https://www.p-r-i.org/nadcap/accreditation?lang=en" rel="noopener noreferrer">PRI Nadcap accreditation</a>';
+  const reading =
+    '<p>Related public sources: <a href="https://example.org/">Example</a>, ' + source + '.</p>';
+  const contractor = 'engineering, procurement and construction general contractor';
+  const denials = [
+    'Suneng does not provide per-piece subcontract heat treatment or present itself as an ',
+    'Suneng does not provide per-piece subcontract heat treatment or offer projects as an ',
+    'Suneng does not offer per-piece subcontract treatment or commit to projects as an ',
+  ].map((prefix) => prefix + contractor + '.');
+  const cert = 'unverified_special_process_certification';
+  const scope = 'unverified_epc_scope';
+  const blocked = (contentEn: string) => findNewsPublicationPolicyViolations({ contentEn });
+
+  it.each([definition, reading, ...denials])('accepts neutral text %s', (text) => {
+    expect(blocked(text)).toEqual([]);
+  });
+
+  it.each([
+    '<p>' + definition + ' Suneng has Nadcap accreditation.</p>',
+    '<p>Suneng is Nadcap accredited. ' + definition + '</p>',
+    reading + '<p>We hold Nadcap certification.</p>',
+    '<p>Suneng holds ' + source + '.</p>',
+    reading.replace('www.p-r-i.org', 'example.org'),
+    reading.replace('>PRI Nadcap accreditation', '>Suneng has Nadcap accreditation'),
+    '<p>Nadcap is an accreditation held by Suneng.</p>',
+  ])('still checks credentials in %s', (text) => {
+    expect(blocked(text)).toContain(cert);
+  });
+
+  it.each(denials)('only excludes the negative sentence %s', (text) => {
+    expect(blocked(text.replace('does not ', ''))).toContain(scope);
+    expect(blocked(text.replace(' or ', ' but does '))).toContain(scope);
+    expect(blocked('<p>' + text + ' Suneng provides EPC services.</p>')).toContain(scope);
+    expect(blocked('<p>Suneng acts as an EPC contractor. ' + text + '</p>')).toContain(scope);
+    expect(
+      blocked(text.replace(' or ', ' or another company acts as an EPC contractor and ')),
+    ).toContain(scope);
+    expect(
+      findNewsPublicationPolicyViolations({
+        contentEn: text,
+        seoTitleEn: 'Suneng is an EPC contractor',
+      }),
+    ).toContain(scope);
+  });
+
+  it('keeps different rules and fields independent', () => {
+    expect(
+      findNewsPublicationPolicyViolations({
+        titleZh: '已通过 AMS 2750 认证',
+        contentEn: reading + '<p>' + denials[0] + '</p>',
+        summaryEn: 'Suneng is an EPC contractor.',
+      }),
+    ).toEqual([cert, scope]);
+  });
+});
