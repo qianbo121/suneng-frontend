@@ -1,3 +1,4 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import DOMPurify from 'isomorphic-dompurify';
 import { describe, expect, it, vi } from 'vitest';
 import { normalizeNewsHtml } from './news';
@@ -32,7 +33,7 @@ describe('article official homepage links', () => {
       titleZh: copy.titleZh, seoTitleZh: copy.titleZh, summaryZh: copy.summaryZh,
       contentZh: copy.contentZh, seoDescriptionZh: copy.seoDescriptionZh,
     } as NewsApiItem;
-    const article = await applyEnglishNewsCopy(item);
+    const article = await applyEnglishNewsCopy(withCmsEnglish(item));
     expect(article.contentEn).toBeTruthy();
     for (const locale of ['zh', 'en'] as const) {
       const body = parse(normalizeNewsHtml(locale, article));

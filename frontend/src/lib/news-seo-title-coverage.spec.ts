@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import sources from '../../tests/fixtures/news-seo-title-sources-20260920.json';
-import translations from './english-news-copy.json';
+// Frozen public inputs for the original 65 source-bound title cases, never served.
+import translations from '../../tests/fixtures/news-seo-title-legacy-inputs.json';
 import revisions from './news-seo-titles-en.json';
 import { getNewsSeoTitle } from './news-seo-title';
 import type { NewsApiItem } from '@/types/news';

@@ -1,7 +1,8 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import { describe, expect, it, vi } from 'vitest';
 import DOMPurify from 'isomorphic-dompurify';
 import revisions from './news-reviewed-copy.json';
-import translations from './english-news-copy.json';
+import translations from '../../tests/fixtures/cms-english-excerpts.json';
 import { normalizeNewsHtml } from './news';
 import { applyEnglishNewsCopy } from './english-news';
 import { prepareNewsArticleHtml } from './sanitize';
@@ -79,7 +80,7 @@ describe('format-only repair of the automation article', () => {
   });
 
   it('keeps the English source binding, copy and dates without rehashing', async () => {
-    const translated = await applyEnglishNewsCopy(item);
+    const translated = await applyEnglishNewsCopy(withCmsEnglish(item));
     expect(translated.contentEn).toBe(translations['76'].contentEn);
     expect(translated.publishDate).toBe(item.publishDate);
     expect(translated.englishContentUpdatedAt).toBe(translations['76'].translatedAt);

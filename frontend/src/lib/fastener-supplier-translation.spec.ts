@@ -1,3 +1,4 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import { expect, it } from 'vitest';
 import type { NewsApiItem } from '@/types/news';
 import { applyEnglishNewsCopy } from './english-news';
@@ -18,7 +19,7 @@ it('serves the reviewed supplier article in English with the two agreement rows'
     contentZh: revision.contentZh,
   } as NewsApiItem;
 
-  const translated = await applyEnglishNewsCopy(reviewed);
+  const translated = await applyEnglishNewsCopy(withCmsEnglish(reviewed));
   expect(translated.titleEn).toBeTruthy();
   const rows = translated.contentEn?.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) ?? [];
   const bolts = rows.find(row => row.includes('400 × 3200 mm'));

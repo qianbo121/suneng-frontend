@@ -1,6 +1,52 @@
 export const NEWS_ATTRIBUTION = '苏能工业炉工程技术团队&唐荔';
 
 export const COMPANY_NEWS_BYLINE = '江苏苏能工业炉有限公司&唐荔';
+export const ENGLISH_NEWS_COMPANY = 'Jiangsu Suneng Industrial Furnace Co., Ltd.';
+export const ENGLISH_COMPANY_BYLINE = `${ENGLISH_NEWS_COMPANY} & Tang Li`;
+
+// Author data comes from a visible final editorial credit, never a URL.
+// A personal name is explicitly tagged. Do not infer affiliation from arbitrary text.
+export function englishNewsCreditParts(value?: string) {
+  if (!value) return;
+  const prefix = ENGLISH_NEWS_COMPANY + ' & ';
+  const company = value.startsWith(prefix);
+  const name = company ? value.slice(prefix.length) : value;
+  if (name.length > 100 || !/^\p{L}[\p{L}\p{M} .’'-]*$/u.test(name) || name !== name.trim()) return;
+  return { company, name };
+}
+
+export function readEnglishNewsCredit(root: HTMLElement) {
+  const labels = Array.from(root.querySelectorAll('dt')).filter(
+    node => node.textContent?.trim() === 'Technical credit',
+  );
+  if (labels.length !== 1) return;
+  const label = labels[0];
+  const credit = label.nextElementSibling;
+  const section = label.closest('section');
+  if (!credit?.matches('dd:last-child') ||
+      !label.matches('section:last-child > dl:last-child > div:only-child > dt:first-child') ||
+      section?.parentElement !== root || label.children.length ||
+      label.closest('[hidden], [aria-hidden="true"]') ||
+      credit.matches('[hidden], [aria-hidden="true"]') ||
+      credit.querySelector('[hidden], [aria-hidden="true"], blockquote, q, table, pre, code, figure')) return;
+  for (let node = section.nextSibling; node; node = node.nextSibling) {
+    if (node.textContent?.trim()) return;
+  }
+  for (const element of [section, ...Array.from(section.querySelectorAll('dl, dl *'))]) {
+    if (/(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:[;\s]|$))/i
+      .test(element.getAttribute('style') ?? '')) return;
+  }
+  const saved = credit.textContent?.trim().replace(/\s+/g, ' ');
+  if (!saved || credit.children.length !== 1) return;
+  const person = credit.children[0];
+  if (person.children.length) return;
+  // Preserve the existing approved bilingual sign-off without editing its body.
+  if (person.matches('span[lang="zh-CN"]') && person.textContent === COMPANY_NEWS_BYLINE &&
+      saved === COMPANY_NEWS_BYLINE + ' (' + ENGLISH_COMPANY_BYLINE + ')') return ENGLISH_COMPANY_BYLINE;
+  if (!person.matches('span[lang="en"][data-news-author="person"]')) return;
+  const parsed = englishNewsCreditParts(saved);
+  if (parsed && person.textContent === parsed.name) return saved;
+}
 
 // When this rule was adopted, the CMS held only published or retired records
 // through #167, with no older drafts. Editing a record never changes its ID.

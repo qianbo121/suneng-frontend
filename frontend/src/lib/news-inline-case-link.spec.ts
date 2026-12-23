@@ -1,7 +1,8 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import { describe, expect, it } from 'vitest';
 import DOMPurify from 'isomorphic-dompurify';
 import revisions from './news-reviewed-copy.json';
-import translations from './english-news-copy.json';
+import translations from '../../tests/fixtures/cms-english-excerpts.json';
 import { applyEnglishNewsCopy } from './english-news';
 import { hasPublishableEnglishNews } from './news-routing';
 import { prepareNewsArticleHtml } from './sanitize';
@@ -55,7 +56,7 @@ describe('approved inline case reference in shuju-news-28', () => {
       status: 'published',
       isPublished: true,
     } as NewsApiItem;
-    const translated = await applyEnglishNewsCopy(item);
+    const translated = await applyEnglishNewsCopy(withCmsEnglish(item));
     expect(hasPublishableEnglishNews(translated)).toBe(true);
     expect(translated.contentEn).toBe(translations['73'].contentEn);
     expect(translated.titleEn).toBe(translations['73'].titleEn);

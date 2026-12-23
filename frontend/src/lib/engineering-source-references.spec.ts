@@ -1,3 +1,4 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,7 @@ const original = source as NewsApiItem;
 describe('reviewed engineering source references', () => {
   it('renders the matched proposal references in both languages without changing publication identity', async () => {
     const zh = await applyReviewedNewsCopy(original);
-    const en = await applyEnglishNewsCopy(zh);
+    const en = await applyEnglishNewsCopy(withCmsEnglish(zh));
     expect(zh.contentZh).toContain('2020年10月17日');
     expect(zh.contentZh).toContain('原件第2—3页');
     expect(zh.contentZh).toContain('不代表签署终版或设备验收日期');

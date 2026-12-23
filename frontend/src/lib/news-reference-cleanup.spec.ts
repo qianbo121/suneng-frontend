@@ -1,9 +1,10 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import { describe, expect, it, vi } from 'vitest';
 import type { NewsApiItem } from '@/types/news';
 import originalSources from '../../tests/fixtures/news-migration-public-sources-20260910.json';
 import revisions from './news-reviewed-copy.json';
 import previousOverhaulRevision from '../../tests/fixtures/news-overhaul-reviewed-before-20261013.json';
-import translations from './english-news-copy.json';
+import translations from '../../tests/fixtures/cms-english-excerpts.json';
 import { applyEnglishNewsCopy } from './english-news';
 import { applyNewsReferenceCleanup } from './news-reference-cleanup';
 import { getNewsDetail, getNewsList } from './api/news';
@@ -65,7 +66,7 @@ describe('approved Chinese news reference cleanup', () => {
   });
 
   it.each(ids)('uses the approved historical-material note and preserves English metadata for article %i', async (id) => {
-    const translated = await applyEnglishNewsCopy(reviewedItem(id));
+    const translated = await applyEnglishNewsCopy(withCmsEnglish(reviewedItem(id)));
     const expected = translations[String(id) as keyof typeof translations];
     expect(translated.contentEn).toBe(expected.contentEn);
     expect(translated.titleEn).toBe(expected.titleEn);
@@ -147,7 +148,7 @@ describe('approved Chinese news reference cleanup', () => {
 
   it('cleans list and detail consistently after both real Chinese and English overlays', async () => {
     const original20 = originalSources.find((item) => item.id === 20) as NewsApiItem;
-    const items = ids.map((id) => id === 20 ? original20 : reviewedItem(id));
+    const items = ids.map((id) => id === 20 ? original20 : reviewedItem(id)).map(withCmsEnglish);
     vi.mocked(safeApiGet).mockResolvedValueOnce({
       data: { items, page: 1, pageSize: 10, total: items.length }, error: null,
     });
