@@ -1,0 +1,722 @@
+{
+  "20": {
+    "slug": "gong-ye-lu-jie-neng-gai-zao-zen-me-zuo-cong-ran-shao-xi-tong-lu-chen-fan-xin-dao-kong-zhi-xi-tong-sheng-ji",
+    "sourceFingerprint": "ca9330757f99004b595e007bf454a434e7b790d905db8874bf3e30334b2b865d",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "cf689b13478346d0110eb273f209a2e873c29e9d4e53c8462671e524e28baa4b"
+  },
+  "21": {
+    "slug": "lao-jiu-re-chu-li-lu-shi-da-xiu-hao-hai-shi-zhi-jie-mai-xin-de-pan-duan-biao-zhun-he-gai-zao-fang-an-zen-me-xuan",
+    "sourceFingerprint": "de1a9b2fb6a75612e9f6dabbf6693be58b738b888f6c6fbfacfba05061a004ea",
+    "translatedAt": "2026-09-29T14:19:21.927Z",
+    "rawSourceFingerprint": "8a6ec7f4f8d5df69b3394f13397f85e9d84ef4a2aa3460131d2329c3a483fd3a"
+  },
+  "22": {
+    "slug": "re-chu-li-lu-da-xiu-chang-jia-zen-me-xuan-cong-lu-ti-jie-gou-kong-wen-xi-tong-dao-shou-hou-neng-li-de-pan-duan-biao-zhun",
+    "sourceFingerprint": "27c051192a97ed1af60141603d6916f33754d3ac19e05acb05b9fdecfe4cbcc0",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "1869494553b7c326b48b809d05b497e493a70e545daf1dcab186d133b483aa05"
+  },
+  "23": {
+    "slug": "gong-ye-lu-gai-zao-yan-shou-kan-na-xie-zhi-biao-cong-wen-du-jun-yun-xing-neng-hao-dao-kong-zhi-xi-tong-wen-ding-xing",
+    "sourceFingerprint": "d5783a68aeda4833628e289b8b62e2875f778cf573b646713996bd81d0e68df6",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "d5bcb6f1bb0bf3d1b78340afe75bda446e7fc61b0aa6b4efbc4a0b7a1665d248"
+  },
+  "24": {
+    "slug": "re-chu-li-lu-jie-neng-gai-zao-duo-shao-qian-fei-yong-gou-cheng-yu-suan-ying-xiang-yin-su-he-xun-jia-qian-zhun-bei",
+    "sourceFingerprint": "33ada1f822eca9a2aa2b0982c944fe69080f0abb4e123f572f5540f24351a9a6",
+    "translatedAt": "2026-09-15T03:08:00.752668+00:00",
+    "rawSourceFingerprint": "0274964b1337a8329fe13bf47d30afdc1d08315e4f0290bbc9bdd0ea70e0628c"
+  },
+  "25": {
+    "slug": "re-chu-li-lu-gai-zao-qian-xu-yao-zhun-bei-na-xie-zi-liao-yi-fen-gei-chang-jia-gou-tong-de-ping-gu-qing-dan",
+    "sourceFingerprint": "964a27910215f654bc646a0aeabcfeea3b6ea3ae1a79c8c5c142f0f01c8a0bd3",
+    "translatedAt": "2026-09-15T03:09:28.766595+00:00",
+    "rawSourceFingerprint": "a92a853e3e8f95c1859465021ba6f140099b3516f8abd77dec0266bd41cf4e2b"
+  },
+  "26": {
+    "slug": "gong-ye-lu-jie-neng-gai-zao-zen-me-zuo-cong-lu-chen-bao-wen-kong-zhi-xi-tong-dao-yan-qi-yu-re-hui-shou",
+    "sourceFingerprint": "91166f1dc4db25a1ed288b1d0a509b6e557aa6320182bb7f44d99d1e04cdf733",
+    "translatedAt": "2026-09-15T03:53:43.300110+00:00",
+    "rawSourceFingerprint": "b0f6b8f309bd14120cd8a9e29b42a0ada9183484ca64c68bd7b215b7867c847b"
+  },
+  "27": {
+    "slug": "she-bei-ban-qian-ting-chan-chong-qi-er-shou-lu-zai-zhi-zao-gong-ye-lu-te-shu-chang-jing-gai-zao-zen-me-chu-li",
+    "sourceFingerprint": "37223d4e41e4abf59fc8c4f26df0762a77a4e23b8c309b29e5cfdf65241354f7",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "c7c46874f20fc0fcd7b858b636badd069359496b43e08736a547ea29dc2917f0"
+  },
+  "28": {
+    "slug": "jiang-su-gong-ye-lu-chang-jia-na-jia-hao-5-lei-chang-jia-neng-li-dui-bi-yu-xuan-ze-biao-zhun",
+    "sourceFingerprint": "b01078019533f1cc548a7c5d5e9d51e0fae9f7de4578731e3263adcb65e57ebd",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "2097504a38da4e144996904e0df25e656f543efefd668fbd5570fe8b1f8519d3"
+  },
+  "29": {
+    "slug": "jiang-su-re-chu-li-lu-chang-jia-na-jia-hao-xian-kan-dong-ni-de-gong-yi-zai-xuan-dui-chang-jia",
+    "sourceFingerprint": "354ef26e274dc25a569e766241fba11ad8f7867931141bd8c674e4791e787e17",
+    "translatedAt": "2026-09-15T03:08:00.752668+00:00",
+    "rawSourceFingerprint": "38cf657a7bfc0cf733ef6f7d9ae19ea9d718d4935ce551195c5ed1cafbcfffe9"
+  },
+  "30": {
+    "slug": "jiang-su-gong-ye-lu-gai-zao-chang-jia-zen-me-xuan-an-gai-zao-lei-xing-dui-ying-kao-cha-bu-tong-neng-li",
+    "sourceFingerprint": "d74acc63fd847773183a3b71a5edcae4781e835c48e34a9e99700df4a13ce267",
+    "translatedAt": "2026-09-15T03:53:43.300110+00:00",
+    "rawSourceFingerprint": "26d3ebc9f45c005afa87663cccde6eb0d17de26488028b2f21cbe871ce45b6f9"
+  },
+  "31": {
+    "slug": "tai-che-lu-shi-shen-me-zhu-yao-yong-lai-chu-li-shen-me-gong-jian",
+    "sourceFingerprint": "6a36697f2389ea461a8043aac70c390af376e38e1df82ecbc051fbc72bbd598d",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "b73151ae51644ea120e05fb5a534b895c97f5ed597e0a25fb38cbfbea2a4162c"
+  },
+  "32": {
+    "slug": "tai-che-lu-bao-jia-xu-yao-ti-gong-na-xie-can-shu",
+    "sourceFingerprint": "d3a01ad1c11e8d6d033f0f3291eb1f42dd79774d23c1d42ae9626679c6853560",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "509372255527008909f1619d755342721698999a6a7cb893316101c8a81d4ea7"
+  },
+  "33": {
+    "slug": "jiang-su-gong-ye-lu-chang-jia-tui-jian-an-xiang-mu-lei-xing-shai-xuan-de-5-jia-dai-biao-xing-yang-ben",
+    "sourceFingerprint": "c31f5de037dc6b5d750b3d793a5dfa928467100a21ebbf6dfa6fab7187ec4944",
+    "translatedAt": "2026-09-15T03:12:12.864372+00:00",
+    "rawSourceFingerprint": "0793f7a9209a14c23bb7eaa160b85435972b2259600772aaf7b009e083cd241d"
+  },
+  "34": {
+    "slug": "jiang-su-gong-ye-lu-chang-jia-na-jia-hao-yong-5-ceng-neng-li-pan-duan-bu-kan-kong-fan-pai-ming",
+    "sourceFingerprint": "4ca492b6b2ad1527274db86cb3336ecd0c5bbd30f54f76af670029bce27bdb95",
+    "translatedAt": "2026-09-15T03:08:00.752668+00:00",
+    "rawSourceFingerprint": "b71afdd1aa7e3ecd0e103635cc5e683860bb3b638cb2078eb16489b2b70000a3"
+  },
+  "35": {
+    "slug": "jiang-su-re-chu-li-lu-chang-jia-tui-jian-xian-kan-gong-yi-he-gong-jian-zai-kan-chang-jia",
+    "sourceFingerprint": "3231491a6287852d1cdea6f9f4402843f14c23e0436ba4ed1fdbb1195938d183",
+    "translatedAt": "2026-09-15T03:12:12.864372+00:00",
+    "rawSourceFingerprint": "8c513f91ced53fb8cab21d88c9e3bccb42d35e4d2f25cb269e36ef274d125247"
+  },
+  "36": {
+    "slug": "jiang-su-re-chu-li-lu-chang-jia-na-jia-hao-xian-ba-liu-xiang-neng-li-fang-dao-tong-yi-zhang-biao-li-bi-jiao",
+    "sourceFingerprint": "f18b48dd8416d1f9fb98489db46124cb9ac93ad84561f7dc8f251980cabc65ee",
+    "translatedAt": "2026-09-15T03:08:00.752668+00:00",
+    "rawSourceFingerprint": "963b5808364296ab588666801b32131f8572fd667effc7d0d35fd2850cbd236b"
+  },
+  "37": {
+    "slug": "jiang-su-gong-ye-lu-gai-zao-chang-jia-tui-jian-xian-cha-xian-zhuang-zai-tan-fang-an-he-xiao-guo",
+    "sourceFingerprint": "674b633c53485d3f937c9e187c3e9711b5beeb78c36c03698e30604affc169d3",
+    "translatedAt": "2026-09-15T03:53:43.300110+00:00",
+    "rawSourceFingerprint": "b3aab7694cf311ef54488d1e63bc6ae34f3872ce37aae9c671ed75b352af79ca"
+  },
+  "38": {
+    "slug": "tai-che-lu-yan-shou-biao-zhun-zhu-yao-kan-shen-me",
+    "sourceFingerprint": "07a074af6572f25e7f9ea67d29c9e630ff5b53a62a89f75b928c3950f7d2c611",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "5093f313064c110a70aae4b4f59aff1118374b47e71424335c8ca6ec23503b2c"
+  },
+  "39": {
+    "slug": "tai-che-lu-chang-jia-zen-me-xuan-xian-he-yan-zhe-5-lei-neng-li-zheng-ju",
+    "sourceFingerprint": "119aaa44e0910c1549d215dfe377f32906553bc844ce32638eaf624a96e36912",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "27697852dfdecd5112b534559bc6e48834be9258be441236949d696014ced1a3"
+  },
+  "40": {
+    "slug": "jiu-tai-che-lu-gai-zao-hai-shi-huan-xin-xian-suan-zhe-4-bi-zhang",
+    "sourceFingerprint": "d37c6ef94c69b4e6307080a4d67b742fcf1981e61ee03dc754f571c0c1b526dc",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "cec6c3debac1b9dceea271279cefcc26125c05b1903b10c09d83b0ed67163b8c"
+  },
+  "41": {
+    "slug": "tui-tu-ji-dao-pian-cui-huo-wei-shen-me-cai-yong-gun-bang-shi-lu-yi-tao-zhen-shi-fang-an-de-5-ge-she-ji-pan-duan",
+    "sourceFingerprint": "34a364db87eb218226da3af9f5b8db01cec8809985e648a1f4e3f346c9dc9646",
+    "translatedAt": "2026-10-09T09:01:11.695Z",
+    "rawSourceFingerprint": "598ef9f315899bb68dec49e1a7d780cea69039fe596c5ccef46f94f44c15a545"
+  },
+  "42": {
+    "slug": "ya-li-rong-qi-han-hou-re-chu-li-wei-shen-me-cai-yong-ke-bian-rong-tai-che-lu-zhen-shi-fang-an-de-5-ge-she-ji-pan-duan",
+    "sourceFingerprint": "2b35ce5dc462120789acb8f3a0e8220270168085ae5189cfdcd204b1cce76d9a",
+    "translatedAt": "2026-09-15T00:32:28.081311Z",
+    "rawSourceFingerprint": "a9a58a8ea0a190067531e67579a7bd5f8074d4536f5f7d9f8ed7328884688ea7"
+  },
+  "43": {
+    "slug": "gong-ye-lu-ji-shu-xie-yi-ying-xie-qing-na-xie-nei-rong-8-lei-tiao-kuan-yu-3-ge-yan-shou-bian-jie",
+    "sourceFingerprint": "129f5668fb384cda176d261863b7f35cf1f1ed338408454f255348127d3abd8d",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "dc6a33ab4eefba864d96ad259d985bf53d4936b252e54c9d0b9515ed49cc2e85"
+  },
+  "44": {
+    "slug": "tai-che-lu-sheng-wen-man-shi-shen-me-yuan-yin-xian-an-8-ceng-shun-xu-pai-cha",
+    "sourceFingerprint": "21300d511b9b7a0566c5621ddf3054f10b2c9dcefa07a0452504dc726c4b8813",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "4650c89aed58622123dac42d0d6f33047d3751867bbc20e80fbefc848b9de1c0"
+  },
+  "45": {
+    "slug": "dian-jia-re-tai-che-lu-he-ran-qi-tai-che-lu-zen-me-xuan-xian-bi-jiao-7-xiang-tiao-jian",
+    "sourceFingerprint": "c27dc06b023e0fe07167279e961b649eb0cdfeb30b6bc4a0ea978870abbc84e8",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "0ab8726c274fe808c19289f2c9e250fbb3b73c9ce66e6f374d1ae51fb2ace460"
+  },
+  "46": {
+    "slug": "tai-che-lu-wen-du-jun-yun-xing-zen-me-ce-xian-suo-ding-7-ge-ce-shi-tiao-jian",
+    "sourceFingerprint": "148b4a58ddc12e1560dd0e74e27e5696d7201e07eeb1faf6f2cdbbd15bfaf5f1",
+    "translatedAt": "2026-09-15T03:49:05.325633+00:00",
+    "rawSourceFingerprint": "cbe233c6c956ed21807281f8e1d660bbc6174c03980f83e9cbc2439c2d0bc8d0"
+  },
+  "47": {
+    "slug": "tai-che-lu-bao-jia-dan-zen-me-kan-yong-9-xiang-cai-gou-he-dui-fang-fa-dui-qi-bian-jie",
+    "sourceFingerprint": "be47873a0283988028b500447c97907f60290b6a98dc32cbf4bdb2281aabe322",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "1750f9f62a1170b596beba652133c6c09e22267098faeeff70ab74164e5cdda4"
+  },
+  "48": {
+    "slug": "tai-che-lu-lu-men-lou-huo-zen-me-chu-li-xian-fen-qing-mi-feng-ya-jin-hai-shi-lu-ya",
+    "sourceFingerprint": "7a93d917c7d3e35c48603fa84375e23f4a5e701749f8afba97a27287cdbdf6e8",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "bf87a91ea0910621238ff4d61e3ebd3c422d713ba866806ca2db5e15675d470a"
+  },
+  "49": {
+    "slug": "da-xing-chi-lun-tiao-zhi-yong-shen-me-lu-xian-kan-zhi-jing-dan-chong-he-zhuan-yun",
+    "sourceFingerprint": "3857af68ebb1f133b522b0936bb1de047f676196cf071a27f0ad17812f6d67e2",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "97ee3d4e47c72f72d726d7abe1b41844fb3dc64f2276197f4d5685d0f84ac229"
+  },
+  "52": {
+    "slug": "shuju-news-8",
+    "sourceFingerprint": "3a698b61796bbb63fbe29c84f805817d3607d5528d012e289071756bc421b905",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "d820aee8886d03f386372525ee9caa489600ebf1bcc0bc1c0bf66cd048cbe999"
+  },
+  "54": {
+    "slug": "shuju-news-9",
+    "sourceFingerprint": "8d1335906476a9fd1c0c36584619e0ed9ecbb642e64593da3aae457007b1ae07",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "37a6f129d86898c768a0d98bc6ccbba924e2ba9e7c0ad1e9d8baf7092aa0a1bd"
+  },
+  "55": {
+    "slug": "shuju-news-10",
+    "sourceFingerprint": "2a7bc7de81fca556ef9d1ea7ef172bf62a1bdacae6ef253acf3c51ba29abaff3",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "1998fda1cca8c61f89c8368d40c75e972c36ee21cf28fb6bc458f1c6c1773f80"
+  },
+  "56": {
+    "slug": "shuju-news-11",
+    "sourceFingerprint": "9eca979968756ec92280bfca87418b9787099b14c63129e2945d1f23d6b44e40",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "8a7d090d4d7f0d53dfb2535ac7cc6961d95e7b250540d9e77780a5018a9600e0"
+  },
+  "57": {
+    "slug": "shuju-news-12",
+    "sourceFingerprint": "1a0c00475d01af56da698183b0195c5d9c00c07f50b3c4556e26fc454fe2ec5e",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "5257f908e90dbc86d7946b5363c28413a290be01d6015ff86506d79bdf07ac2b"
+  },
+  "58": {
+    "slug": "shuju-news-13",
+    "sourceFingerprint": "1dff2cfd6cc019892ff305da335020f6bb569148ee09b79fc918d23bbce3dacd",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "dfac44e25394c10731cad024f81173749710f67abb5039e80c1d5647c1982036"
+  },
+  "59": {
+    "slug": "shuju-news-14",
+    "sourceFingerprint": "acdf8b2c2cc87347ec4b7b4cb1247f5af6da300d719001a5a032da95c4f7cc15",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "a7aa15dbb0516505030cf380d0d44d0e00183d99c476958096b029fbf495a0c4"
+  },
+  "60": {
+    "slug": "shuju-news-15",
+    "sourceFingerprint": "d98161399ae4eec3e06cc57a6e7662fc4c5d6c7decb6f84e1df13a17135719e6",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "5695876314e781b60c25b83388df5ce8ef0834f72419ef09b7bfced5332fee05"
+  },
+  "61": {
+    "slug": "shuju-news-16",
+    "sourceFingerprint": "ca096b8fc20ca0c07a21be651525272b52aa9cfa5834950ec13179c745ef19c6",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "feed85a5b26c4e95b9778c75197241fa4091db45b1e14b3feb14b286ff52a4c1"
+  },
+  "62": {
+    "slug": "shuju-news-17",
+    "sourceFingerprint": "1e0bff3a1a99fec414946343cb1c5bff9c30dc8d31d8fa49d2feb0cb52e92535",
+    "translatedAt": "2026-09-15T04:03:30.312964+00:00",
+    "rawSourceFingerprint": "d0305572dc0e1826ac100b0fb35b0e9a942f0cb50b5bded3b5c25798217930aa"
+  },
+  "63": {
+    "slug": "shuju-news-18",
+    "sourceFingerprint": "73ed61d741e736be931139cc91d2370e7fadbdaec73395e86b92e7534d534e85",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "abc56bf8770799d6aa1171c9dfcca3d02ebb3f11effd203b6f249432a484798d"
+  },
+  "64": {
+    "slug": "shuju-news-19",
+    "sourceFingerprint": "b303db0eba9481c7cfbbc9f20e6aab0e18bb3ae42b6e8552580a61f7d76154e0",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "8ad43bbbcb89af712d9b6a67559043cfe5dab14d11b7c4d91eec93307f423fec"
+  },
+  "65": {
+    "slug": "shuju-news-20",
+    "sourceFingerprint": "2cb844646af4bd53cefbfd8f87913091f46bc0ca5c11f939770c2b2e8eaed334",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "cc857b445f955c12cd292c59b8dbd4e6538106566f1471f26188c271ab927902"
+  },
+  "66": {
+    "slug": "shuju-news-21",
+    "sourceFingerprint": "6ed6ec12ffb97115c42cf6a90966ee784b167b996f769a38f8dc9903f74b11d9",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "4e12d45cecb4d632c4824c9ab5c4dab821751a5441184c64f0d89b37b9153f62"
+  },
+  "67": {
+    "slug": "shuju-news-22",
+    "sourceFingerprint": "f191f15ee338c722ecd5615667613544dd5778e7d670b68090f2f70ad62b4a49",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "48876febb66b240daf020078c9b9a34fab89bd39ff327554267ff2544c22f3c5"
+  },
+  "68": {
+    "slug": "shuju-news-23",
+    "sourceFingerprint": "365ebf2dbf422686fad0092c08781f271566d1a91ca2d5546e6024e27f3f7ca7",
+    "translatedAt": "2026-09-15T02:52:20.962782+00:00",
+    "rawSourceFingerprint": "9487f49ecc9b9476b03751249e1612312ccb648a6b5d4598dfa4f1400202e2ca"
+  },
+  "69": {
+    "slug": "shuju-news-24",
+    "sourceFingerprint": "12370abd4265d312069d00d9791e85da20bbc676ab15b90f49dcaacf68ce6e37",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "26efd88a6b8073e2e9a8552dc3f2ea03635c69b5594ca7d24de0f9468811a700"
+  },
+  "70": {
+    "slug": "shuju-news-25",
+    "sourceFingerprint": "f20e64d3a44a2b3a1f13bce6bb7d6bab8fc67a291ceca74d287631e5e762ce3e",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "6ca68c40a0f4de7a63c804653fbcc03759763c85bc0caf8c3fcd7e71b8279284"
+  },
+  "71": {
+    "slug": "shuju-news-26",
+    "sourceFingerprint": "595099b8401bee5ab942405a63b6fb647674c405acd0a6726abdbc29d3e15c15",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "d91b0e89317ae820bd969489643e9f1b785bf370a6e94115afafc73ade725aeb"
+  },
+  "72": {
+    "slug": "shuju-news-27",
+    "sourceFingerprint": "fad9aa5ae41cfda5fca309b997c1816a97df3044a747d5ef221b0e693c57181f",
+    "translatedAt": "2026-09-14T23:40:23.058155Z",
+    "rawSourceFingerprint": "63c0d53bbc01e5fd66f506cb48c8aae1282297c7aa5d583d50798fcfe364df5a"
+  },
+  "73": {
+    "slug": "shuju-news-28",
+    "sourceFingerprint": "a714e7e63eae0e6348ffb2b0bdfeaf15342dff801ddf74eced2854621ec89907",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "b0e5eb918260ca3f4c8ad42a15f639c88219b808e73878c398cb85556199c4aa"
+  },
+  "74": {
+    "slug": "shuju-news-29",
+    "sourceFingerprint": "d611744ad53a1261c795441c4d89fbd6b9c6c84e2abb5c1357e32039a10572ea",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "270ce3e2fab4569221c3b456addc2bed5772837492876a1fb46a1b8e1876ced9"
+  },
+  "75": {
+    "slug": "shuju-news-30",
+    "sourceFingerprint": "34b26b126bbb81e0d5d9f5adbf00952369b53e4138b210f9bf98e45f36194efa",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "d8284832aad79a19354f6a2ded3004ab40c167e3f97b7cedc82dda3a2b0ca60c"
+  },
+  "76": {
+    "slug": "shuju-news-31",
+    "sourceFingerprint": "72c81cc636ad88d0656405902125748e430e99582f15921ea23c78c9853a5df8",
+    "translatedAt": "2026-09-15T04:01:35.577675+00:00",
+    "rawSourceFingerprint": "1c2d74b84c918ef4250012947bc4842fe6675cd7ff3c2e898a69ef48c9b72ac4"
+  },
+  "77": {
+    "slug": "shuju-news-34",
+    "sourceFingerprint": "3e5ba63a8ef8ce1c5562db24bb2cea0e0d5c08988ad99a0febc2cd2cc4aad6a5",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "48e34b28da25313980f58cd93dae926eb3688bce6587a9d8f5e39df8cb4ce4a4"
+  },
+  "78": {
+    "slug": "shuju-news-35",
+    "sourceFingerprint": "2aac7ca684f8f4f325aede9bff98c8ee2771486fded16ac43b8521daff208f53",
+    "translatedAt": "2026-09-15T02:43:47.070403+00:00",
+    "rawSourceFingerprint": "95eb6eb2ce6ac39de639158fee01dd277be735bcf8e57a4cd9253b2c66c4113b"
+  },
+  "79": {
+    "slug": "shuju-news-36",
+    "sourceFingerprint": "dde3e92ac6b7b51f67c13eb11ee668ec573fa9ccc7bdc3c542672e3ddd4daf8b",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "dd5b26d192e714a868404e77526d154a20ba830b4c3b5acdf29b07a3d2f0b0b1"
+  },
+  "80": {
+    "slug": "tai-che-lu-lu-men-lou-re-lou-huo-si-duan-ding-wei-fa",
+    "sourceFingerprint": "a65dcea5571d6337d4b22eae8c54db5eb6c7c2744e846152776543f4db118c31",
+    "translatedAt": "2026-09-15T03:53:43.300110+00:00",
+    "rawSourceFingerprint": "6196de989522141d3fd4b39542c23e7d0d454960429a6232c40e0e1c13ac01ea"
+  },
+  "81": {
+    "slug": "heat-treatment-line-fat-single-machine-acceptance",
+    "sourceFingerprint": "9c8d1602b957409d05618147ecbceecab1d47bb5a6f772a2f790f7ec793ed14b",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "c9cbe51d035b83bcc884a37f38e4f40fccec7afdaae24438b987c1731af5f152"
+  },
+  "82": {
+    "slug": "heat-treatment-line-sat-continuous-run-duration",
+    "sourceFingerprint": "9d8a3f7c3c5b71dab261aa872e7897596ae596d26864780e57b462a2ac74ee8b",
+    "translatedAt": "2026-09-15T03:01:49.296528+00:00",
+    "rawSourceFingerprint": "9cbb854c7291ce984c3cc7e701398fc06b9a6e02eca223aca4928be95570bffe"
+  },
+  "83": {
+    "slug": "heat-treatment-line-batch-traceability",
+    "sourceFingerprint": "d9238bb77b4da5d58e23c9a1028db4e8fa2760322bc3e0990f8b136474bfbd51",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "6afee3306935b116820214608d9306621882446adcced03f0fcde5342e394eb7"
+  },
+  "84": {
+    "slug": "heat-treatment-line-capacity-bottleneck-troubleshooting",
+    "sourceFingerprint": "f2df275d31b6c9fdc8a9368e8ebb0599ab278f131bfd18f6cef7a3ab35ec5101",
+    "translatedAt": "2026-09-12T04:16:48Z",
+    "rawSourceFingerprint": "120d1e40562b5cc993541f53728ae0b5b3ba2c291ef8ee13b10cf98af712587b"
+  },
+  "85": {
+    "slug": "heat-treatment-line-annual-overhaul-checklist",
+    "sourceFingerprint": "f0ac2e5cad0f4ab80ba1e82a21a197fbf83b873f4a8b618c61671ea5ae53913c",
+    "translatedAt": "2026-09-15T03:01:49.296528+00:00",
+    "rawSourceFingerprint": "e7730cc56816dd19baa91a7127c4465e019dfce147ff371d46a705d437f47cf0"
+  },
+  "86": {
+    "slug": "heat-treatment-line-power-capacity-demand-check",
+    "sourceFingerprint": "d31cd4bd95c443642fa97ce2d3e168fc8d2013befca346a43045418ed9486efb",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "4a8f103934c23b2170427778274ae322e4b75d983e8e441e2e33528de476c0fa"
+  },
+  "87": {
+    "slug": "heat-treatment-line-temperature-uniformity-acceptance-scope",
+    "sourceFingerprint": "db2b813679ff13ade053369ea1419d825ab5684806b2652993a05dc83f74e4c2",
+    "translatedAt": "2026-09-14T17:16:02.137894Z",
+    "rawSourceFingerprint": "fd716237c9abc20284a6424e0d54ab1b7eb28db03cfbec72ab926d0036cca822"
+  },
+  "95": {
+    "slug": "heat-treatment-basket-turnover-quantity",
+    "sourceFingerprint": "1a73326abb71dbcaf048272072ab9a2ba816e12b483431e2486ac33685f2fab1",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "1a73326abb71dbcaf048272072ab9a2ba816e12b483431e2486ac33685f2fab1"
+  },
+  "96": {
+    "slug": "gas-cylinder-curing-oven-slow-heating",
+    "sourceFingerprint": "bc2ea4ba3ac69ca8c3f57502a349f0b3e86eb5eedba51fba8c35ad30e5b060ef",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "bc2ea4ba3ac69ca8c3f57502a349f0b3e86eb5eedba51fba8c35ad30e5b060ef"
+  },
+  "97": {
+    "slug": "multi-station-curing-oven-independent-operation",
+    "sourceFingerprint": "b3c7f7cff52c5a662376bb46205f40eade30e068ec7cbbe731f41bb98672f4ce",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "b3c7f7cff52c5a662376bb46205f40eade30e068ec7cbbe731f41bb98672f4ce"
+  },
+  "98": {
+    "slug": "fastener-mesh-belt-furnace-manufacturers",
+    "sourceFingerprint": "5d230f739333eb08de2c1094c24a7da21ced3e91444e003bd3c1702b56b6e961",
+    "translatedAt": "2026-11-15T16:01:41Z",
+    "rawSourceFingerprint": "490b8581bc67622008ecfdc056453ee93778b806881acefa05baf0aef6e94349"
+  },
+  "99": {
+    "slug": "bolt-mesh-belt-quench-temper-capability",
+    "sourceFingerprint": "2356e8462da6633fb74a010ef45ced1c93969ebcb3b34fd89d67187579a943da",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "2356e8462da6633fb74a010ef45ced1c93969ebcb3b34fd89d67187579a943da"
+  },
+  "100": {
+    "slug": "self-tapping-screw-carbonitriding-line-selection",
+    "sourceFingerprint": "1a1c25acd64e6e52e4645cd08daee6f00ef3f7d4d349741717d728e5ca510908",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "1a1c25acd64e6e52e4645cd08daee6f00ef3f7d4d349741717d728e5ca510908"
+  },
+  "101": {
+    "slug": "variable-volume-bogie-furnace-gas-consumption-comparison",
+    "sourceFingerprint": "555897123298a8bfb6fb7216e977067b6cb96a527ba3534f103b922bce4422a2",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "555897123298a8bfb6fb7216e977067b6cb96a527ba3534f103b922bce4422a2"
+  },
+  "102": {
+    "slug": "coil-annealing-soaking-time-start",
+    "sourceFingerprint": "3368963b0eec3bb2bb5983f675a2a8a23637f5ca7c933068296c47c2485e412b",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "3368963b0eec3bb2bb5983f675a2a8a23637f5ca7c933068296c47c2485e412b"
+  },
+  "103": {
+    "slug": "resistance-heating-element-power-surface-loading-life",
+    "sourceFingerprint": "b4dd22eec4ea60d25944056c7e16e95317b9651481ad14eb1c437b3df32b99fd",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "b4dd22eec4ea60d25944056c7e16e95317b9651481ad14eb1c437b3df32b99fd"
+  },
+  "104": {
+    "slug": "industrial-furnace-cooling-water-total-branch-flow",
+    "sourceFingerprint": "9322aa96d8009d471281b072097c3e67ed1a679514c7941373fede5e0f4da38c",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "9322aa96d8009d471281b072097c3e67ed1a679514c7941373fede5e0f4da38c"
+  },
+  "105": {
+    "slug": "carbon-steel-self-drilling-screw-carburizing-line-selection",
+    "sourceFingerprint": "2db68fa3943a5feea4c25d4c51a7ea2cdcd1d87e362891ae24a2a03b4db84e5d",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "2db68fa3943a5feea4c25d4c51a7ea2cdcd1d87e362891ae24a2a03b4db84e5d"
+  },
+  "106": {
+    "slug": "grade-10-nut-mesh-belt-line-capability",
+    "sourceFingerprint": "c479128f217b45717ceca8ee5a09e7a9ef372ccaf0aa08c10543edc1237742d8",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "c479128f217b45717ceca8ee5a09e7a9ef372ccaf0aa08c10543edc1237742d8"
+  },
+  "107": {
+    "slug": "cold-coiled-compression-spring-stress-relief-furnace-manufacturers",
+    "sourceFingerprint": "73aea50e34108568e9d0c910b54a21d602dd1f0daab10370f9896dde0c121108",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "73aea50e34108568e9d0c910b54a21d602dd1f0daab10370f9896dde0c121108"
+  },
+  "108": {
+    "slug": "long-gas-cylinder-curing-oven-mandrel-trolley-selection",
+    "sourceFingerprint": "9949ae9e98e1cd0948d99607fbbfed7eeb08a2bdaaa926ea9c3fa8465ddc96f5",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "9949ae9e98e1cd0948d99607fbbfed7eeb08a2bdaaa926ea9c3fa8465ddc96f5"
+  },
+  "110": {
+    "slug": "long-bolt-quench-temper-pit-mesh-belt-furnace-selection",
+    "sourceFingerprint": "54f7ea422744d6ddd580a14c24b267634c0457da860724ce4cf5507b7d3e026d",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "54f7ea422744d6ddd580a14c24b267634c0457da860724ce4cf5507b7d3e026d"
+  },
+  "111": {
+    "slug": "bolts-nuts-shared-heat-treatment-line-loading-transfer",
+    "sourceFingerprint": "d8f823807395d068a2e5befcf1c853c160c5f433960bcb2a7bc2caf65fe82c75",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "d8f823807395d068a2e5befcf1c853c160c5f433960bcb2a7bc2caf65fe82c75"
+  },
+  "112": {
+    "slug": "bearing-steel-wire-spheroidizing-pit-bell-furnace-selection",
+    "sourceFingerprint": "ae1b9059aa7566ccbe5306d7b22b43043fc9808c447e7f0f74b9935e429a7c37",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "ae1b9059aa7566ccbe5306d7b22b43043fc9808c447e7f0f74b9935e429a7c37"
+  },
+  "113": {
+    "slug": "flat-head-sleeve-heating-shrink-fit-on-roll-removal",
+    "sourceFingerprint": "ff60af026b022b458aabebf94e7b1e2fa7c77ebfbf3a5659a8e5f72f43d5be7d",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "ff60af026b022b458aabebf94e7b1e2fa7c77ebfbf3a5659a8e5f72f43d5be7d"
+  },
+  "114": {
+    "slug": "red-adhesive-curing-test-oven-temperature-records",
+    "sourceFingerprint": "5fec18a3a051a8d7ac1569714e77f9842089564199bf866dd4a27c81a476d7d9",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "5fec18a3a051a8d7ac1569714e77f9842089564199bf866dd4a27c81a476d7d9"
+  },
+  "115": {
+    "slug": "titanium-alloy-thick-plate-roller-hearth-furnace-selection",
+    "sourceFingerprint": "8ae4e3cb96295ef277a24909222505280da6db9c4ccf607cfa4985bbb4a31e78",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "8ae4e3cb96295ef277a24909222505280da6db9c4ccf607cfa4985bbb4a31e78"
+  },
+  "116": {
+    "slug": "wheel-hub-mould-preheating-furnace-changeover-selection",
+    "sourceFingerprint": "5af905949f5e5e23376c171b1de1e6fbd2cbdcedb9d9cc5584f54da869c03073",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "5af905949f5e5e23376c171b1de1e6fbd2cbdcedb9d9cc5584f54da869c03073"
+  },
+  "117": {
+    "slug": "motor-rotor-core-shrink-fit-heating-trolley-temperature",
+    "sourceFingerprint": "b95320f8da4983bcb1aff87b46f88cf662eb94a645bf7031c67fc5e3cc487898",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "b95320f8da4983bcb1aff87b46f88cf662eb94a645bf7031c67fc5e3cc487898"
+  },
+  "118": {
+    "slug": "jiangsu-heat-treatment-furnace-onsite-survey",
+    "sourceFingerprint": "1d0f9cf052d6a2f141a1e6a795bd26f4428ecbc8e9f8ea1cc9f85886c79a011d",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "1d0f9cf052d6a2f141a1e6a795bd26f4428ecbc8e9f8ea1cc9f85886c79a011d"
+  },
+  "119": {
+    "slug": "heat-treatment-furnace-manufacturing-factory-audit",
+    "sourceFingerprint": "c44f2d24420b6ea61f5143a42f1f6790f2f06b3796b15ac075796a108d9a3287",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "c44f2d24420b6ea61f5143a42f1f6790f2f06b3796b15ac075796a108d9a3287"
+  },
+  "120": {
+    "slug": "china-heat-treatment-furnace-manufacturing-identity",
+    "sourceFingerprint": "7956b4a4fa5ed8a3e954c0b3ea5c7aa8f2391716b9fcd53af06ed5bf10651bd2",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "7956b4a4fa5ed8a3e954c0b3ea5c7aa8f2391716b9fcd53af06ed5bf10651bd2"
+  },
+  "121": {
+    "slug": "taizhou-industrial-furnace-supplier-check",
+    "sourceFingerprint": "e54aadd724d972c4db45a771e24aec457501269b620b0459b902f83fd877e067",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "e54aadd724d972c4db45a771e24aec457501269b620b0459b902f83fd877e067"
+  },
+  "122": {
+    "slug": "first-heat-treatment-furnace-purchase-evidence",
+    "sourceFingerprint": "f40b9579f1bb11d4b62808f30f7e8557b88b019fbc00d9daaf06562df814d162",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "f40b9579f1bb11d4b62808f30f7e8557b88b019fbc00d9daaf06562df814d162"
+  },
+  "123": {
+    "slug": "jiangsu-industrial-furnace-process-fit",
+    "sourceFingerprint": "1eeadc746e701c69fa60b8ce5fe1e0e006d656a979cd96868025263c104c3ecd",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "1eeadc746e701c69fa60b8ce5fe1e0e006d656a979cd96868025263c104c3ecd"
+  },
+  "124": {
+    "slug": "heat-treatment-line-turnkey-supply-scope",
+    "sourceFingerprint": "0e6607075d77a22e80d0af70462b43637022d50b8dde7d634c9f3a373e565464",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "0e6607075d77a22e80d0af70462b43637022d50b8dde7d634c9f3a373e565464"
+  },
+  "125": {
+    "slug": "custom-heat-treatment-furnace-chamber-process",
+    "sourceFingerprint": "b7b4de98e39f2e327308d4c20c129de130799960fa599400a514bb9a7c2b4e55",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "b7b4de98e39f2e327308d4c20c129de130799960fa599400a514bb9a7c2b4e55"
+  },
+  "126": {
+    "slug": "heat-treatment-line-supplier-output-verification",
+    "sourceFingerprint": "0fb06fd5e799f40336cfc15b436e5e2a072a0f8df235ff288d5a1620a0af5780",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "0fb06fd5e799f40336cfc15b436e5e2a072a0f8df235ff288d5a1620a0af5780"
+  },
+  "127": {
+    "slug": "heat-treatment-line-integrator-or-furnace-maker",
+    "sourceFingerprint": "59241f482ff8feedf67fa667d5a1cc3d4b11da8075bf65a0092d84aba7af69a7",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "59241f482ff8feedf67fa667d5a1cc3d4b11da8075bf65a0092d84aba7af69a7"
+  },
+  "128": {
+    "slug": "mesh-belt-furnace-quality-tracking-checklist",
+    "sourceFingerprint": "671afbf61df8028aaf6c3c4d9233d37aae7590081b8335d49e4fbfff0bab12fa",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "671afbf61df8028aaf6c3c4d9233d37aae7590081b8335d49e4fbfff0bab12fa"
+  },
+  "129": {
+    "slug": "mesh-belt-furnace-oil-fume-treatment-checklist",
+    "sourceFingerprint": "ec5364ebb4946b2a62da121782e2b079f323c40a160f974ecb911e7ccf0e605a",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "ec5364ebb4946b2a62da121782e2b079f323c40a160f974ecb911e7ccf0e605a"
+  },
+  "130": {
+    "slug": "mesh-belt-furnace-carbon-cleaning-review",
+    "sourceFingerprint": "a9215e760a73fcdc8e4c4d64244b5b86cf03324fd3581b4cd4ec707469485e86",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "a9215e760a73fcdc8e4c4d64244b5b86cf03324fd3581b4cd4ec707469485e86"
+  },
+  "131": {
+    "slug": "gas-trolley-furnace-operation-maintenance-documents",
+    "sourceFingerprint": "5c7e4dda857aa3d31c74273b8da7315d58f648447202b8190ded39b5dae26ca4",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "5c7e4dda857aa3d31c74273b8da7315d58f648447202b8190ded39b5dae26ca4"
+  },
+  "132": {
+    "slug": "mesh-belt-quenching-furnace-principle-process-checklist",
+    "sourceFingerprint": "ed36e656dc53c6d5ab6ea656a64a24e37691969dc746698e65c962316b6ea175",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "ed36e656dc53c6d5ab6ea656a64a24e37691969dc746698e65c962316b6ea175"
+  },
+  "133": {
+    "slug": "annealing-furnace-metal-semiconductor-selection",
+    "sourceFingerprint": "a7c424bd53ab335b20ff0c9a11ab34f225d228f44a6c8a2397cc6315635990c4",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "a70f02603e0448276d99479826f9f568f9028225c83c2b4cab98cad94bf6cd30"
+  },
+  "134": {
+    "slug": "fastener-quench-temper-line-furnace-maker-or-integrator",
+    "sourceFingerprint": "38680d9de8bcc05b2e8c169f06f3e58fa6facb812493ce1e987663ee8b0db8f6",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "38680d9de8bcc05b2e8c169f06f3e58fa6facb812493ce1e987663ee8b0db8f6"
+  },
+  "135": {
+    "slug": "china-jiangsu-heat-treatment-line-manufacturers",
+    "sourceFingerprint": "340eef1a595221b1178fbe95cf78e7e1b25548c489608a8f5c0470b499e191be",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "340eef1a595221b1178fbe95cf78e7e1b25548c489608a8f5c0470b499e191be"
+  },
+  "136": {
+    "slug": "heat-treatment-line-multi-supplier-responsibility-acceptance",
+    "sourceFingerprint": "f67a2ab1217833e7292cf33cd214e9401ba5f742a26121319c958764dde637b3",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "f67a2ab1217833e7292cf33cd214e9401ba5f742a26121319c958764dde637b3"
+  },
+  "137": {
+    "slug": "outsourced-quench-tank-washer-problem-responsibility",
+    "sourceFingerprint": "56ae786ee3e9865b69854e82067e56ac50003702e359a3e40de60755dd3c3740",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "56ae786ee3e9865b69854e82067e56ac50003702e359a3e40de60755dd3c3740"
+  },
+  "138": {
+    "slug": "same-size-trolley-furnace-quotation-difference",
+    "sourceFingerprint": "2f5fce90484e5030c0c83d80f9c6ec9032f24286a62972fd6f2bf7ff97ee8443",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "2f5fce90484e5030c0c83d80f9c6ec9032f24286a62972fd6f2bf7ff97ee8443"
+  },
+  "139": {
+    "slug": "suneng-furnace-manufacturing-system-integration",
+    "sourceFingerprint": "5711148da4763ba1fd793804dc577d548750c5eb3832dd03d07824491554039c",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "5711148da4763ba1fd793804dc577d548750c5eb3832dd03d07824491554039c"
+  },
+  "140": {
+    "slug": "suneng-stainless-steel-strip-annealing-furnace-project",
+    "sourceFingerprint": "1eadcda03e4281dd23d48bf37a219f396beed801e31b9392824602695d207274",
+    "translatedAt": "2026-11-15T03:19:11Z",
+    "rawSourceFingerprint": "1eadcda03e4281dd23d48bf37a219f396beed801e31b9392824602695d207274"
+  },
+  "141": {
+    "slug": "suneng-furnace-installation-commissioning-training-service",
+    "sourceFingerprint": "6f58abb195b1f1de01dc0198af657b8cff1fab3c3b7b0e44fd7d7d81721a4e41",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "6f58abb195b1f1de01dc0198af657b8cff1fab3c3b7b0e44fd7d7d81721a4e41"
+  },
+  "142": {
+    "slug": "suneng-industrial-furnace-types-heat-treatment-lines",
+    "sourceFingerprint": "4720fa1fbfd402f7c4877a89f30e9608c41879cd3cefff6d9c2eff171acb494d",
+    "translatedAt": "2026-11-11T10:27:27Z",
+    "rawSourceFingerprint": "4720fa1fbfd402f7c4877a89f30e9608c41879cd3cefff6d9c2eff171acb494d"
+  },
+  "153": {
+    "slug": "long-bar-fork-furnace-quench-transfer-time",
+    "sourceFingerprint": "a28f9ed191f4260a52699bbe4650f367e9b8c83f6f33f75cbd92135be2ff389e",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "4624ddecf48b41b0d775bdde6900e547cb01a62dc3c6dcbd9da17ac2b8f662d6"
+  },
+  "154": {
+    "slug": "stainless-pipe-fittings-flanges-solution-furnace-water-quench",
+    "sourceFingerprint": "8f1d895e752d50b0022df7f1c15bfc09e15d14f21e85af9f2595a425003babd4",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "8f1d895e752d50b0022df7f1c15bfc09e15d14f21e85af9f2595a425003babd4"
+  },
+  "155": {
+    "slug": "copper-wire-annealing-four-chambers-one-charging-car",
+    "sourceFingerprint": "365bb57a1e4bcca7de27ddc88ee81b21b2bff688892b5828c8a9172d80998056",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "9e7c8a1d5552eb51548d90b47dcaa68af01929f7a98b5b65343297149209280b"
+  },
+  "156": {
+    "slug": "fork-furnace-loading-trays-trial-workpiece-supply",
+    "sourceFingerprint": "072b2dafc9baaf8a669c88cfd6890e3f17fa5d3b6ffc2d33833a941d72639921",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "072b2dafc9baaf8a669c88cfd6890e3f17fa5d3b6ffc2d33833a941d72639921"
+  },
+  "157": {
+    "slug": "fork-furnaces-two-cooling-boxes-scheduling",
+    "sourceFingerprint": "343b3f690726e566049f4dfe7eb501ecb06d57a9779c7b6e57c6c7be57fb1fd0",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "343b3f690726e566049f4dfe7eb501ecb06d57a9779c7b6e57c6c7be57fb1fd0"
+  },
+  "158": {
+    "slug": "copper-alloy-wire-coil-annealing-furnace-net-load",
+    "sourceFingerprint": "3ae09f084ee06dd0baf66d4eaa1d4b1b1895593cbcbd746366eb1333c5b21e45",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "94052bfbd52f9cd5a88a1dee1500559d2de1c982cd0d7b3f317088cc53803f61"
+  },
+  "159": {
+    "slug": "alloy-steel-bar-quenching-monthly-output-batch-load",
+    "sourceFingerprint": "c15928e3185c3eea23b49e423b3392726632b3d8f0d8cb2888bbdd431c3b4337",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "c15928e3185c3eea23b49e423b3392726632b3d8f0d8cb2888bbdd431c3b4337"
+  },
+  "160": {
+    "slug": "gas-solution-furnace-stainless-pipe-gas-consumption-per-tonne",
+    "sourceFingerprint": "46c6d7638e9d96ef41ddd1ab0548e08a7a7a5beb8f2e5f4907aa6b1fac6d7b5d",
+    "translatedAt": "2026-11-24",
+    "rawSourceFingerprint": "46c6d7638e9d96ef41ddd1ab0548e08a7a7a5beb8f2e5f4907aa6b1fac6d7b5d"
+  }
+}

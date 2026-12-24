@@ -1,5 +1,5 @@
 import { translateLineValue } from '@/lib/production-line-content-en';
-import { COMPANY_NEWS_BYLINE, getReviewedChineseByline, NEWS_ATTRIBUTION } from '@/lib/news-attribution';
+import { COMPANY_NEWS_BYLINE, englishNewsCreditParts, ENGLISH_NEWS_COMPANY, getReviewedChineseByline, NEWS_ATTRIBUTION } from '@/lib/news-attribution';
 import { homeSingleFurnaces } from '@/lib/home-product-types';
 import { continuousFurnaceCards, periodicFurnaceCards, getProductListProductionLines } from '@/lib/products-landing-data';
 import {
@@ -90,25 +90,19 @@ function schemaLanguage(locale: Locale) {
   return isEnglishLocale(locale) ? 'en-US' : 'zh-CN';
 }
 
-function getReviewedEnglishNewsCompany(locale?: Locale, slug?: string) {
-  if (locale === 'en' && slug === 'kfm-phase-ii-bogie-hearth-furnace-installation') {
-    return 'Jiangsu Suneng Industrial Furnace Co., Ltd.';
-  }
-}
-
 export function getEngineeringTeamAuthorName(locale?: Locale, slug?: string) {
-  const company = getReviewedEnglishNewsCompany(locale, slug);
-  if (company) return `${company} & Tang Li`;
   return getReviewedChineseByline(locale, slug) ?? NEWS_ATTRIBUTION;
 }
 
 /** Keep approved case and news coauthors aligned without changing source records. */
 export function getEngineeringTeamAuthorsJsonLd(locale: Locale = 'zh', slug?: string, savedByline?: string) {
-  const company = getReviewedEnglishNewsCompany(locale, slug);
-  if (company) {
+  const credit = locale === 'en' ? englishNewsCreditParts(savedByline) : undefined;
+  if (credit) {
+    const person = { '@type': 'Person', name: credit.name };
+    if (!credit.company) return [person];
     return [
-      { '@type': 'Organization', '@id': LOCAL_BUSINESS_ID, name: company },
-      { '@type': 'Person', name: 'Tang Li' },
+      { '@type': 'Organization', '@id': LOCAL_BUSINESS_ID, name: ENGLISH_NEWS_COMPANY },
+      person,
     ];
   }
   const byline = locale === 'zh' ? savedByline ?? getReviewedChineseByline(locale, slug) : undefined;

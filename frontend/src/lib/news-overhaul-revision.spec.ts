@@ -1,6 +1,7 @@
+import { withCmsEnglish } from '../../tests/fixtures/cms-english';
 import { describe, expect, it } from 'vitest';
 import source from '../../tests/fixtures/news-overhaul-source-20261013.json';
-import translations from './english-news-copy.json';
+import translations from '../../tests/fixtures/cms-english-excerpts.json';
 import type { NewsApiItem } from '@/types/news';
 import { applyReviewedNewsCopy } from './news-reviewed-copy';
 import { applyEnglishNewsCopy } from './english-news';
@@ -9,10 +10,10 @@ import { getNewsContentModifiedTime } from './news-dates';
 const original = source as NewsApiItem;
 
 describe('approved overhaul revision', () => {
-  it('keeps the existing English supplement available after the Chinese revision', async () => {
+  it('keeps the CMS translation available after the Chinese revision', async () => {
     const reviewed = await applyReviewedNewsCopy(original);
     expect(reviewed.contentZh).not.toBe(original.contentZh);
-    const result = await applyEnglishNewsCopy(reviewed);
+    const result = await applyEnglishNewsCopy(withCmsEnglish(reviewed));
     expect(result.contentEn).toBe(translations['22'].contentEn);
     expect(result.titleEn).toBe(translations['22'].titleEn);
     expect(result.englishContentUpdatedAt).toBe(translations['22'].translatedAt);
