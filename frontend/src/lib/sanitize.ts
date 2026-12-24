@@ -7,7 +7,7 @@ import { marked } from 'marked';
 import { repairNewsPresentation } from './news-presentation-repairs';
 import {
   COMPANY_NEWS_BYLINE, LAST_LEGACY_NEWS_ID, getReviewedChineseByline,
-  normalizeNewsAttribution, resolveNewChineseNewsByline,
+  normalizeNewsAttribution, readEnglishNewsCredit, resolveNewChineseNewsByline,
 } from './news-attribution';
 import { normalizeNewsContactFormat } from './news-contact-format';
 import { resolveMergedAboutLink } from './about-section-navigation';
@@ -344,6 +344,7 @@ export function prepareNewsArticleContent(
   } else if (!byline) {
     if (options.locale === 'zh') normalizeNewsContactFormat(root);
     normalizeNewsAttribution(root, options.locale);
+    if (options.locale === 'en') byline = readEnglishNewsCredit(root);
   }
   return { html: DOMPurify.sanitize(root.innerHTML), byline };
 }

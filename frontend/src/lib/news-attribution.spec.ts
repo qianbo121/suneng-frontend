@@ -20,16 +20,59 @@ describe('public material bylines', () => {
     expect(prepareNewsArticleHtml(output, { locale })).toBe(output);
   });
 
-  it('uses the reviewed company and Tang Li for the public English KFM report', () => {
-    const slug = 'kfm-phase-ii-bogie-hearth-furnace-installation';
-    const company = 'Jiangsu Suneng Industrial Furnace Co., Ltd.';
-    expect(getEngineeringTeamAuthorName('en', slug)).toBe(company + ' & Tang Li');
-    expect(getEngineeringTeamAuthorsJsonLd('en', slug)).toEqual([
+  const company = 'Jiangsu Suneng Industrial Furnace Co., Ltd.';
+  const report = 'kfm-phase-ii-bogie-hearth-furnace-installation';
+  const signOff = '<section><dl><div><dt>Technical credit</dt><dd><span lang="zh-CN">江苏苏能工业炉有限公司&amp;唐荔</span> (Jiangsu Suneng Industrial Furnace Co., Ltd. &amp; Tang Li)</dd></div></dl></section>';
+
+  const person = '<span lang="en" data-news-author="person">Alex Example</span>';
+  const signed = (body: string) =>
+    '<section><dl><div><dt>Technical credit</dt><dd>' + body + '</dd></div></dl></section>';
+
+  it.each([true, false])('takes an explicit new author from the visible credit, company = %s', joint => {
+    const source = signed((joint ? company + ' &amp; ' : '') + person);
+    const result = prepareNewsArticleContent(source, { locale: 'en', articleSlug: report });
+    expect(result.byline).toBe((joint ? company + ' & ' : '') + 'Alex Example');
+    expect(read(result.html).querySelector('dd')?.textContent).toBe(result.byline);
+    const authors = getEngineeringTeamAuthorsJsonLd('en', 'renamed', result.byline);
+    expect(authors.map(a => a.name)).toEqual(joint ? [company, 'Alex Example'] : ['Alex Example']);
+    expect(prepareNewsArticleContent(source, { locale: 'zh', articleId: 10 }).byline).toBeUndefined();
+  });
+
+  it.each([
+    signed(person + person), signed('Alex Example'), signed('Other Company &amp; ' + person),
+    signed(person.replace('Alex Example', '')), signed(person.replace('en"', 'fr"')),
+    signed(person.replace('<span ', '<span style="display:none" ')),
+    signed(person.replace('<span ', '<span aria-hidden="true" ')),
+    signed(person.replace('Alex Example', '<q>Alex Example</q>')),
+    signed(person) + 'Example text', signed(person).replace('Technical credit', 'Other text'),
+    signed(person).replace('<section>', '<section hidden>'),
+    signed(person.replace('Alex Example', 'Alex Example &amp; Other')),
+  ])('rejects incomplete, quoted or ambiguous credits (%#)', content => {
+    expect(prepareNewsArticleContent(content, { locale: 'en', articleSlug: report }).byline)
+      .toBeUndefined();
+  });
+
+  it.each([report, 'a-new-report'])('uses the saved technical credit for %s', slug => {
+    const { byline, html } = prepareNewsArticleContent(signOff, { locale: 'en', articleSlug: slug });
+    expect(byline).toBe(company + ' & Tang Li');
+    expect(read(html).querySelector('dd')?.textContent).toBe(read(signOff).querySelector('dd')?.textContent);
+    expect(getEngineeringTeamAuthorsJsonLd('en', slug, byline)).toEqual([
       expect.objectContaining({ '@type': 'Organization', name: company }),
       { '@type': 'Person', name: 'Tang Li' },
     ]);
-    expect(getEngineeringTeamAuthorName('en', slug + '-other')).toBe(NEWS_ATTRIBUTION);
     expect(getEngineeringTeamAuthorName('zh', slug)).toBe(NEWS_ATTRIBUTION);
+  });
+
+  it.each([
+    '', '<blockquote>' + signOff + '</blockquote>', signOff + signOff,
+    signOff.replace('<section>', '<section hidden>'), signOff.replace('Tang Li', 'Other'),
+    signOff.replace('Technical credit', 'Customer'), signOff + '<p>Quoted material</p>',
+  ])('does not infer the signature from the URL or a non-final credit (%#)', html => {
+    const { byline } = prepareNewsArticleContent(html, { locale: 'en', articleSlug: report });
+    expect(byline).toBeUndefined();
+    expect(getEngineeringTeamAuthorName('en', report)).toBe(NEWS_ATTRIBUTION);
+    expect(getEngineeringTeamAuthorsJsonLd('en', report, byline)[0].name)
+      .toBe('Suneng Industrial Furnace Engineering Team');
   });
 
   it.each([

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { rollerHearthFurnacePageConfig } from '@/components/products/industry-furnace-data/roller-hearth-furnace';
 import { productDetailEn } from '@/constants/static-products-en';
 import { localizeCoreValue } from './core-page-localization';
-import englishNews from './english-news-copy.json';
-import englishNewsIndex from './english-news-index.json';
+import englishNews from '../../tests/fixtures/cms-english-excerpts.json';
+import englishNewsIndex from '../../tests/fixtures/news-migration-fingerprints.json';
 import { isWithdrawnTechnicalPath } from './publication-scope';
 import { getTrolleyProcurementResources } from './trolley-procurement-resources';
 
