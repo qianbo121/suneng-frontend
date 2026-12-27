@@ -57,32 +57,36 @@ class ProcurementApprovalVersionTest(unittest.TestCase):
             approval.normalize_procurement([parts['path']], approval.BILINGUAL_SCOPE_SHA256)
         current = approval.procurement_candidate_fields(ROOT)
         self.assertEqual(current[approval.SCOPE_FIELD], PATHS + [approval.ENGLISH_EQUIPMENT_PATH, parts['path']])
-        self.assertEqual(current['procurementApprovalSha256'], approval.PARTS_SCOPE_SHA256)
+        self.assertEqual(current['procurementApprovalSha256'], approval.SELECTION_SHA256)
         restored = r.case_contract('open', procurement=PATHS + [approval.ENGLISH_EQUIPMENT_PATH])
         self.assertIn(parts['path'], restored['retired'])
         self.assertNotIn(parts['path'], r.case_contract('open', procurement=current[approval.SCOPE_FIELD])['retired'])
 
     def test_bilingual_candidate_adds_only_the_english_resource(self):
-        fields = approval.procurement_candidate_fields(ROOT, approval.BILINGUAL_SCOPE_SHA256)
+        prior = approval.approval_document(approval.BILINGUAL_SCOPE_SHA256)
         english = approval.ENGLISH_EQUIPMENT_PATH
-        self.assertEqual(fields[approval.SCOPE_FIELD], PATHS + [english])
-        self.assertEqual(fields['procurementApprovalSha256'], approval.BILINGUAL_SCOPE_SHA256)
+        self.assertEqual([p['path'] for p in prior['pages']], PATHS + [english])
         with self.assertRaises(ValueError):
             approval.normalize_procurement([english], NEW_APPROVAL)
         self.assertNotIn(english, r.case_contract('open', procurement=PATHS + [english])['retired'])
         self.assertIn(english, r.case_contract('open', procurement=PATHS)['retired'])
 
     def test_new_source_requires_exact_new_approval_and_defaults_to_it(self):
-        self.assertEqual(approval.procurement_candidate_fields(ROOT, NEW_APPROVAL), {
-            approval.SCOPE_FIELD: PATHS, 'procurementApprovalSha256': NEW_APPROVAL,
-        })
-        with self.assertRaisesRegex(ValueError, 'source body or anchor'):
-            approval.procurement_candidate_fields(ROOT, OLD_APPROVAL)
+        previous = approval.approval_document(approval.PARTS_SCOPE_SHA256)
+        current = approval.approval_document(approval.SELECTION_SHA256)
+        self.assertEqual(len(current['pages']), 4)
+        for old, new in zip(previous['pages'], current['pages']):
+            changed = {key for key in old if old[key] != new[key]}
+            self.assertEqual(changed, {'approvedBodySha256', 'contentStreamSha256'}
+                             if old['path'] in (PATHS[0], approval.ENGLISH_EQUIPMENT_PATH) else set())
+        for selected in (OLD_APPROVAL, NEW_APPROVAL, approval.BILINGUAL_SCOPE_SHA256, approval.PARTS_SCOPE_SHA256):
+            with self.subTest(selected=selected), self.assertRaisesRegex(ValueError, 'source body or anchor'):
+                approval.procurement_candidate_fields(ROOT, selected)
         for value in ['0' * 64, {'approved': True}, '', NEW_APPROVAL + ' ']:
             with self.subTest(value=value), self.assertRaises(ValueError):
                 approval.procurement_candidate_fields(ROOT, value)
 
-    def test_modified_body_or_anchor_cannot_borrow_either_approval(self):
+    def test_modified_body_or_anchor_cannot_borrow_approval(self):
         for change in ['body', 'anchor']:
             with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -97,18 +101,32 @@ class ProcurementApprovalVersionTest(unittest.TestCase):
                                 else page['html'].replace('gas-furnace-assessment', 'forged-anchor', 1))
                 page['sha256'] = hashlib.sha256(page['html'].encode()).hexdigest()
                 path.write_text(text[:start] + json.dumps(pages, ensure_ascii=False, indent=2) + text[end:])
-                for selected in [OLD_APPROVAL, NEW_APPROVAL]:
+                for selected in [OLD_APPROVAL, NEW_APPROVAL, approval.SELECTION_SHA256]:
                     with self.subTest(selected=selected), self.assertRaises(ValueError):
                         approval.procurement_candidate_fields(root, selected)
+
+    def test_selection_revision_rejects_lost_english_link_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.copy_source(root)
+            for name in ('equipment-procurement-en.json', 'parts-procurement-en.json'):
+                relative = Path('frontend/src/lib') / name
+                shutil.copyfile(ROOT / relative, root / relative)
+            approval.procurement_candidate_fields(root)
+            path = root / 'frontend/src/lib/equipment-procurement-en.json'
+            path.write_text(path.read_text().replace('walking-beam-furnace#selection', 'walking-beam-furnace'))
+            with self.assertRaisesRegex(ValueError, 'English procurement copy'):
+                approval.procurement_candidate_fields(root)
 
     def test_record_or_human_evidence_edits_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'changed.json'
             for record_file, field in [(approval.APPROVAL_FILE, 'APPROVAL_FILE'),
                                        (approval.CURRENT_APPROVAL_FILE, 'CURRENT_APPROVAL_FILE'),
-                                       (approval.AUTHORIZATION_FILE, 'AUTHORIZATION_FILE')]:
+                                       (approval.AUTHORIZATION_FILE, 'AUTHORIZATION_FILE'),
+                                       (approval.SELECTION_FILE, 'SELECTION_FILE')]:
                 path.write_bytes(record_file.read_bytes() + b' ')
-                selected = OLD_APPROVAL if field == 'APPROVAL_FILE' else NEW_APPROVAL
+                selected = {'APPROVAL_FILE': OLD_APPROVAL, 'SELECTION_FILE': approval.SELECTION_SHA256}.get(field, NEW_APPROVAL)
                 with self.subTest(field=field), patch.object(approval, field, path), self.assertRaises(ValueError):
                     approval.normalize_procurement(PATHS, selected, require_approval=True)
 
@@ -116,7 +134,7 @@ class ProcurementApprovalVersionTest(unittest.TestCase):
         source = (ROOT / SOURCE_FILES[0]).read_text()
         pages = json.loads(source.split('export const approvedProcurementPages = ', 1)[1].split(' as const;', 1)[0])
         old = approval.approval_document(OLD_APPROVAL)
-        new = approval.approval_document(NEW_APPROVAL)
+        new = approval.approval_document(approval.SELECTION_SHA256)
         payload = {'old': old['pages'], 'new': new['pages'], 'source': list(pages.values())}
         script = r'''
         const fs = require('node:fs');

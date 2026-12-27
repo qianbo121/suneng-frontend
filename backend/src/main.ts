@@ -11,7 +11,7 @@ import { AppModule } from '@/app.module';
 import { HttpExceptionFilter } from '@/common/filters/http-exception.filter';
 import { TransformResponseInterceptor } from '@/common/interceptors/transform-response.interceptor';
 import { ADMIN_SESSION_COOKIE, readCookie } from '@/modules/auth/auth.cookies';
-import { requireLeadEventPost } from '@/modules/lead-event/lead-event-method';
+import { requireLeadEventPost, websiteCors } from '@/modules/lead-event/lead-event-method';
 
 function originFromReferer(referer: string | undefined) {
   if (!referer) return undefined;
@@ -95,22 +95,7 @@ async function bootstrap() {
       }
     },
   });
-  app.enableCors({
-    origin: (origin, callback) => {
-      if (!origin) {
-        callback(null, true);
-        return;
-      }
-
-      if (allowedOrigins.includes(origin)) {
-        callback(null, true);
-        return;
-      }
-
-      callback(new Error('Origin not allowed by CORS'), false);
-    },
-    credentials: true,
-  });
+  app.enableCors(websiteCors(allowedOrigins));
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

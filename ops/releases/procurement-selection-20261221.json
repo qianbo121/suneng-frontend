@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scopeRequest": "采购评估页按装卸与输送方式补五个选型入口，随下一次官网内容更新合发。保留六个旧号去向。",
+  "deploymentAuthorized": false,
+  "previousApprovalSha256": "adb3430218f9e445cc1d68f7f7dea7e840cfb7f1e2cc38d32b4077400d5310dd",
+  "revisions": [
+    {
+      "path": "/zh/articles/special-industrial-furnace-procurement-assessment",
+      "approvedBodySha256": "2a3c3da4d835f4fa49170756f6fe4d25ad63d82e46998caf62f8d89d8773d11b",
+      "contentStreamSha256": "8e3addf856e273d43bb7bc6bd20e645fd3e6888192aa163b3e3ab15620ad5ba3"
+    },
+    {
+      "path": "/en/articles/special-industrial-furnace-procurement-assessment",
+      "approvedBodySha256": "7350a1dcf0051442228c8fa48cb783ff430ed073150e66df18702b055dd4c7c3",
+      "contentStreamSha256": "7b934d12f3d22b09c8d1a755ff60e180a427d0dfd43a889637dac30e825b4a6d"
+    }
+  ]
+}

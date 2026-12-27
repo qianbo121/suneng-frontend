@@ -87,7 +87,7 @@ function buildApiUrl(
     }
   });
 
-  return url.toString();
+  return url;
 }
 
 function getApiOrigin() {
@@ -168,7 +168,18 @@ async function apiRequest<T>(
       ? AbortSignal.timeout(getRequestTimeoutMs(options.timeoutMs))
       : undefined;
 
-  const response = await fetch(buildApiUrl(path, options.searchParams, options.sameOrigin), {
+  const url = buildApiUrl(path, options.searchParams, options.sameOrigin);
+  // A 301 on the apex host would turn this POST into a GET and discard the event.
+  if (
+    method === 'POST' &&
+    typeof window !== 'undefined' &&
+    window.location.origin === 'https://jssngyl.cn' &&
+    url.origin === window.location.origin &&
+    url.pathname === '/api/v1/lead-events'
+  ) {
+    url.hostname = 'www.jssngyl.cn';
+  }
+  const response = await fetch(url.toString(), {
     method,
     headers: {
       ...(method !== 'GET' ? { 'Content-Type': 'application/json' } : {}),

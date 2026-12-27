@@ -23,7 +23,7 @@ const { JSDOM }: { JSDOM: new (html: string) => { window: { document: Document }
   createRequire(load.resolve('isomorphic-dompurify'))('jsdom');
 const documentOf = (html: string) => new JSDOM(html).window.document;
 const approvedCases = [
-  ['equipment', EquipmentRoute, 'bd3636cd05c8f4c0018dd010381cb1b9b817c6abc746a77f2b207f4e4f662ebf', [
+  ['equipment', EquipmentRoute, '2a3c3da4d835f4fa49170756f6fe4d25ad63d82e46998caf62f8d89d8773d11b', [
     'room-gas-forging-regenerative-assessment', 'solution-nitriding-atmosphere-assessment',
     'large-bell-assessment', 'oven-preheat-curing-assessment', 'spheroidizing-assessment',
     'gas-furnace-assessment', 'electric-resistance-furnace-assessment', 'drying-furnace-assessment', 'stainless-annealing-pickling-assessment',
@@ -35,6 +35,16 @@ const approvedCases = [
 ] as const;
 
 describe('the two owner-approved Chinese procurement pages', () => {
+  it.each(['zh', 'en'] as const)('links the five loading methods to the %s furnace selection sections', (locale) => {
+    const doc = documentOf(renderToStaticMarkup(createElement(ApprovedProcurementPage, { id: 'equipment', locale })));
+    const links = doc.querySelectorAll('#room-gas-forging-regenerative-assessment a');
+    const slugs = ['trolley', 'box', 'pusher', 'rotary-hearth', 'walking-beam'];
+    expect([...links].map(link => link.getAttribute('href'))).toEqual(
+      slugs.map(slug => `/${locale}/products/detail/${slug}-furnace#selection`),
+    );
+    expect(doc.querySelector('#gas-furnace-assessment a[href$="/pit-furnace"]')).not.toBeNull();
+  });
+
   it.each(approvedCases)('%s renders the exact approved body and legacy target anchors', (id, _route, bodySha, anchors) => {
     const page = approvedProcurementPages[id];
     expect(createHash('sha256').update(page.html).digest('hex')).toBe(bodySha);

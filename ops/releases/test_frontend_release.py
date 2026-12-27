@@ -1655,16 +1655,18 @@ class SeparateProcurementReleaseTest(unittest.TestCase):
                 approval.normalize_procurement(self.PATHS)
             fake_root = Path(tmp) / 'project'
             for relative in ['frontend/src/lib/approved-procurement-pages.ts', 'frontend/src/lib/publication-scope.ts',
+                             'frontend/src/lib/equipment-procurement-en.json', 'frontend/src/lib/parts-procurement-en.json',
                              'frontend/src/app/[locale]/articles/special-industrial-furnace-procurement-assessment/page.tsx',
                              'frontend/src/app/[locale]/service/industrial-furnace-parts-purchasing/page.tsx']:
                 output = fake_root / relative;output.parent.mkdir(parents=True, exist_ok=True);output.write_bytes((root / relative).read_bytes())
-            self.assertEqual(approval.procurement_candidate_fields(fake_root, approval.CURRENT_APPROVAL_SHA256)[r.SCOPE_FIELD], self.PATHS)
+            self.assertEqual(approval.procurement_candidate_fields(fake_root)[r.SCOPE_FIELD],
+                             self.PATHS + [r.ENGLISH_EQUIPMENT_PATH, r.ENGLISH_PARTS_PATH])
             body_file = fake_root / 'frontend/src/lib/approved-procurement-pages.ts'
             body_file.write_text(body_file.read_text().replace('苏能接受工业炉配件的独立采购需求', '未经批准的新内容', 1))
-            with self.assertRaises(ValueError): approval.procurement_candidate_fields(fake_root, approval.CURRENT_APPROVAL_SHA256)
+            with self.assertRaises(ValueError): approval.procurement_candidate_fields(fake_root)
 
     def test_source_and_both_actual_prepare_metadata_blocks_carry_exact_scope(self):
-        from procurement_approval import procurement_candidate_fields
+        from procurement_approval import SELECTION_SHA256, procurement_candidate_fields
         root = Path(__file__).resolve().parents[2]
         self.assertEqual(procurement_candidate_fields(root)[r.SCOPE_FIELD], self.PATHS + [r.ENGLISH_EQUIPMENT_PATH, r.ENGLISH_PARTS_PATH])
         for workflow, component in [('prepare-frontend.yml', None), ('prepare-release.yml', 'frontend'), ('prepare-release.yml', 'backend')]:
@@ -1692,7 +1694,7 @@ class SeparateProcurementReleaseTest(unittest.TestCase):
                 if component != 'backend':
                     self.assertEqual(actual['approvedGuides'], r.ALL_APPROVED_GUIDES)
                     self.assertEqual(actual[r.SCOPE_FIELD], self.PATHS + [r.ENGLISH_EQUIPMENT_PATH, r.ENGLISH_PARTS_PATH])
-                    self.assertEqual(actual['procurementApprovalSha256'], r.PARTS_SCOPE_SHA256)
+                    self.assertEqual(actual['procurementApprovalSha256'], SELECTION_SHA256)
                 else:
                     self.assertNotIn(r.SCOPE_FIELD, actual)
                     self.assertNotIn('approvedGuides', actual)
@@ -1840,11 +1842,12 @@ class SeparateProcurementReleaseTest(unittest.TestCase):
 class SeparateProcurementHttpTest(unittest.TestCase):
     def actual_check(self, fault=None):
         import approved_procurement_continuity as a
-        from procurement_approval import approval_document, CURRENT_APPROVAL_SHA256
+        from procurement_approval import approval_document, SELECTION_SHA256
         project=Path(__file__).resolve().parents[2]
         raw=(project/'frontend/src/lib/approved-procurement-pages.ts').read_text()
         source=json.loads(raw.split('export const approvedProcurementPages = ',1)[1].split(' as const;',1)[0])
-        pages=approval_document(CURRENT_APPROVAL_SHA256)['pages'];target=pages[1]['path'];requests=[]
+        pages = [p for p in approval_document(SELECTION_SHA256)['pages'] if p['path'] in r.APPROVED_PROCUREMENT_PATHS]
+        target=pages[1]['path'];requests=[]
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
             def do_GET(self):
@@ -1886,7 +1889,7 @@ class SeparateProcurementHttpTest(unittest.TestCase):
             return real_run(['node','-'],**kwargs)
         try:
             with patch.object(a,'CANDIDATE_ORIGIN',base),patch.object(a.subprocess,'run',side_effect=transport):
-                report=a.approved_procurement_probe('candidate',r.APPROVED_PROCUREMENT_PATHS,approval_sha=CURRENT_APPROVAL_SHA256)
+                report=a.approved_procurement_probe('candidate',r.APPROVED_PROCUREMENT_PATHS,approval_sha=SELECTION_SHA256)
             self.assertEqual(len(requests),5)
             self.assertTrue(all(p in [x['path'] for x in pages]+[x['entryPath'] for x in pages]+['/sitemap.xml'] for p in requests))
             return report

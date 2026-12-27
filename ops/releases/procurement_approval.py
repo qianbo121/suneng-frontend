@@ -20,6 +20,8 @@ BILINGUAL_SCOPE_SHA256 = '30e5467979d38d062dca2582d4c5e7f675705cef91e1f2f2aff4c4
 ENGLISH_PARTS_PATH = '/en/service/industrial-furnace-parts-purchasing'
 PARTS_SCOPE_FILE = Path(__file__).with_name('procurement-parts-bilingual-scope-20261124.json')
 PARTS_SCOPE_SHA256 = 'adb3430218f9e445cc1d68f7f7dea7e840cfb7f1e2cc38d32b4077400d5310dd'
+SELECTION_FILE = Path(__file__).with_name('procurement-selection-20261221.json')
+SELECTION_SHA256 = '74ff84f5429095aa029ca8de73e68b982ca90062e90aee78be45096b363f1de4'
 SCOPE_FIELD = 'independentlyApprovedProcurementPages'
 
 
@@ -27,13 +29,31 @@ def resolve_approval_sha(approval_sha=None):
     # Historical receipts before the hash field described the original bodies.
     if approval_sha is None:
         return APPROVAL_SHA256
-    if not isinstance(approval_sha, str) or approval_sha not in (APPROVAL_SHA256, CURRENT_APPROVAL_SHA256, BILINGUAL_SCOPE_SHA256, PARTS_SCOPE_SHA256):
+    if not isinstance(approval_sha, str) or approval_sha not in (
+            APPROVAL_SHA256, CURRENT_APPROVAL_SHA256, BILINGUAL_SCOPE_SHA256, PARTS_SCOPE_SHA256, SELECTION_SHA256):
         raise ValueError('Separate procurement approval provenance does not match')
     return approval_sha
 
 
 def approval_document(approval_sha=APPROVAL_SHA256):
     selected = resolve_approval_sha(approval_sha)
+    if selected == SELECTION_SHA256:
+        # Only the two equipment bodies change. Keep earlier releases independently verifiable.
+        raw = SELECTION_FILE.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != selected:
+            raise ValueError('Procurement selection revision changed')
+        record = json.loads(raw)
+        revisions = record['revisions']
+        if (record['previousApprovalSha256'] != PARTS_SCOPE_SHA256
+                or record['deploymentAuthorized'] is not False
+                or [item['path'] for item in revisions] != [APPROVED_PATHS[0], ENGLISH_EQUIPMENT_PATH]):
+            raise ValueError('Unexpected procurement selection scope')
+        document = approval_document(PARTS_SCOPE_SHA256)
+        pages = {page['path']: page for page in document['pages']}
+        for item in revisions:
+            for field in ('approvedBodySha256', 'contentStreamSha256'):
+                pages[item['path']][field] = item[field]
+        return document
     if selected in (BILINGUAL_SCOPE_SHA256, PARTS_SCOPE_SHA256):
         if selected == PARTS_SCOPE_SHA256:
             file, previous, path = PARTS_SCOPE_FILE, BILINGUAL_SCOPE_SHA256, ENGLISH_PARTS_PATH
@@ -75,7 +95,7 @@ def normalize_procurement(value, approval_sha=None, *, require_approval=False):
     return sorted(value)
 
 
-def procurement_candidate_fields(project_root, approval_sha=PARTS_SCOPE_SHA256):
+def procurement_candidate_fields(project_root, approval_sha=SELECTION_SHA256):
     """Prepare scope only after checking source parity; actual candidate GETs remain mandatory."""
     root = Path(project_root)
     source = (root / 'frontend/src/lib/approved-procurement-pages.ts').read_text()
