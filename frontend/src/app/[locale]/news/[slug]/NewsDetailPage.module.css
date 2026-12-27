@@ -171,9 +171,14 @@
 }
 
 .bodyWrap :global(#room-gas-forging-regenerative-assessment li a) {
+  scroll-margin-block: 112px;
+  white-space: nowrap;
+}
+
+.bodyWrap:lang(en) :global(#room-gas-forging-regenerative-assessment li a) {
   display: inline-block;
   max-width: 100%;
-  scroll-margin-block: 112px;
+  white-space: normal;
 }
 
 .bodyWrap :global(.news-article blockquote) {
