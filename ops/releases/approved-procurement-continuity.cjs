@@ -136,7 +136,7 @@ function contentFingerprint(container) {
       if (value) stream.push(['text', value]);
       return;
     }
-    if (!['p', 'h2', 'a', 'section'].includes(node.tag)) throw new Error('Unexpected approved body structure');
+    if (!['p', 'h2', 'h3', 'ul', 'li', 'a', 'section'].includes(node.tag)) throw new Error('Unexpected approved body structure');
     const attrs = {};
     for (const key of ['id', 'href']) if (key in node.attrs && (key !== 'id' || node.tag !== 'h2')) attrs[key] = node.attrs[key];
     stream.push(['open', node.tag, attrs]);

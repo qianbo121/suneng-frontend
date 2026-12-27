@@ -162,6 +162,20 @@
   padding-left: 0;
 }
 
+.bodyWrap :global(#room-gas-forging-regenerative-assessment ul) {
+  list-style: disc;
+}
+
+.bodyWrap :global(#room-gas-forging-regenerative-assessment li + li) {
+  margin-top: 8px;
+}
+
+.bodyWrap :global(#room-gas-forging-regenerative-assessment li a) {
+  display: inline-block;
+  max-width: 100%;
+  scroll-margin-block: 112px;
+}
+
 .bodyWrap :global(.news-article blockquote) {
   padding: 0;
   border: 0;

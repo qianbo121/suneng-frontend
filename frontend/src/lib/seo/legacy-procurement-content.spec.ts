@@ -42,6 +42,16 @@ describe('procurement topic additions preserve the approved bodies and truthful 
     expect(createHash('sha256').update(baseline[id]).digest('hex')).toBe(originalHashes[id]);
     expect(page.originalApprovedBodySha256).toBe(originalHashes[id]);
     let restored: string = page.html;
+    if (id === 'equipment') {
+      const selection = doc.querySelector('#room-gas-forging-regenerative-assessment h3')!;
+      const list = selection.nextElementSibling!;
+      const note = list.nextElementSibling!;
+      expect(selection.textContent).toBe('工件怎么装卸，在炉内怎么走？');
+      expect(list.tagName).toBe('UL');
+      expect(note.textContent).toContain('再核对炉型和燃烧系统');
+      expect(note.nextElementSibling).toBeNull();
+      restored = restored.replace([selection, list, note].map(node => node.outerHTML + '\n').join(''), '');
+    }
     for (const anchor of additions[id]) {
       const sections = doc.querySelectorAll(`section[id="${anchor}"]`);
       expect(sections, anchor).toHaveLength(1);
