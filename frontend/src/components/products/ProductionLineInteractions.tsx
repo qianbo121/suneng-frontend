@@ -22,6 +22,7 @@ import styles from './FastenerLineDetailPage.module.css';
 import { ProductionLineImage } from './ProductionLineImage';
 import { ProductionLineAnimationScene } from './ProductionLineAnimationScene';
 import animationStyles from './ProductionLineHeroAnimation.module.css';
+import watermark from './ProductAnimationWatermark.module.css';
 
 type ProductionLineHeroAnimation = {
   lineId: string;
@@ -135,7 +136,7 @@ export function ProductionLineGallery({
           sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 959px) calc(100vw - 80px), (max-width: 1199px) calc((100vw - 112px) / 2), (max-width: 1359px) calc(58vw - 65px), 724px"
         />
         {canAnimate && animationActive ? (
-          <div className={animationStyles.heroAnimation} data-ready={animationReady}>
+          <div className={`${animationStyles.heroAnimation} ${watermark.line}`} data-ready={animationReady}>
             <ProductionLineAnimationScene
               key={animationSession}
               lineId={activeAnimationLine!.lineId}

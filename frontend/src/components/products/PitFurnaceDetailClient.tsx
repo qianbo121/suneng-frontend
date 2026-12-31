@@ -8,6 +8,7 @@ import { FurnaceAnimation } from '@/components/furnace-scenes';
 import type { FurnaceAnimationKind } from '@/lib/home-product-types';
 
 import styles from './PitFurnaceDetailPage.module.css';
+import watermark from './ProductAnimationWatermark.module.css';
 
 export type PitFurnaceGalleryImage = {
   src: string;
@@ -82,6 +83,7 @@ export function PitFurnaceGallery({
             {animationActive ? (
               <FurnaceAnimation
                 key={animationSession}
+                className={watermark.furnace}
                 locale={animationLocale}
                 kind={animationKind!}
                 label={animationLabel ?? animationButtonLabel}
